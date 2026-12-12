@@ -1,0 +1,2123 @@
+{
+  "compiler_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "direct_imports": {
+    "AccessCost": [
+      "AccessCostDimensions",
+      "AccessCostFields",
+      "AccessCostLimits",
+      "RipAlgorithmSizes"
+    ],
+    "AccessCostBase": [
+      "RipBudgetsDimensions",
+      "SlowResizeLog"
+    ],
+    "AccessCostDimensions": [
+      "AccessCostBase"
+    ],
+    "AccessCostFields": [
+      "AccessCostSampler",
+      "BinaryCost"
+    ],
+    "AccessCostLimits": [
+      "SlowResize",
+      "RipConsequencesLimits"
+    ],
+    "AccessCostSampler": [
+      "SlopeAlgorithm",
+      "RipBudgetsInputs"
+    ],
+    "AffineSlice": [
+      "Quadruples",
+      "PFR.Main"
+    ],
+    "AssemblyBatches": [
+      "AssemblyProjection"
+    ],
+    "AssemblyMiss": [
+      "AssemblyProjection"
+    ],
+    "AssemblyMixed": [
+      "AssemblyBatches",
+      "RestrictedDegree"
+    ],
+    "AssemblyPair": [
+      "AssemblyMiss"
+    ],
+    "AssemblyPartition": [
+      "AssemblyTensor"
+    ],
+    "AssemblyProjection": [
+      "WalshEnergy"
+    ],
+    "AssemblyTensor": [
+      "AssemblyPair"
+    ],
+    "BaseOrder": [
+      "ExplicitAlgorithm"
+    ],
+    "BasicConstruction": [
+      "BasicEnumeration",
+      "ReferenceSampler",
+      "RipSolution"
+    ],
+    "BasicEnumeration": [
+      "AccessCost",
+      "BruteFrameGrid",
+      "EntryAlgorithmCubic",
+      "PencilCost",
+      "ReferenceFieldCost"
+    ],
+    "BinaryCost": [
+      "RipAlgorithmField",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Ring"
+    ],
+    "BinaryCostWord": [
+      "BinaryCost"
+    ],
+    "BitArithmetic": [
+      "BitProgram"
+    ],
+    "BitConsequence": [
+      "BitStatement",
+      "MinskyRowsStatement"
+    ],
+    "BitIO": [
+      "BitProgram"
+    ],
+    "BitProgram": [
+      "BitStatement",
+      "MinskyFinite",
+      "Mathlib.Tactic.DeriveFintype"
+    ],
+    "BitSimulation": [
+      "BitTrace",
+      "BitArithmetic",
+      "BitIO",
+      "MinskyTableBounds"
+    ],
+    "BitSolution": [
+      "BitConsequence",
+      "BitSimulation",
+      "MinskySolution",
+      "WordRowsSolution"
+    ],
+    "BitSpace": [
+      "BitProgram"
+    ],
+    "BitStatement": [
+      "Mathlib.Computability.TuringMachine.StackTuringMachine",
+      "Mathlib.Data.Nat.Size",
+      "RipStatement"
+    ],
+    "BitTrace": [
+      "BitSpace"
+    ],
+    "Bivariate": [
+      "BivariateBase"
+    ],
+    "BivariateBase": [
+      "CubicBase"
+    ],
+    "BlocksBase": [
+      "BlocksEnergy",
+      "ExplicitRip",
+      "EntryAlgorithmActual"
+    ],
+    "BlocksEnergy": [
+      "ResizeAlgorithmWalsh",
+      "ResizeAlgorithmStack"
+    ],
+    "BlocksFamily": [
+      "BlocksResize",
+      "ExplicitAlgorithm"
+    ],
+    "BlocksResize": [
+      "BlocksBase",
+      "BlocksStack",
+      "ResizeAlgorithm"
+    ],
+    "BlocksStack": [
+      "BlocksEnergy"
+    ],
+    "BoundedFin": [
+      "BoundedProgram",
+      "Mathlib.Algebra.BigOperators.Fin"
+    ],
+    "BoundedPick": [
+      "BoundedFin"
+    ],
+    "BoundedProgram": [
+      "Mathlib.Data.Nat.Pairing",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Nat.Prime.Basic"
+    ],
+    "BruteFrame": [
+      "SignAlgorithmAccess",
+      "AccessCostDimensions",
+      "Mathlib.Data.Nat.Choose.Bounds"
+    ],
+    "BruteFrameGrid": [
+      "BruteFrame"
+    ],
+    "ClassAction": [
+      "ClassContact"
+    ],
+    "ClassBlock": [
+      "ClassSupport",
+      "AssemblyTensor"
+    ],
+    "ClassCharge": [
+      "ClassSplit"
+    ],
+    "ClassContact": [
+      "ClassHeavy"
+    ],
+    "ClassCut": [
+      "ClassContact"
+    ],
+    "ClassHeavy": [
+      "ClassLight"
+    ],
+    "ClassInsert": [
+      "ClassCharge"
+    ],
+    "ClassLight": [
+      "ClassBlock",
+      "AssemblyPartition"
+    ],
+    "ClassMaskBounds": [
+      "ClassContact"
+    ],
+    "ClassMeeting": [
+      "ClassPhysical",
+      "ClassCut"
+    ],
+    "ClassMissed": [
+      "ClassMeeting"
+    ],
+    "ClassPhysical": [
+      "ClassAction"
+    ],
+    "ClassRestrict": [
+      "ClassCharge"
+    ],
+    "ClassSplit": [
+      "ClassMaskBounds",
+      "ClassMissed"
+    ],
+    "ClassSupport": [
+      "MissedMeetings",
+      "LineListsBase"
+    ],
+    "ColorMaps": [
+      "SlopeOutputFinal",
+      "TracePencilSizes"
+    ],
+    "CounterArithmetic": [
+      "CounterBasic"
+    ],
+    "CounterBasic": [
+      "CounterBound"
+    ],
+    "CounterBound": [
+      "CounterMachine",
+      "Mathlib.Data.Nat.Pairing"
+    ],
+    "CounterExtras": [
+      "CounterArithmetic",
+      "CounterExtrasMath"
+    ],
+    "CounterExtrasMath": [
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Nat.Prime.Basic"
+    ],
+    "CounterMachine": [
+      "Mathlib.Data.Nat.Basic"
+    ],
+    "CounterPair": [
+      "CounterArithmetic",
+      "CounterPairFacts"
+    ],
+    "CounterPairFacts": [
+      "Mathlib.Data.Nat.Bitwise",
+      "Mathlib.Data.Nat.Pairing",
+      "Mathlib.Data.Nat.Sqrt"
+    ],
+    "CounterSimulation": [
+      "BoundedProgram",
+      "CounterArithmetic",
+      "CounterExtras",
+      "CounterPair"
+    ],
+    "CrossGeometry": [
+      "CrossGeometryBlock",
+      "CrossGeometryForm"
+    ],
+    "CrossGeometryBase": [
+      "TracePencilBaseChange",
+      "WalshEnergy"
+    ],
+    "CrossGeometryBasis": [
+      "CrossGeometryBase"
+    ],
+    "CrossGeometryBlock": [
+      "CrossGeometryMixed",
+      "LocalTheorem"
+    ],
+    "CrossGeometryCommon": [
+      "CrossGeometryFourier",
+      "CrossGeometryLabels"
+    ],
+    "CrossGeometryForm": [
+      "CrossGeometryCommon"
+    ],
+    "CrossGeometryFourier": [
+      "CrossGeometryBase"
+    ],
+    "CrossGeometryLabels": [
+      "CrossGeometryPointwise"
+    ],
+    "CrossGeometryMixed": [
+      "CrossGeometryLabels"
+    ],
+    "CrossGeometryPointwise": [
+      "CrossGeometryBasis",
+      "CrossGeometrySquare"
+    ],
+    "CrossGeometrySquare": [
+      "CrossGeometryBase"
+    ],
+    "CubicAxes": [
+      "CubicBase"
+    ],
+    "CubicAxisAverage": [
+      "CubicAxisBase"
+    ],
+    "CubicAxisBase": [
+      "CubicPolar",
+      "CubicAxes"
+    ],
+    "CubicAxisDim": [
+      "CubicAxisBase",
+      "CubicRectangle"
+    ],
+    "CubicBase": [
+      "DualMoments",
+      "Mathlib.FieldTheory.Finite.Trace",
+      "Mathlib.LinearAlgebra.BilinearForm.Orthogonal"
+    ],
+    "CubicBuckets": [
+      "CubicBase"
+    ],
+    "CubicModulation": [
+      "CubicTheorem",
+      "SeedLocal",
+      "Mathlib.FieldTheory.Finite.GaloisField"
+    ],
+    "CubicPadding": [
+      "CubicBase",
+      "SeedEvaluation"
+    ],
+    "CubicPlane": [
+      "CubicPlaneTrace",
+      "Bivariate"
+    ],
+    "CubicPlaneBias": [
+      "CubicPlaneRank",
+      "CubicPadding",
+      "CubicQuadratic"
+    ],
+    "CubicPlaneGraph": [
+      "CubicBase"
+    ],
+    "CubicPlaneRank": [
+      "CubicPolar",
+      "CubicPlane",
+      "CubicAxes"
+    ],
+    "CubicPlaneTrace": [
+      "BivariateBase",
+      "CubicPlaneGraph"
+    ],
+    "CubicPolar": [
+      "CubicRank"
+    ],
+    "CubicQuadratic": [
+      "CubicPolar"
+    ],
+    "CubicRank": [
+      "CubicBase"
+    ],
+    "CubicRatio": [
+      "Mathlib.FieldTheory.IntermediateField.Adjoin.Basic",
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.Tactic.Ring"
+    ],
+    "CubicRectangle": [
+      "CubicRank",
+      "CubicRatio"
+    ],
+    "CubicTheorem": [
+      "CubicAxisAverage",
+      "CubicAxisDim",
+      "CubicBuckets",
+      "CubicPlaneBias"
+    ],
+    "Domination": [
+      "WalshEnergy"
+    ],
+    "DualMoments": [
+      "WalshEnergy"
+    ],
+    "EntryAlgorithmActual": [
+      "EntryAlgorithmBase",
+      "RipRestrict"
+    ],
+    "EntryAlgorithmBase": [
+      "EntryAlgorithmMiddle",
+      "EntryAlgorithmIndex",
+      "EntryAlgorithmColors",
+      "SignAlgorithmFrame"
+    ],
+    "EntryAlgorithmBinary": [
+      "RipAlgorithmField"
+    ],
+    "EntryAlgorithmColors": [
+      "EntryAlgorithmFrequency",
+      "PencilAlgorithm",
+      "SlopeAlgorithm"
+    ],
+    "EntryAlgorithmCubic": [
+      "EntryAlgorithmBinary",
+      "CubicModulation",
+      "CrossGeometryMixed"
+    ],
+    "EntryAlgorithmData": [
+      "EntryAlgorithmRates",
+      "BlocksBase"
+    ],
+    "EntryAlgorithmFamily": [
+      "EntryAlgorithmData"
+    ],
+    "EntryAlgorithmFrequency": [
+      "RipAlgorithmBatch"
+    ],
+    "EntryAlgorithmIndex": [
+      "EntryAlgorithmFrequency",
+      "RipBudgetsContacts"
+    ],
+    "EntryAlgorithmMiddle": [
+      "EntryAlgorithmModulation",
+      "SignListModulated"
+    ],
+    "EntryAlgorithmModulation": [
+      "EntryAlgorithmCubic",
+      "EntryAlgorithmWalsh",
+      "EntryAlgorithmSigns"
+    ],
+    "EntryAlgorithmRates": [
+      "EntryAlgorithmActual",
+      "ResizeAlgorithmResult",
+      "RipConsequences",
+      "RipAlgorithmSizes"
+    ],
+    "EntryAlgorithmSigns": [
+      "ResizeAlgorithmBase",
+      "CrossGeometryBase"
+    ],
+    "EntryAlgorithmWalsh": [
+      "EntryAlgorithmBinary",
+      "SeedLocal",
+      "CrossGeometryBase"
+    ],
+    "EntryPrecision": [
+      "EntryAlgorithmSigns",
+      "Mathlib.Data.Nat.Sqrt"
+    ],
+    "ExplicitAlgorithm": [
+      "EntryAlgorithmFamily",
+      "EntryPrecision",
+      "AccessCostLimits"
+    ],
+    "ExplicitRip": [
+      "PlanExists",
+      "PlanPair",
+      "PlanMain",
+      "RipAlgorithmSizes"
+    ],
+    "FrameGroup": [
+      "FrameGroupTerms"
+    ],
+    "FrameGroupBase": [
+      "FrameLinesBase",
+      "SignListFrameData"
+    ],
+    "FrameGroupPair": [
+      "FrameGroupBase",
+      "FrameLines"
+    ],
+    "FrameGroupSum": [
+      "AssemblyPair"
+    ],
+    "FrameGroupTerms": [
+      "FrameGroupPair",
+      "FrameGroupSum"
+    ],
+    "FrameLines": [
+      "FrameLinesCuts",
+      "FrameLinesOrdinary",
+      "FramePairScale"
+    ],
+    "FrameLinesBase": [
+      "FramePair",
+      "CrossGeometryCommon",
+      "RestrictedMarked"
+    ],
+    "FrameLinesCuts": [
+      "FrameLinesMixed"
+    ],
+    "FrameLinesEnergy": [
+      "FrameLinesBase"
+    ],
+    "FrameLinesMask": [
+      "FrameLinesBase"
+    ],
+    "FrameLinesMixed": [
+      "FrameLinesEnergy"
+    ],
+    "FrameLinesOrdinary": [
+      "FrameLinesEnergy",
+      "FrameLinesMask"
+    ],
+    "FramePair": [
+      "FramePairEnergy",
+      "FramePairFull"
+    ],
+    "FramePairBase": [
+      "AssemblyProjection",
+      "WeightedMask"
+    ],
+    "FramePairEnergy": [
+      "FramePairPieces"
+    ],
+    "FramePairFull": [
+      "WeightedMask",
+      "SignTestGramNorm"
+    ],
+    "FramePairPieces": [
+      "FramePairResolve"
+    ],
+    "FramePairResolve": [
+      "FramePairBase"
+    ],
+    "FramePairScale": [
+      "FramePair"
+    ],
+    "FrameScalar": [
+      "FrameScalarBias",
+      "Mathlib.FieldTheory.Finite.GaloisField"
+    ],
+    "FrameScalarBias": [
+      "FrameScalarSum"
+    ],
+    "FrameScalarSum": [
+      "CrossGeometryBase",
+      "Mathlib.Algebra.Polynomial.Roots"
+    ],
+    "GramLimits": [
+      "BaseOrder",
+      "RipGramEnergy"
+    ],
+    "HotOperator": [
+      "DualMoments"
+    ],
+    "Interpolation": [
+      "InterpolationDigits",
+      "Mathlib.Algebra.Polynomial.Roots"
+    ],
+    "InterpolationBox": [
+      "Mathlib.RingTheory.Polynomial.Basic",
+      "Mathlib.Algebra.Polynomial.Div",
+      "Mathlib.Algebra.Polynomial.Eval.SMul",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.Dimension.Constructions"
+    ],
+    "InterpolationDigits": [
+      "InterpolationBox",
+      "Mathlib.Algebra.Polynomial.BigOperators",
+      "Mathlib.Tactic.Ring"
+    ],
+    "InterpolationRate": [
+      "Interpolation",
+      "Mathlib.Analysis.Asymptotics.Defs",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "Kernel": [
+      "KernelEntry",
+      "KernelSchedule",
+      "RipRestrict"
+    ],
+    "KernelAblation": [
+      "KernelAblationTensor",
+      "KernelAblationRate",
+      "RipRestrict"
+    ],
+    "KernelAblationBase": [
+      "KernelTensor"
+    ],
+    "KernelAblationRate": [
+      "KernelLengths"
+    ],
+    "KernelAblationTensor": [
+      "KernelAblationBase"
+    ],
+    "KernelActual": [
+      "KernelTensor",
+      "ExplicitRip"
+    ],
+    "KernelBase": [
+      "RipBase",
+      "Mathlib.LinearAlgebra.Dimension.Finrank",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+    ],
+    "KernelEntry": [
+      "KernelActual",
+      "KernelTransport",
+      "EntryAlgorithmRates",
+      "SlowResize"
+    ],
+    "KernelFlat": [
+      "SignListModulated"
+    ],
+    "KernelLengths": [
+      "KernelActual",
+      "SlowResizeFit"
+    ],
+    "KernelRate": [
+      "KernelLengths",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+    ],
+    "KernelSchedule": [
+      "KernelRate"
+    ],
+    "KernelSlice": [
+      "KernelFlat"
+    ],
+    "KernelTensor": [
+      "KernelBase",
+      "KernelSlice"
+    ],
+    "KernelTransport": [
+      "KernelBase",
+      "ResizeAlgorithm"
+    ],
+    "LineEstimate": [
+      "DualMoments"
+    ],
+    "LineLists": [
+      "LineListsMeet"
+    ],
+    "LineListsBase": [
+      "TracePencilRate"
+    ],
+    "LineListsBoth": [
+      "LineListsOne"
+    ],
+    "LineListsCost": [
+      "LineListsBase"
+    ],
+    "LineListsMeet": [
+      "LineListsBoth"
+    ],
+    "LineListsOne": [
+      "LineListsPeel",
+      "LineListsCost",
+      "LineListsProjection"
+    ],
+    "LineListsPeel": [
+      "LineListsBase"
+    ],
+    "LineListsProjection": [
+      "LineListsBase"
+    ],
+    "LocalScales": [
+      "HotOperator"
+    ],
+    "LocalTheorem": [
+      "Modulation",
+      "LineEstimate",
+      "LocalScales",
+      "SignMoment"
+    ],
+    "Marking": [
+      "MarkingSlice",
+      "MarkingVandermonde"
+    ],
+    "MarkingCosets": [
+      "MarkingWalk"
+    ],
+    "MarkingDelete": [
+      "CubicBase"
+    ],
+    "MarkingEnergy": [
+      "MarkingDelete"
+    ],
+    "MarkingGeometry": [
+      "MarkingLines"
+    ],
+    "MarkingLines": [
+      "MarkingDelete"
+    ],
+    "MarkingSlice": [
+      "MarkingGeometry",
+      "MarkingEnergy"
+    ],
+    "MarkingVandermonde": [
+      "MarkingCosets",
+      "Mathlib.LinearAlgebra.Vandermonde"
+    ],
+    "MarkingWalk": [
+      "MarkingDelete"
+    ],
+    "MinskyBlock": [
+      "MinskyMachine"
+    ],
+    "MinskyCompiler": [
+      "MinskyTranslation",
+      "MinskyTable",
+      "MinskyTableFinite"
+    ],
+    "MinskyFinite": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "MinskyFrame": [
+      "MinskyMoves"
+    ],
+    "MinskyMachine": [
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Logic.Function.Iterate"
+    ],
+    "MinskyMoves": [
+      "MinskyBlock"
+    ],
+    "MinskyRepeat": [
+      "MinskyFrame"
+    ],
+    "MinskyRowsStatement": [
+      "MinskyStatement"
+    ],
+    "MinskySolution": [
+      "WordCost",
+      "MinskyCompiler"
+    ],
+    "MinskyStatement": [
+      "MinskyFinite",
+      "RipStatement"
+    ],
+    "MinskyTable": [
+      "MinskyTableLayout"
+    ],
+    "MinskyTableBounds": [
+      "MinskyFinite"
+    ],
+    "MinskyTableCode": [
+      "MinskyFinite",
+      "MinskyMachine"
+    ],
+    "MinskyTableFinite": [
+      "MinskyTableCode"
+    ],
+    "MinskyTableLayout": [
+      "MinskyBlock"
+    ],
+    "MinskyTranslation": [
+      "CounterMachine",
+      "MinskyRepeat"
+    ],
+    "MissedMeetings": [
+      "MissedPair",
+      "RestrictedProjection"
+    ],
+    "MissedPair": [
+      "CrossGeometry",
+      "AssemblyPair"
+    ],
+    "Modulation": [
+      "HotOperator",
+      "Domination"
+    ],
+    "NumericCompiler": [
+      "BitSimulation",
+      "CounterSimulation",
+      "MinskyCompiler"
+    ],
+    "NumericDigits": [
+      "BitStatement"
+    ],
+    "NumericSolution": [
+      "NumericCompiler",
+      "NumericDigits",
+      "WordQuery"
+    ],
+    "PencilAlgorithm": [
+      "PencilAlgorithmSizes",
+      "RipAlgorithmBatch"
+    ],
+    "PencilAlgorithmChange": [
+      "PencilAlgorithmTrace",
+      "TracePencilBaseChange"
+    ],
+    "PencilAlgorithmEmbedding": [
+      "PencilAlgorithmSearch"
+    ],
+    "PencilAlgorithmGround": [
+      "PencilAlgorithmChange",
+      "PencilAlgorithmLift",
+      "LineListsProjection",
+      "TracePencilSizes"
+    ],
+    "PencilAlgorithmLift": [
+      "PencilAlgorithmTrace",
+      "TracePencil"
+    ],
+    "PencilAlgorithmSearch": [
+      "RipAlgorithmField"
+    ],
+    "PencilAlgorithmSizes": [
+      "PencilAlgorithmTower"
+    ],
+    "PencilAlgorithmTower": [
+      "PencilAlgorithmEmbedding",
+      "PencilAlgorithmGround",
+      "RipBudgetsPencils"
+    ],
+    "PencilAlgorithmTrace": [
+      "PencilAlgorithmSearch",
+      "TracePencilMatrix"
+    ],
+    "PencilCost": [
+      "PencilCostDomains",
+      "PencilAlgorithm"
+    ],
+    "PencilCostArithmetic": [
+      "PencilCostCache"
+    ],
+    "PencilCostBounds": [
+      "PencilCostTrace",
+      "PencilAlgorithmSizes"
+    ],
+    "PencilCostCache": [
+      "PencilAlgorithmEmbedding"
+    ],
+    "PencilCostDomains": [
+      "PencilCostStorage"
+    ],
+    "PencilCostEmbedding": [
+      "PencilCostArithmetic"
+    ],
+    "PencilCostGround": [
+      "PencilCostPower",
+      "PencilAlgorithmChange",
+      "BinaryCostWord"
+    ],
+    "PencilCostMaps": [
+      "PencilCostEmbedding",
+      "PencilAlgorithmTower"
+    ],
+    "PencilCostNode": [
+      "PencilCostPower",
+      "PencilAlgorithmLift"
+    ],
+    "PencilCostPower": [
+      "PencilCostEmbedding",
+      "PencilAlgorithmTrace"
+    ],
+    "PencilCostPrepared": [
+      "PencilCostNode",
+      "PencilCostMaps",
+      "PencilCostGround"
+    ],
+    "PencilCostSearch": [
+      "BinaryCost",
+      "PencilAlgorithmEmbedding"
+    ],
+    "PencilCostStorage": [
+      "PencilCostWidths",
+      "PencilCostPrepared"
+    ],
+    "PencilCostTrace": [
+      "PencilCostSearch",
+      "PencilAlgorithmChange",
+      "PencilAlgorithmLift"
+    ],
+    "PencilCostWidths": [
+      "PencilCostBounds"
+    ],
+    "PlanBase": [
+      "RipBudgetsContacts",
+      "SignListPass",
+      "ClassMissed"
+    ],
+    "PlanCandidate": [
+      "PlanBase"
+    ],
+    "PlanCost": [
+      "PlanData"
+    ],
+    "PlanCuts": [
+      "PlanData",
+      "ClassRestrict"
+    ],
+    "PlanData": [
+      "PlanBase",
+      "FrameLinesCuts"
+    ],
+    "PlanExists": [
+      "PlanCost",
+      "PlanLists",
+      "PlanCandidate"
+    ],
+    "PlanLists": [
+      "PlanListsEdges"
+    ],
+    "PlanListsBase": [
+      "PlanBase"
+    ],
+    "PlanListsEdges": [
+      "PlanListsBase"
+    ],
+    "PlanMain": [
+      "PlanMainBase",
+      "FrameGroup"
+    ],
+    "PlanMainBase": [
+      "PlanData",
+      "SignListMain"
+    ],
+    "PlanPair": [
+      "PlanPairCuts",
+      "PlanPairMasks",
+      "PlanTotal"
+    ],
+    "PlanPairCuts": [
+      "PlanTests"
+    ],
+    "PlanPairMasks": [
+      "PlanTests"
+    ],
+    "PlanSafe": [
+      "PlanCost"
+    ],
+    "PlanTests": [
+      "PlanCuts",
+      "ClassInsert",
+      "PlanSafe"
+    ],
+    "PlanTotal": [
+      "PlanData",
+      "ClassMaskBounds"
+    ],
+    "ProblemNine": [
+      "GramLimits",
+      "KernelSchedule"
+    ],
+    "Quadruples": [
+      "Mathlib.Combinatorics.Additive.Energy",
+      "Mathlib.Algebra.Module.ZMod",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "ReferenceField": [
+      "ReferenceFieldElimination",
+      "BinaryCost"
+    ],
+    "ReferenceFieldCost": [
+      "ReferenceField"
+    ],
+    "ReferenceFieldElimination": [
+      "ReferenceFieldRing"
+    ],
+    "ReferenceFieldRing": [
+      "RipAlgorithmField",
+      "Mathlib.Dynamics.PeriodicPts.Lemmas"
+    ],
+    "ReferenceSampler": [
+      "ReferenceField",
+      "SlopeAlgorithmField"
+    ],
+    "ResizeAlgorithm": [
+      "ResizeAlgorithmStack",
+      "ResizeAlgorithmWalsh",
+      "RipAlgorithmShape"
+    ],
+    "ResizeAlgorithmBase": [
+      "RipScale"
+    ],
+    "ResizeAlgorithmResult": [
+      "ResizeAlgorithm",
+      "RipSizes"
+    ],
+    "ResizeAlgorithmStack": [
+      "ResizeAlgorithmBase",
+      "RipStack"
+    ],
+    "ResizeAlgorithmWalsh": [
+      "ResizeAlgorithmBase",
+      "RipTensor",
+      "SignAlgorithmWalsh"
+    ],
+    "RestrictedBatch": [
+      "AssemblyMixed"
+    ],
+    "RestrictedDegree": [
+      "RestrictedSampling"
+    ],
+    "RestrictedDirections": [
+      "RestrictedBatch",
+      "Marking"
+    ],
+    "RestrictedEnergy": [
+      "RestrictedFrequency"
+    ],
+    "RestrictedFrequency": [
+      "CrossGeometryFourier",
+      "DualMoments"
+    ],
+    "RestrictedMarked": [
+      "RestrictedOccupancy"
+    ],
+    "RestrictedOccupancy": [
+      "RestrictedDirections"
+    ],
+    "RestrictedProjection": [
+      "RestrictedEnergy"
+    ],
+    "RestrictedSampling": [
+      "RestrictedSplitting",
+      "SlopeOutputBase"
+    ],
+    "RestrictedSplitting": [
+      "RestrictedProjection",
+      "AssemblyProjection"
+    ],
+    "RipAlgorithm": [
+      "RipAlgorithmBounds",
+      "RipAlgorithmParameters",
+      "RipBudgetsContacts"
+    ],
+    "RipAlgorithmBatch": [
+      "RipAlgorithmField",
+      "RipBudgetsData"
+    ],
+    "RipAlgorithmBounds": [
+      "RipAlgorithmBatch",
+      "RipAlgorithmSizes"
+    ],
+    "RipAlgorithmField": [
+      "RipAlgorithmWord"
+    ],
+    "RipAlgorithmFit": [
+      "RipChoose"
+    ],
+    "RipAlgorithmParameters": [
+      "RipAlgorithmSizes"
+    ],
+    "RipAlgorithmShape": [
+      "RipAlgorithmFit",
+      "RipShape"
+    ],
+    "RipAlgorithmSizes": [
+      "RipAlgorithmShape",
+      "RipAlgorithmSupport",
+      "RipBudgetsBase"
+    ],
+    "RipAlgorithmSupport": [
+      "RipLog"
+    ],
+    "RipAlgorithmWord": [
+      "Mathlib.FieldTheory.Finite.GaloisField",
+      "Mathlib.FieldTheory.PrimitiveElement"
+    ],
+    "RipBase": [
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FieldSimp"
+    ],
+    "RipBudgets": [
+      "RipBudgetsErrors",
+      "RipBudgetsLists",
+      "RipBudgetsOccupancy",
+      "RipBudgetsSources",
+      "LineLists"
+    ],
+    "RipBudgetsBase": [
+      "RipBudgets",
+      "RipBudgetsTotal",
+      "RipSizes"
+    ],
+    "RipBudgetsBits": [
+      "RipBudgetsInputs"
+    ],
+    "RipBudgetsContacts": [
+      "RipBudgetsUse",
+      "RipBudgetsBase",
+      "SignListContact"
+    ],
+    "RipBudgetsData": [
+      "RipBudgetsSamplers",
+      "RipBudgetsTotal",
+      "SignListFrameExists"
+    ],
+    "RipBudgetsDimensions": [
+      "RipScale",
+      "SlopeOutputBounds"
+    ],
+    "RipBudgetsDirections": [
+      "RipBudgets",
+      "RestrictedDirections"
+    ],
+    "RipBudgetsErrors": [
+      "RipBudgetsRoom",
+      "MissedPair"
+    ],
+    "RipBudgetsFrame": [
+      "RipBudgetsDimensions",
+      "SignListTotal",
+      "Mathlib.Data.Nat.Log"
+    ],
+    "RipBudgetsInputs": [
+      "RipBudgetsDimensions"
+    ],
+    "RipBudgetsLists": [
+      "RipBudgetsRoom"
+    ],
+    "RipBudgetsMixed": [
+      "RipBudgetsFrame",
+      "AssemblyMixed"
+    ],
+    "RipBudgetsOccupancy": [
+      "RipBudgetsRoom"
+    ],
+    "RipBudgetsOrdinary": [
+      "RipBudgetsFrame",
+      "FramePairScale"
+    ],
+    "RipBudgetsPencils": [
+      "RipBudgetsDirections"
+    ],
+    "RipBudgetsRoom": [
+      "RipBudgetsBits"
+    ],
+    "RipBudgetsSamplers": [
+      "RipBudgetsPencils"
+    ],
+    "RipBudgetsSources": [
+      "RipBudgetsInputs",
+      "ColorMaps",
+      "CubicModulation"
+    ],
+    "RipBudgetsTotal": [
+      "RipBudgetsMixed",
+      "RipBudgetsOrdinary"
+    ],
+    "RipBudgetsUse": [
+      "RipBudgetsData"
+    ],
+    "RipChoose": [
+      "RipScale",
+      "Mathlib.Data.Nat.Log"
+    ],
+    "RipConsequences": [
+      "RipConsequencesLimits"
+    ],
+    "RipConsequencesLimits": [
+      "RipConsequencesPoint",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+    ],
+    "RipConsequencesPoint": [
+      "RipSizes"
+    ],
+    "RipConsequencesUniform": [
+      "ExplicitRip",
+      "RipConsequences"
+    ],
+    "RipExpand": [
+      "RipScale",
+      "RipStack",
+      "RipTensor"
+    ],
+    "RipGram": [
+      "RipRestrict",
+      "Mathlib.Analysis.CStarAlgebra.Matrix",
+      "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+      "Mathlib.Analysis.Matrix.Hermitian"
+    ],
+    "RipGramEnergy": [
+      "RipGram",
+      "RipConsequencesPoint"
+    ],
+    "RipLog": [
+      "RipShape",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "RipRestrict": [
+      "RipBase"
+    ],
+    "RipScale": [
+      "RipBase"
+    ],
+    "RipShape": [
+      "RipChoose"
+    ],
+    "RipSizes": [
+      "RipExpand",
+      "RipLog"
+    ],
+    "RipSolution": [
+      "RipStatement",
+      "ProblemNine"
+    ],
+    "RipStack": [
+      "RipRestrict"
+    ],
+    "RipStatement": [
+      "Mathlib.Analysis.CStarAlgebra.Matrix",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Sqrt"
+    ],
+    "RipTensor": [
+      "RipRestrict",
+      "SignListTensor"
+    ],
+    "SeedEvaluation": [
+      "SignMoment",
+      "Mathlib.Algebra.Field.ZMod",
+      "Mathlib.Algebra.Polynomial.BigOperators",
+      "Mathlib.Algebra.Polynomial.Eval.Degree",
+      "Mathlib.LinearAlgebra.Basis.VectorSpace",
+      "Mathlib.LinearAlgebra.Dual.Basis"
+    ],
+    "SeedLocal": [
+      "CubicPadding",
+      "LocalTheorem"
+    ],
+    "SignAlgorithmAccess": [
+      "SignAlgorithmCalls",
+      "SignAlgorithmSetup",
+      "AccessCostBase"
+    ],
+    "SignAlgorithmBits": [
+      "SignTestBase"
+    ],
+    "SignAlgorithmBudget": [
+      "SignAlgorithmCountSize",
+      "SignAlgorithmFrame"
+    ],
+    "SignAlgorithmCalls": [
+      "SignAlgorithmFirst",
+      "SignAlgorithmGreedy"
+    ],
+    "SignAlgorithmConditional": [
+      "SignAlgorithmLinear"
+    ],
+    "SignAlgorithmConvolve": [
+      "SignAlgorithmHist"
+    ],
+    "SignAlgorithmCountSize": [
+      "SignAlgorithmTrials",
+      "SignAlgorithmMaskSize"
+    ],
+    "SignAlgorithmCounts": [
+      "SignAlgorithmNet",
+      "SignAlgorithmMask",
+      "SignAlgorithmGreedy"
+    ],
+    "SignAlgorithmCross": [
+      "SignAlgorithmGram",
+      "SignTestCross"
+    ],
+    "SignAlgorithmFirst": [
+      "SignAlgorithmTernary",
+      "WeightedMaskSwap"
+    ],
+    "SignAlgorithmFrame": [
+      "SignAlgorithmInsertion",
+      "SignAlgorithmScalar",
+      "ResizeAlgorithmBase"
+    ],
+    "SignAlgorithmGram": [
+      "SignAlgorithmBits",
+      "SignTestGramCount"
+    ],
+    "SignAlgorithmGramSize": [
+      "SignAlgorithmIntSize",
+      "SignAlgorithmNet"
+    ],
+    "SignAlgorithmGreedy": [
+      "SignAlgorithmConditional"
+    ],
+    "SignAlgorithmHist": [
+      "SignAlgorithmBits"
+    ],
+    "SignAlgorithmInsertion": [
+      "SignAlgorithmTable"
+    ],
+    "SignAlgorithmIntSize": [
+      "SignAlgorithmWidth",
+      "SignAlgorithmLinear"
+    ],
+    "SignAlgorithmLinear": [
+      "SignAlgorithmConvolve",
+      "SignAlgorithmGram"
+    ],
+    "SignAlgorithmMask": [
+      "SignAlgorithmRows"
+    ],
+    "SignAlgorithmMaskSize": [
+      "SignAlgorithmPairSize",
+      "SignAlgorithmGramSize",
+      "SignAlgorithmCounts"
+    ],
+    "SignAlgorithmMass": [
+      "SignAlgorithmConvolve"
+    ],
+    "SignAlgorithmMeanCross": [
+      "SignAlgorithmMeanPoint"
+    ],
+    "SignAlgorithmMeanGram": [
+      "SignAlgorithmPass"
+    ],
+    "SignAlgorithmMeanPoint": [
+      "SignAlgorithmMeanGram",
+      "SignAlgorithmWeights"
+    ],
+    "SignAlgorithmNet": [
+      "SignAlgorithmBits",
+      "SignTestNet",
+      "Mathlib.Data.Int.Interval"
+    ],
+    "SignAlgorithmNext": [
+      "SignAlgorithmMeanCross",
+      "SignTestFamily"
+    ],
+    "SignAlgorithmPairSize": [
+      "SignAlgorithmIntSize"
+    ],
+    "SignAlgorithmPass": [
+      "SignAlgorithmCounts",
+      "SignTestSupports"
+    ],
+    "SignAlgorithmRatio": [
+      "SignAlgorithmWalsh"
+    ],
+    "SignAlgorithmRows": [
+      "SignAlgorithmCross",
+      "SignAlgorithmLinear"
+    ],
+    "SignAlgorithmScalar": [
+      "RipAlgorithmBatch",
+      "EntryAlgorithmBinary",
+      "PencilAlgorithmTrace"
+    ],
+    "SignAlgorithmSecond": [
+      "SignAlgorithmNext",
+      "SignTestParameters"
+    ],
+    "SignAlgorithmSetup": [
+      "SignAlgorithmBudget"
+    ],
+    "SignAlgorithmTable": [
+      "SignAlgorithmFirst",
+      "SignAlgorithmSecond",
+      "RipAlgorithmBatch"
+    ],
+    "SignAlgorithmTernary": [
+      "SignAlgorithmRatio"
+    ],
+    "SignAlgorithmTop": [
+      "SignTestBase"
+    ],
+    "SignAlgorithmTrials": [
+      "SignAlgorithmWeights"
+    ],
+    "SignAlgorithmWalsh": [
+      "SignAlgorithmBits",
+      "SignAlgorithmTop",
+      "SignListTensor"
+    ],
+    "SignAlgorithmWeights": [
+      "SignAlgorithmCounts",
+      "SignTestAllMasks"
+    ],
+    "SignAlgorithmWidth": [
+      "SignAlgorithmMass",
+      "Mathlib.Data.Int.Interval"
+    ],
+    "SignListBatchSplit": [
+      "SignListClass"
+    ],
+    "SignListClass": [
+      "AssemblyTensor",
+      "RipBase"
+    ],
+    "SignListColumns": [
+      "SignListFrameData",
+      "SignListBatchSplit"
+    ],
+    "SignListColumnsEnergy": [
+      "SignListColumns"
+    ],
+    "SignListColumnsRip": [
+      "SignListColumnsEnergy"
+    ],
+    "SignListCompress": [
+      "SignListProjector"
+    ],
+    "SignListConcentration": [
+      "SignListGradient",
+      "SignListHerbst"
+    ],
+    "SignListContact": [
+      "SignListModulated"
+    ],
+    "SignListCoordinate": [
+      "SignListOrthogonal"
+    ],
+    "SignListCube": [
+      "SignListRel",
+      "Mathlib.Data.Fintype.Pi"
+    ],
+    "SignListEntropy": [
+      "SignListCube",
+      "SignTestBase"
+    ],
+    "SignListFormCommon": [
+      "SignListLiftFourier"
+    ],
+    "SignListFormTests": [
+      "SignListFormCommon"
+    ],
+    "SignListFrameBase": [
+      "SignListRange",
+      "FrameScalar",
+      "FramePairPieces",
+      "SignTestFamily"
+    ],
+    "SignListFrameBasis": [
+      "SignListFrameNorm"
+    ],
+    "SignListFrameBatch": [
+      "SignListFrameBasis"
+    ],
+    "SignListFrameData": [
+      "SignListFrameBatch"
+    ],
+    "SignListFrameExists": [
+      "SignListFrameData",
+      "SignTestParameters"
+    ],
+    "SignListFrameNorm": [
+      "SignListFramePair",
+      "FramePairFull"
+    ],
+    "SignListFramePair": [
+      "SignListFrameBase"
+    ],
+    "SignListGradient": [
+      "SignListEntropy"
+    ],
+    "SignListHerbst": [
+      "SignListRel"
+    ],
+    "SignListLayer": [
+      "SignListTests",
+      "WalshEnergy"
+    ],
+    "SignListLift": [
+      "SignListTensor",
+      "SignListSynthesis",
+      "SignListCompress"
+    ],
+    "SignListLiftFourier": [
+      "SignListSignal",
+      "SignListPass"
+    ],
+    "SignListMain": [
+      "SignListFormTests"
+    ],
+    "SignListMaximum": [
+      "SignListSupport"
+    ],
+    "SignListMean": [
+      "SignListMaximum"
+    ],
+    "SignListModulated": [
+      "SignListColumnsRip",
+      "ClassContact",
+      "CubicModulation"
+    ],
+    "SignListOrthogonal": [
+      "SignListTotal"
+    ],
+    "SignListPass": [
+      "ClassContact",
+      "FrameLinesBase"
+    ],
+    "SignListProjector": [
+      "SignListCoordinate",
+      "AssemblyBatches"
+    ],
+    "SignListRange": [
+      "SignListLift"
+    ],
+    "SignListRel": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "SignListSignal": [
+      "SignListContact",
+      "ClassPhysical",
+      "ClassCut",
+      "FrameGroupBase"
+    ],
+    "SignListStack": [
+      "SignListUnion"
+    ],
+    "SignListSupport": [
+      "SignListConcentration",
+      "SignTestLinear"
+    ],
+    "SignListSynthesis": [
+      "SignListOrthogonal"
+    ],
+    "SignListTensor": [
+      "SignListOrthogonal"
+    ],
+    "SignListTests": [
+      "SignListStack"
+    ],
+    "SignListTotal": [
+      "SignListLayer"
+    ],
+    "SignListUnion": [
+      "SignListMean"
+    ],
+    "SignMoment": [
+      "DualMoments"
+    ],
+    "SignTestAllMasks": [
+      "SignTestMaskCount",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+    ],
+    "SignTestBase": [
+      "Mathlib.Analysis.SpecialFunctions.Exponential",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Tactic.FieldSimp"
+    ],
+    "SignTestChoose": [
+      "SignTestAllMasks",
+      "SignTestGramCount",
+      "WeightedMaskSwap"
+    ],
+    "SignTestCross": [
+      "SignTestMask"
+    ],
+    "SignTestFamily": [
+      "SignTestChoose"
+    ],
+    "SignTestFrameBase": [
+      "SignTestBase",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Data.Finset.Prod"
+    ],
+    "SignTestGram": [
+      "SignTestRow",
+      "SignTestFrameBase"
+    ],
+    "SignTestGramCount": [
+      "SignTestGramExtend",
+      "SignTestUnion"
+    ],
+    "SignTestGramExtend": [
+      "SignTestGramNorm",
+      "SignTestNet"
+    ],
+    "SignTestGramNorm": [
+      "SignTestGram"
+    ],
+    "SignTestLattice": [
+      "SignTestFrameBase"
+    ],
+    "SignTestLinear": [
+      "SignTestBase",
+      "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset"
+    ],
+    "SignTestMask": [
+      "SignTestGramNorm"
+    ],
+    "SignTestMaskCount": [
+      "SignTestSupports",
+      "SignTestUnion"
+    ],
+    "SignTestNet": [
+      "SignTestLattice"
+    ],
+    "SignTestPair": [
+      "SignTestLinear"
+    ],
+    "SignTestParameters": [
+      "SignTestFamily"
+    ],
+    "SignTestRow": [
+      "SignTestPair"
+    ],
+    "SignTestSupports": [
+      "SignTestCross",
+      "SignTestNet"
+    ],
+    "SignTestUnion": [
+      "SignTestBase"
+    ],
+    "SlopeAdvance": [
+      "SlopeAdvanceStep"
+    ],
+    "SlopeAdvanceEmbed": [
+      "SlopeAdvanceLoss",
+      "SlopeGrid"
+    ],
+    "SlopeAdvanceLoss": [
+      "SlopeAdvancePair"
+    ],
+    "SlopeAdvancePair": [
+      "SlopeSmooth"
+    ],
+    "SlopeAdvanceStep": [
+      "SlopeAdvanceEmbed"
+    ],
+    "SlopeAlgorithm": [
+      "SlopeAlgorithmBudget",
+      "SlopeAlgorithmField",
+      "SlopeAlgorithmRates"
+    ],
+    "SlopeAlgorithmAdvance": [
+      "SlopeAlgorithmRun"
+    ],
+    "SlopeAlgorithmBudget": [
+      "SlopeAlgorithmIterate"
+    ],
+    "SlopeAlgorithmEval": [
+      "SlopeAlgorithmWord"
+    ],
+    "SlopeAlgorithmField": [
+      "SlopeAlgorithmTensor",
+      "RipAlgorithmField"
+    ],
+    "SlopeAlgorithmIterate": [
+      "SlopeAlgorithmAdvance"
+    ],
+    "SlopeAlgorithmLengths": [
+      "SlopeIterate",
+      "Mathlib.Data.Rat.Floor"
+    ],
+    "SlopeAlgorithmOutput": [
+      "SlopeAlgorithmIterate",
+      "SlopeOutputFinal"
+    ],
+    "SlopeAlgorithmRates": [
+      "SlopeAlgorithmOutput",
+      "RestrictedSampling"
+    ],
+    "SlopeAlgorithmRun": [
+      "SlopeAlgorithmLengths",
+      "SlopeAlgorithmEval",
+      "SlopeOutputBase"
+    ],
+    "SlopeAlgorithmTensor": [
+      "SlopeAlgorithmWord",
+      "RipAlgorithmWord"
+    ],
+    "SlopeAlgorithmWord": [
+      "SlopeCode"
+    ],
+    "SlopeCode": [
+      "Mathlib.Algebra.Polynomial.Roots",
+      "Mathlib.RingTheory.Polynomial.Basic",
+      "Mathlib.FieldTheory.Finite.GaloisField",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "SlopeCosts": [
+      "SlopeStages"
+    ],
+    "SlopeDelete": [
+      "SlopeMass"
+    ],
+    "SlopeGrid": [
+      "SlopeGridMass"
+    ],
+    "SlopeGridCover": [
+      "SlopeGridFour"
+    ],
+    "SlopeGridFour": [
+      "SlopePopularBase"
+    ],
+    "SlopeGridMass": [
+      "SlopeGridCover"
+    ],
+    "SlopeIterate": [
+      "SlopeTrials",
+      "SlopeAdvance",
+      "SlopeScale",
+      "SlopePopular",
+      "SlopeRates"
+    ],
+    "SlopeLengths": [
+      "SlopeCosts"
+    ],
+    "SlopeMass": [
+      "SlopeCode"
+    ],
+    "SlopeOutput": [
+      "SlopeOutputCondition",
+      "SlopeOutputStage"
+    ],
+    "SlopeOutputBase": [
+      "SlopeStages"
+    ],
+    "SlopeOutputBounds": [
+      "SlopeOutputBase"
+    ],
+    "SlopeOutputCondition": [
+      "SlopeOutputBase"
+    ],
+    "SlopeOutputFinal": [
+      "SlopeOutput",
+      "SlopeIterate",
+      "SlopeRates"
+    ],
+    "SlopeOutputStage": [
+      "SlopeOutputBounds"
+    ],
+    "SlopePopular": [
+      "SlopePopularOverlap",
+      "SlopeRatio"
+    ],
+    "SlopePopularBase": [
+      "CubicBase"
+    ],
+    "SlopePopularImage": [
+      "SlopePopularNeighborhood"
+    ],
+    "SlopePopularIncidence": [
+      "SlopePopularBase"
+    ],
+    "SlopePopularNeighborhood": [
+      "SlopePopularIncidence"
+    ],
+    "SlopePopularOverlap": [
+      "SlopePopularImage"
+    ],
+    "SlopeRates": [
+      "SlopeStages"
+    ],
+    "SlopeRatio": [
+      "SlopeRatioEnergy",
+      "SlopeRatioEscape"
+    ],
+    "SlopeRatioEnergy": [
+      "SlopeRatioSets"
+    ],
+    "SlopeRatioEscape": [
+      "SlopeRatioSets"
+    ],
+    "SlopeRatioSets": [
+      "CubicBase",
+      "Mathlib.Combinatorics.Additive.PluenneckeRuzsa"
+    ],
+    "SlopeScale": [
+      "SlopeScaleError"
+    ],
+    "SlopeScaleBase": [
+      "SlopePopularBase"
+    ],
+    "SlopeScaleDegree": [
+      "SlopeScaleBase"
+    ],
+    "SlopeScaleError": [
+      "SlopeScaleLists"
+    ],
+    "SlopeScaleLists": [
+      "SlopeScaleDegree"
+    ],
+    "SlopeSmooth": [
+      "SlopeDelete"
+    ],
+    "SlopeStages": [
+      "SlopeSmooth",
+      "SlopeScaleBase"
+    ],
+    "SlopeTrials": [
+      "SlopeLengths"
+    ],
+    "SlowResize": [
+      "SlowResizeLog"
+    ],
+    "SlowResizeFit": [
+      "ResizeAlgorithm"
+    ],
+    "SlowResizeLog": [
+      "SlowResizeShape",
+      "RipLog"
+    ],
+    "SlowResizeShape": [
+      "SlowResizeFit"
+    ],
+    "TracePencil": [
+      "TracePencilSpecial"
+    ],
+    "TracePencilBaseChange": [
+      "TracePencil"
+    ],
+    "TracePencilHit": [
+      "TracePencil",
+      "Interpolation"
+    ],
+    "TracePencilLift": [
+      "TracePencilMatrix",
+      "Mathlib.FieldTheory.PrimitiveElement"
+    ],
+    "TracePencilMatrix": [
+      "Mathlib.FieldTheory.Finite.Trace",
+      "Mathlib.LinearAlgebra.Matrix.Symmetric"
+    ],
+    "TracePencilOuter": [
+      "TracePencilBaseChange",
+      "TracePencilHit"
+    ],
+    "TracePencilRate": [
+      "TracePencilTower",
+      "TracePencilOuter",
+      "InterpolationRate"
+    ],
+    "TracePencilSizes": [
+      "TracePencilRate"
+    ],
+    "TracePencilSpecial": [
+      "TracePencilVector"
+    ],
+    "TracePencilTower": [
+      "TracePencil"
+    ],
+    "TracePencilVector": [
+      "TracePencilLift"
+    ],
+    "WalshEnergy": [
+      "AffineSlice"
+    ],
+    "WeightedMask": [
+      "WeightedMaskComplex",
+      "WeightedMaskSwap",
+      "SignTestNet"
+    ],
+    "WeightedMaskComplex": [
+      "WeightedMaskReal",
+      "Mathlib.Analysis.Complex.Basic"
+    ],
+    "WeightedMaskEdges": [
+      "WeightedMaskLayer",
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Data.Fintype.Prod"
+    ],
+    "WeightedMaskIntegrate": [
+      "WeightedMaskEdges"
+    ],
+    "WeightedMaskLayer": [
+      "WeightedMaskPotential",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+    ],
+    "WeightedMaskNet": [
+      "SignTestFrameBase"
+    ],
+    "WeightedMaskPotential": [
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Analysis.Real.Sqrt",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring"
+    ],
+    "WeightedMaskReal": [
+      "WeightedMaskSplit"
+    ],
+    "WeightedMaskSplit": [
+      "WeightedMaskIntegrate",
+      "WeightedMaskNet"
+    ],
+    "WeightedMaskSwap": [
+      "SignTestFrameBase",
+      "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "Mathlib.Data.Nat.Log"
+    ],
+    "WordAtom": [
+      "WordAtomModulation",
+      "EntryAlgorithmBase"
+    ],
+    "WordAtomBlocks": [
+      "WordAtomMatrix"
+    ],
+    "WordAtomMatrix": [
+      "WordField",
+      "EntryAlgorithmFrequency"
+    ],
+    "WordAtomModulation": [
+      "WordAtomBlocks"
+    ],
+    "WordBounds": [
+      "BaseOrder"
+    ],
+    "WordColor": [
+      "WordSlope",
+      "WordPencils"
+    ],
+    "WordCost": [
+      "WordQuery",
+      "MinskyStatement",
+      "MinskyTableFinite",
+      "MinskyTableBounds"
+    ],
+    "WordEntry": [
+      "WordIndex"
+    ],
+    "WordFamily": [
+      "WordFrameChoice",
+      "EntryAlgorithmData",
+      "SlowResize"
+    ],
+    "WordField": [
+      "WordFieldArithmetic",
+      "PencilAlgorithmTrace",
+      "EntryAlgorithmMiddle"
+    ],
+    "WordFieldArithmetic": [
+      "WordFieldReduction"
+    ],
+    "WordFieldDefs": [
+      "BoundedProgram",
+      "RipAlgorithmField"
+    ],
+    "WordFieldReduction": [
+      "WordFieldWord"
+    ],
+    "WordFieldSearch": [
+      "RipAlgorithmField",
+      "Mathlib.Data.List.OfFn"
+    ],
+    "WordFieldWord": [
+      "WordFieldDefs",
+      "WordFieldSearch",
+      "BoundedFin",
+      "ReferenceField"
+    ],
+    "WordFrame": [
+      "WordFrameMask",
+      "WordFrameMinimax"
+    ],
+    "WordFrameBit": [
+      "WordInsertion",
+      "WordFrame"
+    ],
+    "WordFrameChoice": [
+      "WordFrameCode",
+      "WordFrameFirst",
+      "WordFrameSecond"
+    ],
+    "WordFrameCode": [
+      "BoundedProgram",
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Data.Fintype.Sets",
+      "Mathlib.Logic.Equiv.Fin.Basic"
+    ],
+    "WordFrameFirst": [
+      "SignAlgorithmFrame"
+    ],
+    "WordFrameGram": [
+      "WordFrameInteger",
+      "WordFrameSizes"
+    ],
+    "WordFrameInteger": [
+      "WordFrameSum",
+      "SignAlgorithmBits",
+      "Mathlib.Tactic.Ring"
+    ],
+    "WordFrameMask": [
+      "WordFrameGram"
+    ],
+    "WordFrameMinimax": [
+      "WordFrameWalsh"
+    ],
+    "WordFrameSearch": [
+      "BoundedFin",
+      "WordFrameCode"
+    ],
+    "WordFrameSecond": [
+      "SignAlgorithmFrame",
+      "SignAlgorithmGramSize"
+    ],
+    "WordFrameSizes": [
+      "WordFrameChoice",
+      "WordFrameSearch"
+    ],
+    "WordFrameSum": [
+      "WordFrameSearch",
+      "CounterSimulation",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+    ],
+    "WordFrameWalsh": [
+      "WordFrameInteger",
+      "WordFrameSizes"
+    ],
+    "WordGuarantee": [
+      "WordResize",
+      "RipSolution"
+    ],
+    "WordIndex": [
+      "WordFamily",
+      "WordFrameBit",
+      "WordAtom",
+      "WordColor"
+    ],
+    "WordInsertion": [
+      "WordField",
+      "WordFrameWalsh",
+      "SignAlgorithmFrame"
+    ],
+    "WordPencilBase": [
+      "WordPencilListing",
+      "WordFieldArithmetic",
+      "PencilAlgorithmEmbedding"
+    ],
+    "WordPencilDescent": [
+      "WordPencilTrace",
+      "WordPencilIndices"
+    ],
+    "WordPencilEmbedding": [
+      "WordPencilBase",
+      "WordPencilSizes"
+    ],
+    "WordPencilIndices": [
+      "BoundedProgram",
+      "PencilAlgorithmChange"
+    ],
+    "WordPencilListing": [
+      "BoundedFin",
+      "WordPencilOrder"
+    ],
+    "WordPencilOrder": [
+      "PencilAlgorithmSearch"
+    ],
+    "WordPencilSizes": [
+      "WordFieldDefs",
+      "PencilCostStorage"
+    ],
+    "WordPencilTower": [
+      "WordPencilDescent",
+      "PencilAlgorithmSizes"
+    ],
+    "WordPencilTrace": [
+      "WordPencilEmbedding",
+      "WordField",
+      "PencilAlgorithmLift"
+    ],
+    "WordPencils": [
+      "WordPencilTower",
+      "PencilAlgorithm"
+    ],
+    "WordQuery": [
+      "WordGuarantee",
+      "CounterSimulation",
+      "MinskyMachine"
+    ],
+    "WordResize": [
+      "WordSchedule",
+      "WordEntry"
+    ],
+    "WordRowsGuarantee": [
+      "WordRowsSchedule",
+      "RipSolution"
+    ],
+    "WordRowsQuery": [
+      "WordRowsSchedule",
+      "CounterSimulation",
+      "MinskyMachine"
+    ],
+    "WordRowsSchedule": [
+      "WordResize"
+    ],
+    "WordRowsSolution": [
+      "WordRowsGuarantee",
+      "WordRowsQuery",
+      "MinskyRowsStatement",
+      "MinskyCompiler",
+      "MinskyTableBounds"
+    ],
+    "WordSchedule": [
+      "WordBounds",
+      "BoundedPick"
+    ],
+    "WordSlope": [
+      "WordSlopeTables"
+    ],
+    "WordSlopeEval": [
+      "WordSlopeField"
+    ],
+    "WordSlopeField": [
+      "WordFieldArithmetic",
+      "BoundedPick",
+      "SlopeAlgorithmField",
+      "SlopeAlgorithmRun"
+    ],
+    "WordSlopeLengths": [
+      "WordFieldDefs",
+      "BoundedPick",
+      "SlopeAlgorithmLengths"
+    ],
+    "WordSlopeRun": [
+      "WordSlopeEval",
+      "WordSlopeLengths"
+    ],
+    "WordSlopeTables": [
+      "WordSlopeRun",
+      "EntryAlgorithmColors"
+    ]
+  },
+  "extra_import_detected": "Mathlib.Data.Nat.Sqrt",
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "modules": 548,
+  "script_sha256_lf": "064d362fa3fc4174c0761bf4b1e124af92177c50411f1fba4c65a39f3460e2dd",
+  "status": "PASS",
+  "tree_sha256": "1ed519d4228aced022554be6a9c0a291f9135dd2baec713703d6e2fec4a9b677"
+}

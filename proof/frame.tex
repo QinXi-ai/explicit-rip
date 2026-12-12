@@ -1,0 +1,109 @@
+\section{The auxiliary sign frame}\label{app:frame}
+We prove \cref{prop:frame}. We first construct the scalar
+vectors and the bases for the first seed. The second seed needs
+a separate family of matrices with the degree weights in
+\eqref{eq:mask}. All finite choices will be made deterministically.
+
+\subsection{Scalar vectors and first-seed isometries}
+For $a$ at position $i$ in batch $c$, choose distinct
+$t_c\in\F_h$ for the batches and distinct $w_i\in\F_h$ for the
+positions. Take
+\[
+ b_a(x)=h^{-1/2}(-1)^{\Tr_{\F_h/\F_2}(t_c x^3+w_i x)}
+                                      \qquad(x\in\F_h).
+\]
+Within a batch these vectors are orthonormal. For different batches
+expand the square of the unnormalized character sum by displacement
+$z$. For cubic coefficient $t\ne0$ the linear coefficient of $x$
+inside the trace after differencing is $(tz)^{h/2}+tz^2$.
+Its vanishing requires $tz+t^2z^4=0$, giving at most four
+displacements. By character orthogonality the square is at most
+$4h$, giving $|\langle b_a,b_g\rangle|\le2/\sqrt h$.
+
+We use $J$ flat orthogonal matrices
+$V_i=\diag(\eps_i)\whr K$ with $\eps_i$ sign vectors.
+On the $J$ factors of $\cS$, the isometry $S_{a,s}$ inserts
+$V_i e_s$ in factor $c$ and applies a Walsh matrix of order $K$
+on each of the other factors. Its entries are $\pm K^{-J/2}$.
+Then $S_a$ is orthogonal and $P_{a,s}$ acts only on factor $c$.
+Thus the projections commute across batches. It suffices for
+\eqref{eq:compression} to prove that for all lists $D_i\subseteq[K]$
+\begin{equation}\label{eq:totallist}
+ \left\|\sum_{i=1}^J V_i 1_{D_i} V_i^*\right\|
+       \le C(1+\log K)^2\qquad\text{if }\ \sum_i |D_i|\le K,
+\end{equation}
+where $1_D$ is the coordinate projection. Indeed, partition any
+larger collection of pairs $(i,s)$ into sets of size at most $K$
+and use the triangle inequality.
+
+\heading{A concentration bound for signs}
+Let $F(\eps)=\sup_z\langle z,\eps\rangle$ with $\|z\|\le v$ on
+finitely many independent uniform signs, for real coefficient
+vectors and $v>0$. Then for $t>0$,
+\begin{equation}\label{eq:concentration}
+              \Pr(F>\E F+t)\le\exp(-t^2/(8v^2)).
+\end{equation}
+Here are details. Write
+$\operatorname{Ent}(Y)=\E(Y\log Y)-\E Y\log\E Y$ for $Y>0$.
+The functional is convex by weighted Cauchy--Schwarz applied to its
+second derivative. With $\E_i$ averaging the $i$th sign and
+$\operatorname{Ent}_i$ its entropy, the identity
+$\operatorname{Ent}(Y)=\E\operatorname{Ent}_i(Y)+
+\operatorname{Ent}(\E_i Y)$ and convexity give by induction
+$\operatorname{Ent}(Y)\le\sum_i\E\operatorname{Ent}_i(Y)$.
+For two equiprobable values $e^x,e^y$, $x\ge y$, Jensen's inequality
+for the logarithm bounds their entropy by
+$(e^x-e^y)(x-y)/4\le e^x(x-y)^2/4$.
+At each $\eps$ choose a maximizing $z$ in the closure. With $F^{(i)}$
+denoting the value when sign $i$ is flipped,
+$\sum_i(F-F^{(i)})_+^2\le4\sum_i z_i^2\le4v^2$.
+The two-point estimate gives, for $\lambda>0$,
+\[
+ \operatorname{Ent}(e^{\lambda F})
+ \le \tfrac12\lambda^2 \E\left[e^{\lambda F}
+                 \sum_i(F-F^{(i)})_+^2\right]
+ \le 2v^2\lambda^2\E e^{\lambda F}.
+\]
+This bounds the derivative of $\lambda^{-1}\log\E e^{\lambda F}$
+by $2v^2$. Integrating from zero and using the exponential tail
+bound at $\lambda=t/(4v^2)$ gives \eqref{eq:concentration}.
+
+\heading{Testing the total list}
+For a real unit vector $f$ supported on $l$ coordinates of modulus
+$l^{-1/2}$, draw all $JK$ signs independently and uniformly. Put
+\[
+ F=\sup_{\sum_i |D_i|\le K}
+      \left(\sum_i\|1_{D_i}\whr K^*\diag(\eps_i)f\|^2\right)^{1/2}.
+\]
+Every transformed coordinate has tail at most $2e^{-Kt^2/2}$ at
+absolute value $t$, by $\cosh u\le e^{u^2/2}$. The sum of the $K$
+largest squared coordinates is at most $K$ times the largest among
+all $JK$. Integrating the union bound gives
+$\E F^2\le 2(1+\log(2JK))$. Dualizing the Euclidean norm writes $F$
+as a supremum of linear forms of coefficient norm at most $l^{-1/2}$,
+since $\|\diag(f)\|=l^{-1/2}$ and the direct sum of Walsh matrices
+is orthogonal.
+
+Use \eqref{eq:concentration} with $t=8\sqrt{\log(2K)}$ and take
+the union over at most $(2K)^l$ choices at each $l$. The failure
+probabilities sum to at most $\sum_{l\ge1}(2K)^{-7l}<1$.
+Since $J=\sqrt K$, the bound on $\E F^2$ gives
+$\E F+8\sqrt{\log(2K)}\le 11\sqrt{1+\log K}$. Some array
+therefore passes all the tests
+\[
+         F^2\le121(1+\log K)\le256(1+\lceil\log_2 K\rceil)
+\]
+for every signed support. For fixed lists of total size at most $K$,
+integrate the signed level sets of an arbitrary real vector and
+apply \eqref{eq:layer} to the stacked transform. Squaring proves
+\eqref{eq:totallist}, also for complex vectors by real symmetry.
+Enumerate $2^{JK}$ arrays and at most $3^K$ signed supports, using
+the $K$ largest squared coordinates across all bases in each test.
+The squared coordinates have denominator $Kl$. Choose an array
+minimizing the worst score $F^2$ over nonempty signed supports,
+breaking ties in enumeration order. This uses only rational
+comparisons and achieves the smaller bound. The search takes
+$2^{O(J^3)}$ bit operations.
+
+\input{proof/frame_tests}
+

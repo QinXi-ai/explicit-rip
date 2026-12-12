@@ -1,0 +1,509 @@
+\section{Computing an entry from its indices}\label{app:access}
+An entry query supplies the prescribed dimension and two indices.
+We charge for reconstructing the frame on each query. The exact
+answer is a sign and the common scale $1/\sqrt M$. For error
+below $2^{-p}$, return the sign and a fraction with denominator
+$2^p$ and numerator of magnitude
+\[
+               \left\lfloor\sqrt{\left\lfloor 2^{2p}/M\right\rfloor}
+                      \right\rfloor .
+\]
+For every integer $u\ge0$, the test $u^2\le\lfloor 2^{2p}/M\rfloor$
+is equivalent to $u\le2^p/\sqrt M$, proving the error bound.
+Integer division and square root cost $(p+\log M)^{O(1)}$ bit
+operations. All norm statements concern the exact matrix.
+
+Use zero-based indices for computation. In a product of two index
+sets of sizes $u,v$, the index $(i,j)$ has code $iv+j$.
+In a vector over an alphabet of size $u$, coordinate zero is the
+least significant base-$u$ digit. A base column is ordered by
+$(a,s,\tau,x_1,X,z,l,i)$, with the frame index $i$ varying fastest.
+For a base row, the three frame indices precede the three components
+of $v$ and the modulation row. In the enlarged matrix the new Walsh
+index is most significant. Thus a column prefix of length at least
+$\ncol$ contains the entire first base copy.
+
+\subsection{Constructing the fields}
+To construct $\F_{2^s}$ deterministically in time polynomial in $s$,
+factor $s$ by trial division and extend successively by its prime
+factors. Store binary bases and multiplication structure constants
+in $O(s^3)$ bits. For a square-free
+polynomial $f$ over a binary extension $K$, compute the kernel of
+$z\mapsto z^2-z$ in $K[x]/(f)$ by binary linear algebra. By the
+Chinese remainder theorem its dimension equals the number of
+irreducible factors. If greater than one, any member outside
+$\F_2$ has both zero and one as components and splits $f$ by a
+greatest common divisor. Recurse to factor $f$. This uses time
+polynomial in the degree of $f$ and the binary degree of $K$.
+
+Suppose $K=\F_{2^h}$ and we need a prime degree $r$ over $K$.
+For $r=2$ choose a basis element $a$ of absolute trace one.
+A root $\alpha$ of $x^2+x+a$ satisfies
+$\alpha^{2^h}=\alpha+1$ by iteration, giving the required extension.
+For odd $r$, factor $1+x+\cdots+x^{r-1}$ over $K$ and adjoin a root
+of any irreducible factor to obtain $K'$ with $[K':K]\le r-1$.
+It contains a primitive $r$th root of unity. Starting at that root,
+repeatedly take an $r$th root inside $K'$ whenever one exists, using
+the factorization procedure. Each step multiplies the order by $r$,
+so there are at most $\log_2|K'|$ steps. At the terminal element $a$,
+$x^r-a$ is irreducible over $K'$. The $|K'|$-power Frobenius acts on
+a root by multiplication by a nonidentity $r$th root of unity in $K'$,
+so its orbit length is $r$. Adjoin a root. In this extension the
+fixed space of $z\mapsto z^{2^{hr}}$ is a field of size $2^{hr}$.
+Find its basis and multiplication structure constants by binary linear algebra.
+All polynomials factored above are square-free and the largest
+intermediate binary degree is at most $s^2$. This proves the
+polynomial time bound.
+
+For \cref{app:interpolation}, construct the field of size $2^{2d}$
+and take all needed subfields by Frobenius fixed spaces, ensuring
+consistent embeddings for $\F_Q$. We can choose $\theta$ of full
+degree $s=2d$ over $\F_2$, so it has degree $2m_i$ over each
+$\F_{H_i}$. Avoid the fixed subspaces of degrees $s/r$ for all
+prime divisors $r$ of $s$. Their total size is at most
+$s2^{s/2}<2^s$ for large $s$. Set the bits of $\theta$ one at a
+time so that the sum of the conditional fractions in the forbidden
+subspaces never increases. At least one choice has this property
+by averaging, and intersection sizes with each affine prefix are
+computed by linear algebra. The final sum is less than one and
+integral, hence zero.
+
+To choose a basis of one field over a subfield, scan the larger
+field's binary basis. Retain a vector whenever its products with
+the smaller field's binary basis increase the accumulated binary
+span. Each accepted vector adds the full smaller degree, since
+the previous span is a subspace over the smaller field. Compute
+traces by Frobenius powers and the dual bases and trace adjoints
+by solving linear systems. The $m_i^2$ polynomials in
+\eqref{eq:Bchoice} have $2m_i$ coefficients each, found by linear
+algebra in the powers of $\theta$. Since $m_i\le m\le d$, this takes
+time polynomial in $d$. For a given entry we evaluate each pencil
+only at its requested node.
+
+\subsection{Time and dimensions}\label{app:time}
+Fix the choices once for both the single-entry algorithm and the
+full output algorithm. For example, use increasing prime factors,
+the first available pivot, the ordered nullspace basis from row
+reduction, and lexicographically first factors or roots in the
+computed lists. Break a tie in the conditional fractions for
+$\theta$ by taking bit zero. These rules require no search through
+all field elements. Use the same ground field coordinates in both
+pencils and in the middle phase.
+
+Index binary arrays by their bit strings. A single entry of
+\eqref{eq:column} outside the auxiliary frame requires one evaluation
+of the cubic and of the sign polynomial at one point, Walsh signs
+given by binary dot products, the specified seeds of the two color
+tables, and \eqref{eq:basis}. There are only a fixed number of
+intermediate blocks and field towers. All these operations take
+$d^{O_D(1)}$ bit operations by the preceding construction.
+The changes in \cref{sec:sizes} require only integer arithmetic on
+the row and column indices, one Walsh sign and the common
+normalization. Computing the signs defining the frame in
+\cref{app:frame} costs $2^{O(J^{11})}$ bit operations.
+The $JK+QN_fm_f$ signs for the bases and the $C_a$ together take
+$J^{O(1)}$ bits. Each frame sign uses a scalar phase, one entry
+of $C_a$, one basis sign and Walsh signs. Even scanning all this
+saved data for each requested sign takes $d^{O(1)}$ bit operations.
+Thus the time for a single entry including setup is at most
+\begin{equation}\label{eq:access}
+                  2^{O(J^{11})}(\log M)^{O_D(1)}.
+\end{equation}
+Since $J^{11}=o(J^{56/5})$ and $\log M=\Theta_D(J^{56/5})$,
+this is $M^{o(1)}$. To output the entire
+matrix, construct the frame data once and reuse them. Including
+setup, the algorithm writes all signs in $Mn(\log M)^{O_D(1)}$ bit
+operations. This finishes the algorithmic assertion of
+\cref{thm:main}.
+
+For the polylogarithmic access version put
+$u=\lfloor\log_2 t\rfloor$ with $t=\lfloor\log_2 x\rfloor$.
+Change the formula for $j$ in \eqref{eq:selector} to
+$j=\lfloor(\lfloor\log_2 u\rfloor-21)/448\rfloor$, retaining
+$t$ in the numerator defining $E$. Then
+$2^{21}J^{56/5}\le u<2^{469}J^{56/5}$.
+The same lower bound for $E$ follows since $t\ge u$.
+The rounding loss $\log\Lambda_J=O_D(J\log J)$ and the exponent
+gap in \eqref{eq:gap} are unchanged. Hence $\log M\sim\log x$
+and $\log\log M=\Theta_D(J^{56/5})$ for either prescription.
+The factors $J^{7/10}$ and $J^{-1/20}$ give exactly the two rates
+in \cref{cor:entry}. Equation~\eqref{eq:access} becomes
+$(\log M)^{O_D(1)}$. Both selectors use only bit lengths, integer
+arithmetic and fixed constants. They require no dimension-dependent
+advice.
+
+\subsection{The reference sign functions}\label{app:search}
+The Boolean functions in the Lean development use ordered field
+searches. Both field algorithms give the same analytic bounds, but
+the signs can differ. For example, changing the output basis of
+the cubic can change the first bit of the sign polynomial's constant
+coefficient.
+
+The high and low $40j$ bits of $a$ give the batch and position.
+Use their integer codes for $t_c,w_i$ in the $46j$-bit field.
+Enumerate the first sign array by increasing binary code, with
+the lexicographically first (position, row) pair in the lowest bit,
+zero encoding the negative sign. Use the earliest minimizer. For
+the second array visit groups in increasing (batch, position) order
+and fix signs in lexicographic (row, block, coordinate) order.
+Use the tie rule of \cref{app:frame}. For every field search below
+use the first passing code in increasing order.
+
+In each sampler use the integer codes of the two seed components
+as evaluation nodes. Treat a word as consecutive coefficients from
+low to high bits, starting with the constant term. Pad on the high
+end with zeros. In \eqref{eq:slope} the low $\nu$ bits give $x$
+and the next $\nu$ bits give $y$. Zero-extend $u,v$ and retain the
+low bits at the final projection. For the cubic, put $X$ in the
+low $d$ bits and $z$ in the next $d$ bits. Pad and split into three
+equal blocks in increasing order. Use the first $224$ blocks of
+$100E$ output bits as coefficients in increasing degree, and take
+bit zero of the polynomial value as the sign exponent.
+
+Store binary vectors and intermediate field elements as bit arrays.
+At binary degree $s$, try all $2^s$ reductions for $X^s$ in the
+power basis. Compute a product by successive shifts with reduction.
+The reference test checks the field laws and absence of zero
+divisors on words. A valid reduction exists by the power basis theorem.
+For a required embedding choose a generator of the source over
+$\F_2$, then try each target element as its image, extending by
+power coordinates and testing the ring laws. Divisibility of the
+degrees gives existence. In each tower take the embedding of the
+node field in the top field to be the composite through the
+intermediate field of size $q$. In a relative extension $L/F$ of
+degree $r$, a candidate $a$ must give a bijection
+$(x_0,\ldots,x_{r-1})\mapsto\sum_i x_i a^i$ from $F^r$ to $L$.
+The trace-dual basis is unique.
+For $P=F_0:V\to\F_{H_i}^{m_i}$ split the $m$ coordinates of $V$
+into $m_i$ consecutive blocks, evaluating each block in the chosen
+relative power basis in order of increasing exponent.
+For the trace adjoint of $P$ and each
+standard column $y$, find $z\in\F_{H_i}^{m_i}$ such that
+\[
+ \Tr_{\F_{H_i}/\F_Q}((Pp)\trans z)=p\trans y
+                 \quad\text{for every }p\in V .
+\]
+The nondegenerate trace pairing gives uniqueness. Polynomial
+coordinates in \cref{app:interpolation} use the same power expansion.
+
+We can evaluate all these choices without changing which candidate
+wins. For a trial reduction $R$, shifting is multiplication by $X$
+modulo $f=X^s-R(X)$. The product of two words is therefore exactly
+the product in $\F_2[X]/(f)$. The test passes if and only if $f$
+is irreducible. Check $\gcd(f,f')=1$ and then that the binary
+kernel of $z\mapsto z^2-z$ has dimension one, as proved above.
+Equivalently, check that squaring is injective and that its fixed
+space is spanned by $1$. Indeed a repeated irreducible factor
+$g$ makes $f/g$ a nonzero element with square zero, whereas on a
+product of fields squaring is injective. Both checks are binary
+rank tests. In the power basis one obtains the columns of the
+squaring map by successive shifts with reduction.
+For a relative power basis test full binary rank of the columns
+$\beta_j a^i$, where the $\beta_j$ form a binary basis of the
+embedded smaller field. Inverting this matrix gives the unique
+coordinates. A trial embedding is binary linear by construction,
+so it suffices to check the unit and multiplication on pairs of
+binary basis vectors. Compute the unique dual and adjoint vectors
+by linear systems. These tests cost $d^{O(1)}$ per candidate.
+
+All fields have binary degree at most $2d$ for large $j$.
+This follows directly for the two towers, the scalar and label
+fields and the padded cubic. In each sampler $l_k\le n_0\le d$.
+Starting at $m'_0=l_0$, each round uses
+$\lambda'\le\lambda\le m'$ and $\nu=m'/2+O_D(1)$ by
+\eqref{eq:weaklengths} and the choice of $\nu$.
+Each ordered search thus tries at most
+$q^2$ words. Complete the preceding searches before each new search
+and save their results. There are only a fixed number of field
+stages, including the $4459$ rounds in each sampler. The saved
+reductions, linear maps and pencil coefficients occupy $d^{O_D(1)}$
+bits, and each query after setup costs $d^{O_D(1)}$ bit operations.
+Including the sign searches, setup takes at most
+\[
+  2^{O(J^{11})}+q^2 d^{O_D(1)}
+       \le M^{2/3}(\log M)^{O_D(1)}
+\]
+for large inputs, since $M\ge q^3$ and $J^{11}=o(d)$.
+Consequently even the reference family admits full output in
+$Mn(\log M)^{O_D(1)}$ bit operations. The sharper single-entry
+guarantees in \cref{cor:entry} use the first field algorithm.
+
+\subsection{A direct polynomial algorithm for Problem 9}\label{app:direct}
+Prescribe $n$ and use the iterated logarithm rule. The entries
+are exactly dyadic. We first prove the column case of
+\cref{cor:workspace}, then count searches for an implementation
+that saves tables. Both reproduce the reference signs.
+
+\heading{Computing with a constant number of long words}
+Here $d=\Theta(\log n)$ and $J^{56/5}=\Theta(\log d)$, so every
+fixed power of $J$ is $o(d)$. Work with binary words of $O(d)$
+bits. We can keep the entire first sign array and all $Q$ second
+sign arrays in $J^{O(1)}$ bits. In fixing each successive sign,
+enumerate all completions, masks, supports and lattice vectors,
+with the multiplicities of \cref{app:frame}. Even enumerating the
+whole integer box $[-8s,8s]^s$ and testing the squared norm uses
+$O(s\log(2s))$ bits per vector, where $s\le m_f$. A complete test,
+including all its block vectors, thus has a description of
+$J^{O(1)}$ bits. Scores and counters for the $2^{J^{O(1)}}$ trials
+also fit in $J^{O(1)}$ bits. Keep only the current trial and the
+running counts or minimum. This gives exactly the choices specified
+in \cref{app:search}.
+
+For the remaining operations recompute entries of auxiliary tables
+on demand. A degree-$s$ field with $s\le 2d$ needs a reduction
+word, a running product and a constant number of operands for
+shift-and-reduce arithmetic. Test the laws directly by looping
+over words. Inverses can be found by scanning words, and traces and
+Frobenius powers by iterated squaring and addition. For the sampler
+the number of rounds is fixed. Each round needs only a fixed number
+of words for its input, shifts, field parameters and Horner sums.
+The rational rates have fixed bit lengths and the search for a
+degree uses trial division as in \cref{app:samplers}.
+
+For each pencil, a relative coordinate vector fits in a word since
+$Q^m=H_i^{m_i}=q$ and $H_i^{2m_i}=q^2$. Scan candidates for a
+generator, its image in an embedding, or the coordinates of a single
+element, using the tests in \cref{app:search}. In particular the
+test of bijectivity can loop over two coordinate vectors. To compute
+one entry of $\widetilde B(z)$, find the two required trace-dual
+elements separately. The entry at $\theta$ is
+\[
+ ((R')^{-1}D')_{jk}
+   =\sum_{h'=0}^{m_i-1}(\theta a_j^* a_k^*)^{H_i^{h'}},
+\]
+by the duality in \cref{app:interpolation}. Accumulate this sum,
+recover its $2m_i$ coefficients in one word and evaluate at $z$.
+For one column in \eqref{eq:Bchoice}, find the corresponding column
+of $G_0$ by scanning vectors and testing the trace identity.
+Multiply by $\widetilde B(z)$ one row at a time, then invert $F_0$
+block by block. Thus no entire matrix of field elements is needed.
+
+Each scan uses only earlier stages. The depth is fixed and each
+loop visits at most $2^{O(d)}$ candidates. The cubic, \eqref{eq:basis}
+and index arithmetic take a constant number of further words.
+This gives $O(d)$ work bits and $2^{O(d)}=n^{O(1)}$ bit operations
+per sign, even with sequential access. Two index counters suffice
+for all signs since $\log M\sim\log n$. Equation~\eqref{eq:bits}
+gives $k_*$. At precision $p<w$ output zero, otherwise $\pm2^{-w}$.
+
+\heading{Counts when intermediate choices are saved}
+Put $B_s=|\mathcal N_s|$. Count two ternary objective evaluations
+per first-stage comparison. In the second stage, for each branch of
+each decision, loop over all $2^{N_f m_f}$ sign assignments, ignoring
+the bits already fixed. For each earlier matrix, every block on
+each side is absent or has one of $B_{r_f}$ values. Absence and
+the zero vector are distinct choices. Include empty masks and
+supports with zero loss. This gives exactly the same two conditional
+counts as the histograms and hence the same choices. Counting visits
+with multiplicities gives
+\[
+\begin{aligned}
+ V={}&2\cdot 2^{JK}3^K+2N_fm_f\,2^{N_fm_f}
+ \left[QB_{m_f}+\binom Q2(1+B_{r_f})^{2L}2^{L^2}\right]\\
+ \le{}&2^{272J^{23}}.
+\end{aligned}
+\]
+Here $B_s\le 2^{130s}$, $N_fm_f\le J^{23}$ and $L^2=J^{14}$.
+By padding surviving prefixes with zeros, forming one net takes
+at most $s(16s+1)2^{130s}$ coordinate trials including rejections.
+Add the trials for both nets to $V$ to obtain $S$. Since
+$\log_2 d=\Theta_D(J^{56/5})$, we have $\log_2 S=O(J^{23})=o(d)$.
+Thus $S^{b'}d^a\le 2^d=q$ eventually for all fixed $a,b'\ge0$,
+covering exact integer comparisons and sequential list scans.
+
+At field size $w$ the reductions and field-law
+tests have at most $6w^4$ cases, including the candidate word.
+A power generator and its coordinate table take at most
+$2w^3+w^2$ cases by testing the bijection on coefficient vectors
+and finding the preimage of each element. An embedding from size
+$u$ to $v$ has at most $v(2+2u^2)$ cases after the source power
+basis has been fixed. In a pencil use four field sizes
+$Q,H_i,q,q^2$, three source bases, three relative bases and three
+embeddings. The additional searches for the dual, the adjoint and
+the polynomial coefficients have at most $m_i^2q$, $mq^2$ and
+$m_i^2q^2$ cases, respectively. Indeed one relative coefficient
+vector ranges over just as many choices as one field element.
+Using $m_i\le m\le d\le q$ gives at most $57q^8$ cases per pencil.
+
+For the samplers, one input of length $l\le d$ has $1+5\cdot4459$
+field slots and at most $2l+4459(8l+3)$ field operations by
+Horner evaluation and one slope per round. There are four further
+fields for the scalar, its phase, the modulation polynomial and
+the cubic. Adding the pencils, sampler field tests and arithmetic
+calls, these four searches and the frame gives, for large $n$,
+\[
+\begin{aligned}
+ &114q^8 +44592\cdot6q^4+(71348d+26754)+24q^4+S\\
+ &\hspace{20mm}\le365793q^8\le q^9\le M^3 .
+\end{aligned}
+\]
+Each case or call costs $q^{O_D(1)}$ bit operations. Save reductions,
+images and inverse coordinate tables with $O_D(d)$-bit indices.
+Even full arithmetic tables at size $q^2$ have polynomial length
+in $q$. Use scans for inverses and repeated squaring for Frobenius.
+Each candidate map needs at most $q^2$ expansions, with a fixed depth
+of nested sums and conversions. The selector and index arithmetic
+take polynomial time in the input bit lengths. This gives a
+deterministic $(M+n+p)^{O(1)}$ bit bound including precision $p$.
+
+\clearpage
+\subsection{Finite counter machines for either prescription}\label{app:finite}
+Use a finite bank of natural number registers and a finite program
+with three instruction types. They are increment and jump, decrement
+with a separate zero branch, and halt. Start at address zero with
+registers $(x,r,c,0,\dots,0)$ and read the first register at halt.
+
+\begin{proposition}\label[proposition]{prop:machine}
+For each of the two prescriptions there is a fixed machine,
+independent of $x$, returning the other dimension at
+$(r,c)=(0,0)$ and $k_*=2^{640077E}$ at
+$(0,1)$, using the iterated logarithm rule. For $x=n$ it returns
+$w$ at $(0,2)$ with $M=4^w$. The request
+$(r,c)=(i+1,j)$ gives a bit for the entry with zero-based indices
+$(i,j)$, with one denoting a positive sign. For a fixed integer
+$a$, each request takes at most $(x+2)^a$ transitions. Summed
+over the headers and all entries, starting afresh each time,
+the count is at most $(x+2)^{a+4}$. Normalizing by $1/\sqrt M$ gives the
+iterated logarithm rates in \cref{cor:entry} at the full order
+\eqref{eq:strongorder} for sufficiently large $x$.
+\end{proposition}
+
+\begin{proof}
+Keep the field searches of \cref{app:search}. With mixed-radix
+codes choose the first minimizer of the worst first-stage score in
+Appendix~\ref{app:frame} and the first complete second family passing
+\eqref{eq:gramtest} and \eqref{eq:crosstest} for all ordered
+pairs of distinct groups and masks supported on the chosen blocks.
+Deleting outside edges preserves the tested sum and can only lower
+the threshold. Appendix~\ref{app:frame} gives existence. Clear
+denominators and square for integer comparisons. These arrays depend
+only on the level and can differ from those of \cref{app:search}.
+They satisfy \cref{prop:frame}, so assembly and resizing apply again.
+
+For positive levels put $t=\lfloor\log_2 x\rfloor$ and
+$u=\lfloor\log_2 t\rfloor$. We have
+$4000j\le 2^{448j+21}\le u$, so $J^{100}\le t$.
+The second family takes $QN_fm_f\le J^{25}$ sign bits.
+A mask takes $L^2$ bits and all the grid vectors of a trial
+take $O(m_f\log(2m_f))$ bits. Thus every complete search word
+has $O(\log(x+2))$ bits, as do all field and index words in
+\cref{app:direct}. This also holds when $x=M$, since
+$\log n\sim\log M$. If $j<4$, $E<J^{56/5}$ or $J<M_2$, use
+the all-positive base before resizing. At small inputs take the
+integer logarithms of zero to be zero, truncate subtraction at
+zero and use zero for division by zero.
+
+As in \cref{app:direct}, recompute words by bounded loops. Before
+each loop evaluate its length and a ceiling on the accumulator.
+Clip the initial value and each update at this ceiling. The body
+receives the input, index and current accumulator. Pair two
+integers of maximum $v$ by listing pairs in successive square shells
+below $(v+1)^2$. Unpair by scanning shells. Count positive multiples
+up to the dividend for division. For bit extraction cap the powers
+of two at an integer larger than the operands. Thus
+all elementary operations use polynomially many unit changes and
+zero tests on polynomially bounded integers. By induction each
+loop has polynomial length and a uniform polynomial bound on the
+body cost, since the accumulator is bounded in advance. The number
+of sampler rounds is fixed.
+
+After expanding arithmetic and clipping into counter operations,
+charge $v+1$ for reading a register of value $v$ and one for
+each other expression node evaluated,
+plus one per loop iteration. A copy transfers units
+to the destination and a temporary register, then restores the source.
+Assign scratch registers by syntax depth. A loop keeps its remaining
+length, index and accumulator in three registers and reuses the same
+scratch registers for its body. On return only the result register
+has changed. Induction gives at most $c_0 W+x+2$ transitions for
+expression cost $W$, including clearing the first input and moving
+the result there. Indeed every returned value is at most its
+expression cost. Thus discarding a test value or moving an
+accumulator costs at most a constant times the work already charged
+at that node or iteration. The multiplier $c_0$ depends only on
+the fixed syntax tree.
+This gives the claimed uniform exponent $a$. In the column case the
+power-of-four rounding gives $M\le4(n+1)$. In the row case
+$n=2^{t+28j}\le(M+1)^2$ by $28j\le t$. These bounds give at most
+$(x+2)^4$ requests including the headers.
+\end{proof}
+
+\clearpage
+\subsection{Binary input, output and space}\label{app:binary}
+Use Mathlib's deterministic stack Turing machine model
+\texttt{TM2}. There is one stack per register and one for input,
+scratch and output. The alphabet consists of two digits and a separator.
+Write $\ell(v)$ for the binary length of $v$, with $\ell(0)=0$.
+For a run of $t'$ counter transitions put
+$X=x+r+c+t'+2$ and $L'=\ell(X)$. The simulator uses at most
+\[
+       t'(2L'+5)+4L'+5\quad\text{transitions},\qquad
+       16L'\quad\text{symbols per stack}.
+\]
+
+The input stack contains $x,r,c$ in binary, most significant digit
+first, with a separator after each number. All other stacks are
+empty. Moving the digits to their registers costs at most $3L'+3$
+transitions and leaves low digits on top. After $v$ counter steps
+each register is at most $\max(x,r,c)+v$, hence has length at most
+$L'$. To increment, pop the trailing ones, recording one marker
+per digit on the scratch stack. Replace the next zero or the end
+of the word by one. Unwind the markers by pushing zeros. For a
+positive decrement interchange the two digits, omitting a new
+leading zero. An empty register takes the zero branch directly.
+Each instruction costs at most $2L'+5$ transitions and leaves
+the scratch stack empty. One transition starts the output phase.
+Moving register zero back to the scratch stack and halting costs
+at most $L'+1$ transitions, leaving the answer most significant
+digit first.
+
+Every transition pushes at most once. Bound each stack length
+by its initial length plus elapsed time, starting this estimate
+anew for input, each individual instruction and output. This
+gives the stated bound at every transition boundary. The finitely
+many labels have finite operation trees on a finite alphabet and
+finite local state. Each transition therefore costs bounded time
+on an ordinary multitape machine.
+
+In \cref{prop:machine} we have $X\le(x+2)^{a+5}$.
+The displayed transition bound is at most $X^{16}$, and
+$\ell(X)\le(a+5)\ell(x+2)$. Thus both the polynomial time exponent
+and the multiplier in the space bound can be taken to be $16(a+5)$.
+Two index counters suffice to stream the signs. Decode a halted
+empty answer as zero and emit one bit per sign. This proves
+\cref{cor:workspace}. For prescribed rows use the numerical conversion
+at the start of this appendix.
+
+\heading{A binary answer at any precision for prescribed columns}
+Extend the program for headers and signs by $p+1$ queries for the
+common magnitude at denominator $2^p$,
+\[
+   (x,r,c)=(n,4(n+1)+p+1,k),\quad 0\le k\le p .
+\]
+The address cannot coincide with a row query because $M\le4(n+1)$.
+Return one exactly when $w+k=p$. If $b_k$ denotes this answer and
+$s_{ij}\in\{-1,1\}$ is the decoded sign, then
+\[
+   \left|s_{ij}\frac{\sum_{k=0}^p b_k 2^k}{2^p}
+       -\Psi_{ij}\right|<2^{-p}.
+\]
+Indeed the approximation is exact when $p\ge w$ and is zero otherwise.
+
+The extra branch needs no calculation of $2^p$. For $b=n+p$ the
+inputs satisfy $n\le b$, $r\le5(b+1)$ and $k\le b+2$. Apply
+the same compiler with $b$ used only in the analysis.
+Put $s=n+p+2$. For some fixed $A$, each precision query costs
+at most $s^A$ transitions and $A\ell(s)$ symbols per stack.
+The ordinary queries retain these bounds with $p=0$. With shared
+magnitude bits the total transition bound is
+\[
+       (Mn+3+p+1)s^A\le s^{A+4}.
+\]
+To print each entry in full, request its sign and repeat the
+magnitude queries in decreasing order of $k$. Even counting these
+repetitions gives $Mn(p+2)+3\le(n+1)s^2+3\le s^3$ queries,
+since $4n(p+2)\le s^2$. Forming an address, resetting the stacks
+and decoding one answer cost $O(\log s)$ bit operations per query.
+Thus ordinary sequential output takes $O(s^{A+4})$ bit operations
+and $O(\log s)$ work bits.
+

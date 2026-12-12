@@ -1,0 +1,286 @@
+\section{Walsh inversion and modulation}\label{app:walsh}
+We prove \cref{prop:mod}. Here $G=\F_2^{2d}$, $q=2^d=T^D$, and
+$F(x,y)=q^{-1}(-1)^{\mathcal Q(x,y)}$ for any nondegenerate binary
+bilinear form. We use the following elementary estimate twice. If
+$l\ge1$ and $z$ is supported on at most $l$ points then
+\begin{equation}\label{eq:layer}
+ \int_0^\infty |\{j:|z_j|>t\}|^{1/2}\du t
+                         \le\sqrt{1+\log l}\,\|z\|_2 .
+\end{equation}
+With $z_j^*$ the decreasing rearrangement of the moduli, the
+integral equals $\sum_{j=1}^l z_j^*(\sqrt j-\sqrt{j-1})$, giving
+the bound by Cauchy--Schwarz. Integrating the indicators multiplied
+by the original phases recovers $z$.
+
+\subsection{From additive energy to a dense affine slice}
+For a nonempty set $A$ in a binary vector space, write $\cE(A)$ for
+the number of ordered quadruples in $A^4$ with sum zero.
+
+\begin{lemma}\label[lemma]{lem:energy}
+If $a=|A|$, $K_0\ge1$ and $\cE(A)\ge a^3/K_0$, some binary affine subspace
+$V_0$ satisfies
+\begin{equation}\label{eq:energy}
+ |A\cap V_0|^2\ge K_0^{-23}a|V_0|,\qquad
+ |A\cap V_0|\ge K_0^{-23}\max(a,|V_0|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Shannon entropy $H$ in bits. The entropic Ruzsa distance is
+\[
+ d[X;Y]=H(X'+Y')-\tfrac12(H(X)+H(Y)),
+\]
+with $X',Y'$ independent copies of the two marginal laws.
+The entropic Marton theorem of Gowers, Green, Manners and
+Tao~\cite[equation (1.1) and Theorem 1.8]{GGMT} gives, for any
+two laws on the same finite binary vector space, a linear subspace
+$H_0$ for which
+\[
+       d[X;U_{H_0}]+d[Y;U_{H_0}]\le 11d[X;Y],
+\]
+where $U_{H_0}$ is uniform on $H_0$.
+
+Choose $(X_1,X_2,X_3,X_4)$ uniformly from the additive quadruples
+of $A$ and set $S=X_1+X_2=X_3+X_4$. Given $S=s$ in its support,
+$X_1,X_3$ are independent with the same uniform law $Z_s$ on
+$A_s=A\cap(A+s)$, and they determine the remaining two coordinates.
+Put $h_s=H(Z_s)$, $\bar h=\E_s h_s$, using the actual weights
+$|A_s|^2/\cE(A)$. Then
+\[
+ \begin{aligned}
+ H(S)+2\bar h&=\log_2\cE(A)\ge3\log_2 a-\log_2 K_0,\\
+ H(S)+\bar h&=H(X_1,X_2)\le2\log_2 a .
+ \end{aligned}
+\]
+Thus $\log_2 a-\bar h\le\log_2 K_0$. By conditional independence
+and permutation symmetry of the quadruple, $d_s=d[Z_s;Z_s]$ obeys
+\[
+ \E_s d_s=H(X_1+X_3\mid S)-\bar h
+   \le H(S)-\bar h\le2(\log_2 a-\bar h).
+\]
+Choose $s$ with $(\log_2 a-h_s)+11d_s\le23\log_2 K_0$.
+Apply the cited theorem to two copies of the law $Z_s$. For the
+resulting $H_0$ and the quotient map $\pi$ put
+\[
+   u=H(\pi Z_s),\qquad v=\log_2|H_0|-h_s+u .
+\]
+Both are nonnegative, since the entropy inside a coset is at most
+$\log_2|H_0|$. Adding an independent uniform element of $H_0$
+uniformizes each coset while preserving the quotient law. Hence
+$u+v=2d[Z_s;U_{H_0}]\le11d_s$.
+The most populated coset $V_0$ for $A_s$ has log-cardinality of
+its intersection at least the conditional entropy $h_s-u$.
+Thus, writing $m'=|A\cap V_0|$, we have
+\[
+ \begin{gathered}
+ \log_2 m'\ge h_s-u=\log_2|H_0|-v,\\
+ \log_2(a/m')+\log_2(|V_0|/m')
+      \le \log_2a-h_s+u+v\le23\log_2 K_0 .
+ \end{gathered}
+\]
+This proves the first inequality of \eqref{eq:energy}. The second
+follows from $m'\le\min(a,|V_0|)$.
+\end{proof}
+
+\subsection{An inverse estimate for Walsh submatrices}
+\begin{lemma}[Inverse estimate]\label[lemma]{lem:inverse}
+If $E,Y\subseteq G$ have size at most $qT^{.80}$ each and
+$\|F[E,Y]\|\ge T^{-.01}$, there is an affine binary space
+$V_0=x_0+U$ and a subset $A\subseteq E$ such that for
+$m'=|A\cap V_0|$,
+\begin{equation}\label{eq:dense}
+ qT^{-39}\le |V_0|\le qT^{39},\qquad
+ |Y|(m')^2\ge q^2|V_0|T^{-37.834}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose a unit vector supported on $E$ whose image under $F^*$
+has norm at least $T^{-.01}$ on $Y$. Apply \eqref{eq:layer} on
+this one side and the triangle inequality for the image norm.
+Since $1+\log(qT^{.80})=o(T^{.002})$, there exist
+$A\subseteq E$, $a=|A|>0$, and $|c_x|=1$ with
+\[
+          \sum_{y\in Y}\left|\sum_{x\in A}
+                    c_x(-1)^{\mathcal Q(x,y)}\right|^2
+                                      \ge q^2a T^{-.022}.
+\]
+The trivial bound on each inner sum gives
+$a\ge q^2 T^{-.022}/|Y|\ge qT^{-.822}$. Cauchy--Schwarz on $Y$
+and the fourth moment on all of $G$ give
+\[
+ \frac{q^4a^2 T^{-.044}}{|Y|}
+ \le\sum_{y\in G}\left|\sum_{x\in A}c_x(-1)^{\mathcal Q(x,y)}\right|^4
+ \le q^2\cE(A).
+\]
+Only additive quadruples survive by nondegeneracy, and their weights
+have modulus one. As $a|Y|\le q^2T^{1.60}$ this implies
+$\cE(A)\ge a^3T^{-1.644}$. By \cref{lem:energy}, some $V_0$
+satisfies
+\[
+ (m')^2\ge a|V_0|T^{-37.812},\qquad
+             aT^{-37.812}\le |V_0|\le aT^{37.812}
+\]
+since $23\cdot1.644=37.812$. Use
+$qT^{-.822}\le a\le qT^{.80}$ and
+$a|Y|\ge q^2T^{-.022}$ to get \eqref{eq:dense}.
+\end{proof}
+
+\subsection{A moment estimate for constant vectors}
+Fix $s=112$. Use the first $2s\log_2 T$ output bits from
+\cref{cor:extract} as the coefficients of a polynomial of degree
+below $2s$ over $\F_T$. There are enough bits since $2s<2D/3$.
+Evaluate it at all field elements and apply a fixed nonzero binary
+linear functional to each value, converting a bit $b'$ to $(-1)^{b'}$.
+For a uniform seed any $2s$ signs are independent and unbiased by
+polynomial interpolation. Each sign is a binary character of the
+seed. For $x\in G$ call the resulting vector of signs $\eps(x)$ and set
+\begin{equation}\label{eq:mod}
+            W_x=\diag(\eps(x))\whr{T},\qquad u_{x,l}=W_x e_l .
+\end{equation}
+For every affine $V_0$ of size at least $qT^{-39}$, $v\in\C^T$ and $r\in\{s-1,s\}$,
+\begin{equation}\label{eq:mom}
+ \sum_{x\in V_0,\ l\in[T]}|\langle u_{x,l},v\rangle|^{2r}
+           \le C_s |V_0|T^{1-r}\|v\|^{2r}.
+\end{equation}
+Indeed fix $l$ and expand the $r$ factors and $r$ conjugate factors.
+If every row occurs an even number of times, the product of its
+seed signs is identically one. These terms cost at most
+$(2r-1)!!\,T^{-r}\|v\|^{2r}$ in the average over $x$, by summing
+absolute values over pairings of the row indices. Otherwise the
+product is a nontrivial binary character of the seed, since it has
+mean zero for uniform coefficients. By \cref{cor:extract} the total
+error from these terms is at most
+\[
+         T^{-118}\left(T^{-1/2}\|v\|_1\right)^{2r}
+                                  \le T^{-118}\|v\|^{2r}.
+\]
+Summing over $l$ proves \eqref{eq:mom} with $C_s=(2s-1)!!+1$.
+This bound is simultaneous
+for all constant vectors, including those chosen using the table.
+
+For \eqref{eq:line} take a unit vector $v$ and fix $X$.
+The set of $(X,z)$ is affine of dimension $d$. With
+$a_{z,l}=|\langle u_{(X,z),l},v\rangle|^2$ we have
+\[
+ \frac1q\sum_{z,l}a_{z,l}\ind_{\{a_{z,l}>T^{-.99}\}}
+ \le\frac{T^{.99(s-1)}}q\sum_{z,l} a_{z,l}^s
+ \le C_s T^{-.01(s-1)}=o(T^{-1}).
+\]
+Use the threshold on every remaining index in $I_z$ and scale.
+Summing over an orthonormal basis of the extra factor proves the
+tensor assertion there.
+
+\subsection{Many columns at one physical point}
+Denote by $\mathcal K$ the modulated matrix of \cref{prop:mod}.
+For any sets $\cX,\cY\subseteq G\times[T]$ and their projections
+$\overline{\cX},\overline{\cY}$ to $G$,
+\begin{equation}\label{eq:dom}
+      \|\mathcal K[\cX,\cY]\|\le\|F[\overline{\cX},\overline{\cY}]\|.
+\end{equation}
+Indeed $(z_{x,l})_l\mapsto\sum_l u_{x,l}z_{x,l}$ is an isometry
+at each point. Factor the restricted matrix through the unmodulated
+one tensored with $I_T$. In particular the inverse estimate requires
+only counts of distinct physical points.
+
+Let $\cX,\cY$ be any nonempty subrectangle of the sets in the
+proposition and $a=|\cX|$, $b'=|\cY|$, counting modulation indices.
+Take coefficients on both sides of modulus at most one, writing
+$f_{y,j}$ for the right coefficients. We first bound the bilinear
+form by $2T^{-.01}\sqrt{ab'}$. Write
+$\chi_0(x,y)=(-1)^{\mathcal Q(x,y)}$ and
+\[
+ h(x)=\frac1{b'}\sum_{(y,j)\in\cY} f_{y,j}\chi_0(x,y)u_{y,j},\quad
+ t_*=T^{-.81},\quad
+ E=\{x\in\overline{\cX}:\max_l|\langle u_{x,l},h(x)\rangle|>t_*\}.
+\]
+We claim $\|F[E,Y]\|<T^{-.01}$ for $Y=\overline{\cY}$.
+
+\heading{Testing dual cosets}
+Suppose otherwise and use \cref{lem:inverse}. Put
+$P=A\cap V_0$, $m'=|P|$, $V_0=x_0+U$. The right annihilator
+$U^\perp=\{w:\mathcal Q(u,w)=0\text{ for all }u\in U\}$ has size
+$q^2/|V_0|$ by nondegeneracy. By \eqref{eq:dense} both $|V_0|$
+and $|U^\perp|$ are at least $qT^{-39}$.
+For each $x\in P$ choose one $l_x$ with
+$|a_x|>t_*$, where $a_x=\langle u_{x,l_x},h(x)\rangle$.
+Put $c_x=a_x/|a_x|$. For all $y\in G$ set
+\[
+          z(y)=\sum_{x\in P}c_x\chi_0(x,y)u_{x,l_x}.
+\]
+Vector-valued Parseval and the containment $P\subseteq x_0+U$ give
+\begin{equation}\label{eq:dualcov}
+ \sum_{y\in G}\|z(y)\|^2=q^2m',\qquad
+      z(y+w)=\chi_0(x_0,w)z(y)\quad(w\in U^\perp).
+\end{equation}
+Expanding $z$ gives
+$\sum_{\cY} f_{y,j}\langle z(y),u_{y,j}\rangle
+=b'\sum_{x\in P}\overline{c_x}a_x=b'\sum_{x\in P}|a_x|$.
+Apply H\"older to the actual right indices and then enlarge the
+nonnegative sum to all $G\times[T]$. This gives
+\begin{align}
+ (m'b't_*)^{2s}
+ &<\left|\sum_{(y,j)\in\cY}f_{y,j}\langle z(y),u_{y,j}\rangle\right|^{2s}
+    \le (b')^{2s-1}\sum_{y,j}|\langle z(y),u_{y,j}\rangle|^{2s}.
+ \label{eq:actualright}
+\end{align}
+By \eqref{eq:dualcov}, $z$ is constant up to sign on each coset.
+Thus when we translate the full sum, $z(y)$ is a fixed test
+vector for \eqref{eq:mom} as $w$ ranges over $U^\perp$, even though
+$z$ depends on the modulation matrices. We obtain
+\[
+ \begin{aligned}
+ \sum_{y,j}|\langle z(y),u_{y,j}\rangle|^{2s}
+ &=\sum_{y}\E_{w\in U^\perp}
+             \sum_j|\langle z(y),u_{y+w,j}\rangle|^{2s}\\
+ &\le C_s T^{1-s}\sum_y\|z(y)\|^{2s}.
+ \end{aligned}
+\]
+On the other side test $z(y)$ against its own unit direction
+$v_y$ when nonzero. H\"older on $P$ followed by \eqref{eq:mom}
+on $V_0$ with moment parameter $s-1$ gives
+\[
+ \|z(y)\|^{2s-2}
+ \le (m')^{2s-3}\sum_{x\in P}|\langle u_{x,l_x},v_y\rangle|^{2s-2}
+ \le C_s(m')^{2s-3}T^{2-s}|V_0|.
+\]
+Apply this pointwise bound to all but two powers in the last sum
+over $y$, then use Parseval in \eqref{eq:dualcov}. Cancelling
+$(m')^{2s-2}(b')^{2s-1}$ in \eqref{eq:actualright} yields
+\[
+ b'(m')^2 t_*^{2s}\le C_s^2 T^{3-2s}q^2 |V_0|,
+ \qquad b'(m')^2\le C_s^2 T^{3-.38s}q^2|V_0|.
+\]
+This contradicts \eqref{eq:dense}, since $b'\ge |Y|$ and
+$3-.38s=-39.56<-37.834$.
+
+\heading{Returning to the full block}
+By \eqref{eq:dom} the rows above $E$ have norm below $T^{-.01}$
+against $\cY$, including all their modulation indices. On all other
+rows use the threshold directly. The form is bounded in modulus by
+\[
+ T^{-.01}\sqrt{ab'}+ab't_*/q\le2T^{-.01}\sqrt{ab'},
+\]
+using $\sqrt{ab'}\le qT^{.80}$. This holds on every subrectangle.
+Apply \eqref{eq:layer} to each of two arbitrary unit vectors,
+retaining their phases. The extra factor is at most
+$1+\log(qT^{.80})$, giving $T^{-.008}$ for large $T$.
+
+For clarity, $u=\log_2 T\ge2^{14}$ suffices throughout this
+appendix. Indeed $C_s\le2^{8s}\le T^{.11}$ handles the line
+bound, and $C_s^2<T^{1.726}$ gives the strict contradiction on
+dual cosets. For both uses of \eqref{eq:layer},
+$2(1+\log(qT^{.80}))\le 2^{13}u\le 2^{u/500}$, since
+$u/500-\log_2 u$ is increasing in this range. This proves
+\cref{prop:mod}.
+
+\begin{remark}
+The dependence on the actual free coordinates in
+\eqref{eq:lambda} matters. Suppose one used
+$W_{(x_1,X,z)}=W_{(X,z)}$ on triples and then allowed an arbitrary
+injection $(a,b)\mapsto(a,b,0)$. For the pairing
+$a\cdot d'+b\cdot c$ between $(a,b)$ and $(c,d')$ over $\F_2^d$,
+restrict both sides to second coordinate zero and one fixed
+modulation index. Every entry would be $1/q$, giving norm one on
+$q$ points per side. In the matched blocks the projection to
+$(X,z)$ instead identifies the entire free parameter space.
+\end{remark}
+

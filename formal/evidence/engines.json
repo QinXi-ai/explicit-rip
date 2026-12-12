@@ -1,0 +1,130 @@
+{
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "version": "4.37.0-rc1"
+    }
+  },
+  "sha256_lf": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "roots": [
+    "ExplicitRIP.RipSize.Algorithm.problem_nine",
+    "ExplicitRIP.RipSize.Algorithm.full_support",
+    "ExplicitRIP.RipSize.Algorithm.full_support_columns",
+    "ExplicitRIP.RipSize.Algorithm.explicit_families",
+    "ExplicitRIP.RipSize.Algorithm.target_vanishes",
+    "ExplicitRIP.RipSize.Algorithm.support_eq",
+    "ExplicitRIP.RipSize.Algorithm.approximate_error",
+    "ExplicitRIP.gramDelta_isLeast",
+    "ExplicitRIP.RipSize.Blocks.all_classes",
+    "ExplicitRIP.RipSize.Algorithm.main_obstruction",
+    "ExplicitRIP.RipSize.Algorithm.slow_obstruction",
+    "ExplicitRIP.Statement.answer",
+    "ExplicitRIP.Statement.machine_answer",
+    "ExplicitRIP.Statement.machine_rows_answer",
+    "ExplicitRIP.Statement.bit_answer",
+    "ExplicitRIP.Statement.bit_rows_answer",
+    "ExplicitRIP.Statement.numeric_answer",
+    "ExplicitRIP.Tape.simulation",
+    "ExplicitRIP.Tape.simulation_cost",
+    "ExplicitRIP.Statement.approximation_error",
+    "ExplicitRIP.Bounded.ternary",
+    "ExplicitRIP.Statement.machine_program",
+    "ExplicitRIP.Statement.machine_rows_program",
+    "ExplicitRIP.Bounded.Construction.guarantee",
+    "ExplicitRIP.Bounded.Construction.rowGuarantee",
+    "ExplicitRIP.Bounded.Counter.compile_linear",
+    "ExplicitRIP.Bounded.FiniteMachine.outputs_unique",
+    "ExplicitRIP.Statement.delta_eq",
+    "ExplicitRIP.RipSize.Algorithm.Direct.direct_answer",
+    "ExplicitRIP.RipSize.Algorithm.Enumeration.selected",
+    "ExplicitRIP.RipSize.Algorithm.Binary.Reference.reduction_cost",
+    "ExplicitRIP.RipSize.Algorithm.BruteFrame.selected_setup",
+    "ExplicitRIP.Slope.Algorithm.preparedLibrary_eq",
+    "ExplicitRIP.RipSize.Data.fixedColor_no_rip",
+    "ExplicitRIP.RipSize.Data.sharedColumn_no_rip"
+  ],
+  "catalog_coverage": {
+    "thm": 1424,
+    "def": 35,
+    "inductive": 1
+  },
+  "catalog_sha256_lf": "c9aed9700671f440e090e1b272fa27433901e4b3d9358fdca7e81a10c36cbfd3",
+  "declaration_records": {
+    "inductive": 1137,
+    "quot": 4,
+    "def": 13344,
+    "thm": 53116,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "distinct_constant_names": 70036,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "PASS",
+  "sha256": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "file_bytes": 558581905,
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "script_sha256_lf": "eb24995f41163fffebb11eb762188c8e7285ff3fd495c7531280a933f2893b63",
+  "comparison_scope": "none",
+  "engines": {
+    "con-ron": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "con-ron",
+      "binary_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9",
+      "elapsed_seconds": 14.64,
+      "message": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-ron: accepted 67606 declarations (--verified)"
+    },
+    "con-leche": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "con-leche",
+      "binary_sha256": "8fff3f055d032b66d5262cb6db4fb916328b4931a98634630f7481b1e3449308",
+      "elapsed_seconds": 11.21,
+      "message": "con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-leche: stats: phases: parse 2.4s (index 0.0s), check 8.5s\ncon-leche: stats: check pool: 8.571s wall, 16 workers, 67606 records, busy 134.125s (97.8%); tail 0.196s after the last start, 16 busy then, 0.311s worker-time in it (9.9%)\ncon-leche: stats: slowest checks: 0.258s theorem LinearMap.trace_comp_comm (#43014); 0.245s theorem _private.Mathlib.Analysis.InnerProductSpace.Rayleigh.0.ContinuousLinearMap.norm_eq_iSup_rayleighQuotient._proof_1_5 (#65576); 0.224s theorem ExplicitRIP.RipSize.Algorithm.col_shape._proof_1_3 (#65701); 0.210s theorem Lean.Grind.Ring.OfSemiring.mul_helper (#24179); 0.206s theorem _private.CubicRectangle.0.ExplicitRIP.Cubic.rect_ordered_false._proof_1_4 (#63761)\ncon-leche: stats: peak RSS 0.84 GiB\ncon-leche: accepted 67606 declarations (--verified)"
+    },
+    "nanoda": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "nanoda_bin",
+      "binary_sha256": "5c34d6124b19dfd23c7d0377b520893cf8adec5c23fa0c809dde9e38eb201ffe",
+      "elapsed_seconds": 47.26,
+      "message": ""
+    },
+    "paranoid": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "leanchecker-paranoid",
+      "binary_sha256": "7a2b8415adf629cc55e4de86243ba0b5198e9af75b3181491363c1d18cd622f1",
+      "elapsed_seconds": 297.77,
+      "message": "Lean default kernel accepts the solution"
+    },
+    "lean": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "leanchecker",
+      "binary_sha256": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+      "elapsed_seconds": 238.91,
+      "message": "Lean default kernel accepts the solution"
+    },
+    "lean4lean": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "lean4lean",
+      "binary_sha256": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97",
+      "elapsed_seconds": 464.31,
+      "message": "[anonymous]:thmDecl IntermediateField.algHomAdjoinIntegralEquiv_symm_apply_gen: lean4lean took 168182\nchecked 67603 declarations"
+    }
+  },
+  "source_tree_sha256": null
+}

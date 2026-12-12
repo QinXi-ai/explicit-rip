@@ -1,0 +1,142 @@
+\subsection{The second seed and the degree weights}
+Write $N=N_f$, $r=r_f$, $m'=m_f=Lr$. We choose the matrices
+$C_a$ successively in scalar order, with entries $\pm N^{-1/2}$.
+Assume the earlier matrices have norm at most two. Draw the next
+matrix $Z=[Z_i]_{i=1}^L$ with independent normalized signs. For the
+real unit ball in dimension $s$ use the net
+\[
+ \mathcal N_s=\{z/(8\sqrt s):z\in\mathbb Z^s,\ \|z\|^2\le64s\}.
+\]
+Rounding towards zero gives error at most $1/8$. Its cardinality
+is at most $e^{64s}(\sum_{n\in\mathbb Z}e^{-n^2})^s\le e^{65s}$
+by summing the Gaussian weight.
+
+\heading{The Gram test}
+For each $x\in\mathcal N_{m'}$ require
+\begin{equation}\label{eq:gramtest}
+       \big|\|Zx\|^2-\|x\|^2\big|\le t,\qquad t=256\sqrt{m'/N}.
+\end{equation}
+For a row of unnormalized signs put $\zeta=\sum_j\eps_j x_j$.
+Its absolute tail is at most $2e^{-u^2/2}$ at $u$, so integration
+gives $\E|\zeta|^{2k}\le 2^{k+1}k!$. The centered variable
+$\theta=\zeta^2-\|x\|^2$ satisfies
+$\E|\theta|^k\le 2\cdot4^k k!$ for $k\ge2$ by convexity. Hence
+for $|\lambda|\le1/8$,
+\[
+ \E e^{\lambda\theta}\le 1+2\sum_{k\ge2}(4|\lambda|)^k
+                                  \le e^{64\lambda^2}.
+\]
+Eventually $t\le1$. Taking $\lambda=\pm t/128$ over the independent
+rows gives failure probability at most
+$2e^{-Nt^2/256}=2e^{-256m'}$. The expected number of failed Gram
+tests is below $1/4$. For a matrix passing all of them, approximate
+a unit eigenvector of $Z^*Z-I$ by a net vector. The quadratic form
+changes by at most $2/8$ times the centered norm, so
+$\|Z^*Z-I\|\le(4/3)t$. In particular $\|Z\|\le2$.
+
+\heading{Tests for arbitrary masks}
+For each earlier $Y=C_g$ fix nonempty $P,S\subseteq[L]$ of sizes
+$p,q'$, a bit mask on $[L]\times[L]$ with $E>0$ edges, and net points
+$u_i,v_j\in\mathcal N_r$ in the selected blocks. Extend both block
+vectors by zero. The count $E$ includes edges outside $P\times S$.
+In particular we test every mask supported on $P\times S$ with its
+exact number of edges. Require
+\begin{equation}\label{eq:crosstest}
+ \left|\Xi\right|:=
+ \left|\sum_{i\in P}\left\langle Z_i u_i,
+                \sum_{j\in S}\omega_{ij}Y_j v_j\right\rangle\right|
+              \le 256\sqrt{\frac E N\big((p+q')r+E\ell_L\big)} .
+\end{equation}
+This is a linear sum of independent signs with squared coefficient
+norm at most
+\[
+ \frac1N\sum_{i\in P}\|u_i\|^2
+          \left\|\sum_{j\in S}\omega_{ij}Y_j v_j\right\|^2\le 4E/N
+\]
+by $\|Y\|\le2$. Thus the failure probability is at most
+$2\exp[-8192((p+q')r+E\ell_L)]$. For fixed $g,p,q',E$ there are at
+most $L^{p+q'+2E}\exp(65(p+q')r)$ tests, by specifying the edges.
+Summing over these tests and the polynomially many choices of
+$g,p,q',E$ gives expected failures below $1/4$ for large $J$,
+since $r/\log J\to\infty$. The reverse ordering of any pair follows
+by transposition.
+
+\heading{Integrating the block lengths}
+For fixed mask and supports, extend \eqref{eq:crosstest} to the two
+products of real unit balls with factor $4/3$. Replacing one side at
+a time by its product net costs at most $2/8$ times the supremum on
+these products. For general vectors put $a_i=\|u_i\|$, $b_j=\|v_j\|$
+and integrate the unit directions over the level sets $a_i>x$,
+$b_j>y$. At these levels write $p,q'$ for the respective counts and
+$E(x,y)$ for the number of surviving edges. A level without edges
+contributes zero. For the three terms obtained by splitting the
+square root in \eqref{eq:crosstest}, use
+\[
+\begin{aligned}
+ \iint\sqrt{p E(x,y)}\du x\du y
+ &\le \int\sqrt{\#\{i:a_i>x\}}\du x
+             \int\sqrt{\sum_{j:b_j>y}e_j}\du y
+ \le C\ell_L U V_e,\\
+ \iint\sqrt{q'E(x,y)}\du x\du y&\le C\ell_L U_d V',\\
+ \iint E(x,y)\du x\du y&=\sum_{ij}\omega_{ij}a_i b_j\le U_d V_e.
+\end{aligned}
+\]
+The integrals are over nonnegative arguments. The first line applies
+\eqref{eq:layer} to the $a_i$ and to the list of $e_j$ copies of
+each $b_j$, of total length at most $L^2$. The last line uses
+Cauchy--Schwarz over the edges. This proves \eqref{eq:mask} for real
+vectors. Separating real and imaginary parts gives the complex version
+with an absolute factor. To include identity tensors and direct sums
+with different masks, expand in orthonormal coordinates and use
+Cauchy--Schwarz on each product in \eqref{eq:mask}, summing the four
+squared quantities over the pieces.
+
+\subsection{Exact deterministic choices}
+The expected number of violations of \eqref{eq:gramtest} and
+\eqref{eq:crosstest} together is below one. Fix one sign at a time
+to minimize this conditional expectation, choosing the negative
+sign on ties. The terminal count is a nonnegative integer below
+one. We count every already fixed sign twice with the same value,
+so that the denominator stays $2^{Nm'}$ at every step. The two
+possible next counts sum to twice the current count.
+
+\heading{Counting the Gram failures}
+Put $x=z/(8\sqrt{m'})$ and write $Z=\cZ/\sqrt N$. The numerator of
+the centered quadratic form with denominator $64m'N$ is
+$\sum_n(\cZ_{n,:}z)^2-N\|z\|^2$. Within each row count the integer
+linear score from the fixed signs, then account for each free sign
+by shifting the histogram by both possible contributions and adding.
+Square the scores, merge equal squares and convolve across the
+independent rows.
+
+\heading{Counting the cross failures}
+Fix both supports, their net points and the earlier matrix. The
+integer score is $64rN\Xi$. In each left block $i\in[L]$ enumerate
+the $2^L$ choices of the corresponding mask row. For each choice
+this block's contribution is linear in its signs. Use the same
+sign recursion, keeping the number of row edges as a second index.
+Add the histograms over mask-row choices. Convolve the two-index
+arrays across $i$, since different blocks of $Z$ use disjoint signs.
+This counts every pair of an assignment and a mask, with the
+specified multiplicities for fixed signs, indexed by score and $E$.
+
+Keep both multiplicities even at a zero coefficient. Compare squared
+scores to the squared thresholds after clearing denominators,
+with zero failures for $E=0$ or an empty support. Score ranges are polynomial
+in $J$, since all lattice coordinates and summation lengths are.
+Counts have polynomial bit length, including the multiplicity of up
+to $2^{L^2}$ masks. To enumerate $\mathcal N_s$ generate integer
+prefixes of squared norm at most $64s$. At each depth zero padding
+injects surviving prefixes into the integer vectors defining the
+net. Even trying every integer from $-8s$ to $8s$ at the next
+coordinate adds only a polynomial factor. There are at most
+$2^{2L}e^{130m'}$ support and
+net choices per earlier matrix. The additional enumeration of a
+mask row costs at most $2^L$ per block. Thus all decisions require
+$2^{O(m')}=2^{O(J^{11})}$ bit operations in total, including all
+$Q$ matrices.
+
+The three factors have the dimensions in \eqref{eq:frame}, giving
+$R=K^{J-1}r_f$ columns of entries $\pm T_0^{-1/2}$ for each class.
+This completes the proof of \cref{prop:frame}.
+

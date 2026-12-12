@@ -1,0 +1,19 @@
+{
+  "scope": "machines",
+  "lean": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "compiler_sha256": "a2a725e1239d5a7f955d911ce811858e08b376296a22a67ded6dd327134c17ae",
+  "leanexport_sha256": "91cda59d8ed7f7528ca25784a29db2f461dc173645b3aeb0ec2b5b1c90eb82c1",
+  "sources": {
+    "modules": 2,
+    "tree_sha256": "57d4b060e10426c71594b39566bab88a2ac4f46b2a8e2f6586ebe66e46d88c2f"
+  },
+  "script_sha256_lf": "400cfd97e8057ff941cb82da3b066a6cf93d1427983aaa19dbfeae8ed1680a02",
+  "tools_sha256_lf": {
+    "check_export.py": "eb24995f41163fffebb11eb762188c8e7285ff3fd495c7531280a933f2893b63",
+    "verify.py": "bba885365617632c004237a63aedd299f1e8177ec1a5c0a84962f94d12a1a92c",
+    "CompareStatement.lean": "bafd9e5ea4194cf64bea32fd8cb28870927338e8e3be679597093d2a00c2e943"
+  },
+  "sha256": "5ebb2fa4f1d0b03d5ff866f37445278bce863120960a1ad96e82ef1780d31bc3",
+  "bytes": 158725831,
+  "status": "PASS"
+}

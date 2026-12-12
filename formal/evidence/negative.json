@@ -1,0 +1,106 @@
+{
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "script_sha256_lf": "62f20cf221fd1b3339cc635a3d0e9525c1c74594cf0785273814ebd6b5c9fdfb",
+  "sha256": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "sources": {
+    "modules": 2,
+    "tree_sha256": "57d4b060e10426c71594b39566bab88a2ac4f46b2a8e2f6586ebe66e46d88c2f"
+  },
+  "tools_sha256_lf": {
+    "check_export.py": "eb24995f41163fffebb11eb762188c8e7285ff3fd495c7531280a933f2893b63",
+    "verify.py": "bba885365617632c004237a63aedd299f1e8177ec1a5c0a84962f94d12a1a92c",
+    "CompareStatement.lean": "bafd9e5ea4194cf64bea32fd8cb28870927338e8e3be679597093d2a00c2e943"
+  },
+  "jobs": 5,
+  "rejected": {
+    "support": {
+      "module": "RipStatement",
+      "original": "I.card ≤ k",
+      "changed": "I.card ≤ k + 1",
+      "goal_sha256": "6d3b6a7e8a4a343f56cea0600c3c4b81f5ba486b9811d5ed215d3e941d6b057d",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.delta'"
+    },
+    "sign": {
+      "module": "RipStatement",
+      "original": "else -((√(m:ℝ):ℂ))⁻¹",
+      "changed": "else ((√(m:ℝ):ℂ))⁻¹",
+      "goal_sha256": "aa1c4d0cf9ea25fed182e1d4a2232bf421fe5fd76b13e775a8d33ba039c5f112",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.matrix'"
+    },
+    "exponent": {
+      "module": "RipStatement",
+      "original": "2/3 + 1/100000",
+      "changed": "2/3 + 0/100000",
+      "goal_sha256": "6d9661f5656715a70a0decb24afe94635c5fa27e3d0b19b7141de7eb7b1047a8",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.Guarantee.mk'"
+    },
+    "packet": {
+      "module": "BitStatement",
+      "original": "P.io (packet x r c)",
+      "changed": "P.io (packet x c r)",
+      "goal_sha256": "65f3e950667eb8cbe193f52a1f0fee7f012125180995bd8045aab7f7710323fb",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Tape.Machine.beginAt'"
+    },
+    "time": {
+      "module": "BitStatement",
+      "original": "((x+2)^a)",
+      "changed": "((x+2)^(x+a))",
+      "goal_sha256": "602ab35eca48f966523b88d2170b07aebf836d49e423cfe9dc10f247a26edb22",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Tape.Machine.Run'"
+    },
+    "space": {
+      "module": "BitStatement",
+      "original": "(a * (x+2).size)",
+      "changed": "(a * (x+2))",
+      "goal_sha256": "0ec6b377277f06115ec0ad9a05d5049f9b6b08c2b6afb2506e17f554e6f9a665",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Tape.Machine.Run'"
+    },
+    "rows": {
+      "module": "BitStatement",
+      "original": "N m ≤ (m+1)^2",
+      "changed": "N m ≤ (m+1)^3",
+      "goal_sha256": "e899da791cace63988577af5405638c529621e7624dcc66ad380befe5e6f0e4d",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.BitRowsGoal'"
+    },
+    "digit": {
+      "module": "BitStatement",
+      "original": "then (2:ℂ)^k.val else",
+      "changed": "then (2:ℂ)^(k.val+1) else",
+      "goal_sha256": "6f164e9b088ef0cceb447134126dd1dc275ab4bbeb75b24a867b8ae8ad0f5000",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.approximation'"
+    },
+    "address": {
+      "module": "BitStatement",
+      "original": "P.Executes n (4*(n+1)+p+1)",
+      "changed": "P.Executes n (4*(n+1)+p+2)",
+      "goal_sha256": "c164f93fb5ee5be0b68500e9f73fb1b1bd5307caa4eaa04e59be884b8a528a56",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.NumericGoal'"
+    },
+    "error": {
+      "module": "BitStatement",
+      "original": "i j‖ < ((2:ℝ)^p)⁻¹",
+      "changed": "i j‖ ≤ ((2:ℝ)^p)⁻¹",
+      "goal_sha256": "be8f3d784cf673e4c1c9b9ad3f86a65ec3c4dd2034135ce55bef7d1a28e3f5c1",
+      "exit_code": 1,
+      "message": "uncaught exception: Const does not match between challenge and target 'ExplicitRIP.Statement.NumericGoal'"
+    }
+  },
+  "positive": {
+    "status": "PASS",
+    "expected_sha256": "5ebb2fa4f1d0b03d5ff866f37445278bce863120960a1ad96e82ef1780d31bc3",
+    "scope": "machines",
+    "comparator_sha256_lf": "bafd9e5ea4194cf64bea32fd8cb28870927338e8e3be679597093d2a00c2e943",
+    "message": "MATCH bit_answer, bit_rows_answer, numeric_answer, dependencies and 33 primitives"
+  },
+  "positive_report_sha256": "dc805d09312031e4440595810390d5574c88c3d6d958151699034d59ef8ca17f",
+  "status": "PASS"
+}

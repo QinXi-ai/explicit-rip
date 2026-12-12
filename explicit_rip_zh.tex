@@ -1,0 +1,95 @@
+% Compile with XeLaTeX in MiKTeX. The Windows fonts have a Fandol fallback.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=18mm,bottom=17mm]{geometry}
+\usepackage{fix-cm}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,pdftitle={显式 RIP 超过三分之二指数},pdfauthor={Research draft}]{hyperref}
+\IfFontExistsTF{Microsoft YaHei}%
+  {\setCJKmainfont{Microsoft YaHei}\setCJKsansfont{Microsoft YaHei}\setCJKmonofont{Microsoft YaHei}}%
+  {\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}%
+   \setCJKsansfont{FandolHei-Regular.otf}\setCJKmonofont{FandolHei-Regular.otf}}
+\definecolor{ink}{HTML}{112E49}
+\definecolor{sea}{HTML}{00695E}
+\definecolor{rulecol}{HTML}{ABBFC7}
+\definecolor{tone}{HTML}{E9F5F2}
+\definecolor{muted}{HTML}{425F72}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\hairline}{\par\nointerlineskip{\color{rulecol}\rule{\linewidth}{0.45pt}}\par}
+\newcommand{\lead}[1]{{\color{ink}\fontsize{14}{18}\selectfont\bfseries #1}\par}
+\newcommand{\step}[4]{%
+  \noindent\begin{minipage}[t]{.073\linewidth}
+  \color{sea}\sffamily\bfseries\fontsize{15}{18}\selectfont #1
+  \end{minipage}%
+  \begin{minipage}[t]{.927\linewidth}
+  {\bfseries #2}\hfill{\small\color{muted}#3}\par
+  \vspace{2pt}\fontsize{10.3}{16}\selectfont #4
+  \end{minipage}\par}
+\begin{document}
+\color{ink}\fontsize{10.5}{16}\selectfont
+{\sffamily\bfseries\color{sea} RESTRICTED ISOMETRIES\hfill
+\href{https://arxiv.org/html/2611.14475v1\#Thmtheorem9}{K\"ummerle--Mixon \enspace / \enspace Problem 9}}\par
+\vspace{9pt}
+{\fontsize{24}{32}\selectfont\bfseries 显式 RIP 的稀疏指数超过三分之二}\par
+\vspace{6pt}
+给定充分大的行数 \(M\) 或列数 \(n\)，确定性构造实矩阵
+\(\Psi\in\{\pm1/\sqrt{M}\}^{M\times n}\)。
+每列范数为一。矩阵固定后，任意选取至多 \(k\) 列，允许任意复系数。\par
+\vspace{10pt}
+\begingroup\setlength{\fboxsep}{9pt}
+\colorbox{tone}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\color{sea}\fontsize{13.5}{21}\selectfont
+\(\displaystyle k=\left\lceil M^{\,2/3+10^{-5}}\right\rceil,\qquad
+\frac{n}{M}=\Theta\big((\log M)^{1/16}\big)\)\par
+\vspace{6pt}
+\(\displaystyle\delta_k=\max_{|I|\le k}\|\Psi_I^*\Psi_I-I_{|I|}\|_{2\to2}
+=O\big((\log M)^{-1/224}\big)\longrightarrow0\)
+\end{minipage}}
+\endgroup\par
+\vspace{11pt}
+\lead{指数余量从哪里来}
+\vspace{4pt}
+取 \(q=T^{3200}\)。基准矩阵有 \(q^3T^{1+o(1)}\) 行。三分之二指数对应的稀疏度是
+\(q^2T^{2/3+o(1)}\)。通过给每个点配上 \(T\) 个正交调制向量，可将稀疏度提高到
+\(K=q^2T^{0.77}\)。调整到指定维度仅改变低阶项，因而
+\[
+ \lim\frac{\log K}{\log M}
+ =\frac{2\cdot3200+0.77}{3\cdot3200+1}
+ =\frac{640077}{960100}
+ =\frac23+\frac{31}{2880300}>\frac23+10^{-5}.
+\]
+同一失真界成立到更大的阶数 \(K\)。特别地，\(M/n\to0\)，且最终 \(\delta_k\le1/2\)。
+\par\vspace{7pt}\hairline\vspace{6pt}
+\lead{怎样同时控制所有支撑}
+\vspace{10pt}
+\step{01}{保留交叉项的符号}{附录 A、B}
+{若一个小 Walsh 块的算子范数过大，四阶矩和熵形式的 Marton 定理会迫使点集集中在一个仿射空间上。三次映射在该空间和对偶陪集上的两个矩估计排除了这种集中。}
+\vspace{11pt}
+\step{02}{在同一份支撑上处理大块}{第 3、4 节及附录 C 至 E}
+{两级采样把重块涉及的颜色压缩成短列表。把线标签投影到商空间后，第一层投影可交换。再用第二层的实际行列度求和。选表和删点只用于证明，算法无需知道支撑。}
+\vspace{11pt}
+\step{03}{从基准矩阵到指定维度}{第 5 节及附录 F}
+{用正交 Walsh 张量、堆叠和截取保持谱界。指定列数时，行数是 \(4^w\)，每个条目恰为 \(\pm 2^{-w}\)。写出全部符号的位复杂度为 \(Mn(\log M)^{O(1)}\)。}
+\par\vspace{7pt}\hairline\vspace{6pt}
+\lead{独立核查的最短路径}
+\vspace{5pt}
+先读 \texttt{RipStatement.lean} 与 \texttt{BitStatement.lean}，再核查
+\texttt{ExplicitRIP.Statement.numeric\_answer}。这条定理给出一台固定的二进制图灵机，验证了逐项查询的多项式时间、对数空间和任意精度下的严格误差界。该版本将上式中的 \(\log M\) 换成 \(\log\log M\)，保持相同稀疏指数。快速算法的位成本见文稿手证。
+\par\vspace{13pt}
+\begingroup\setlength{\fboxsep}{8pt}
+\colorbox{tone}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\centering\color{sea}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cccc@{}}
+\large\bfseries 548 & \large\bfseries 1,460 & \large\bfseries 67,606 & \large\bfseries 10 / 10 \\
+\small Lean 模块 &\small 公理依赖查询 &\small 证明流声明记录 &\small 改动规格被拒绝
+\end{tabular*}
+\end{minipage}}
+\endgroup\par
+\vspace{8pt}
+{\fontsize{9.5}{14.5}\selectfont\color{muted}
+Windows 与 Linux 分别编译两份规格，所得参考命题流逐字节相同。
+两地均通过声明比对与 \texttt{con-ron} 验证。核验范围和重放命令见 \texttt{formal/INDEPENDENT.md}。}
+\vfill
+{\fontsize{9}{13}\selectfont\color{muted}
+研究稿 \enspace / \enspace 2026 年 12 月 13 日\hfill 渐近构造，常数极大。尚未经外部同行评审。}
+\end{document}

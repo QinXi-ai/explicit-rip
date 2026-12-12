@@ -1,0 +1,110 @@
+{
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "version": "4.37.0-rc1"
+    }
+  },
+  "sha256_lf": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "roots": [
+    "ExplicitRIP.RipSize.Algorithm.problem_nine",
+    "ExplicitRIP.RipSize.Algorithm.full_support",
+    "ExplicitRIP.RipSize.Algorithm.full_support_columns",
+    "ExplicitRIP.RipSize.Algorithm.explicit_families",
+    "ExplicitRIP.RipSize.Algorithm.target_vanishes",
+    "ExplicitRIP.RipSize.Algorithm.support_eq",
+    "ExplicitRIP.RipSize.Algorithm.approximate_error",
+    "ExplicitRIP.gramDelta_isLeast",
+    "ExplicitRIP.RipSize.Blocks.all_classes",
+    "ExplicitRIP.RipSize.Algorithm.main_obstruction",
+    "ExplicitRIP.RipSize.Algorithm.slow_obstruction",
+    "ExplicitRIP.Statement.answer",
+    "ExplicitRIP.Statement.machine_answer",
+    "ExplicitRIP.Statement.machine_rows_answer",
+    "ExplicitRIP.Statement.bit_answer",
+    "ExplicitRIP.Statement.bit_rows_answer",
+    "ExplicitRIP.Statement.numeric_answer",
+    "ExplicitRIP.Tape.simulation",
+    "ExplicitRIP.Tape.simulation_cost",
+    "ExplicitRIP.Statement.approximation_error",
+    "ExplicitRIP.Bounded.ternary",
+    "ExplicitRIP.Statement.machine_program",
+    "ExplicitRIP.Statement.machine_rows_program",
+    "ExplicitRIP.Bounded.Construction.guarantee",
+    "ExplicitRIP.Bounded.Construction.rowGuarantee",
+    "ExplicitRIP.Bounded.Counter.compile_linear",
+    "ExplicitRIP.Bounded.FiniteMachine.outputs_unique",
+    "ExplicitRIP.Statement.delta_eq",
+    "ExplicitRIP.RipSize.Algorithm.Direct.direct_answer",
+    "ExplicitRIP.RipSize.Algorithm.Enumeration.selected",
+    "ExplicitRIP.RipSize.Algorithm.Binary.Reference.reduction_cost",
+    "ExplicitRIP.RipSize.Algorithm.BruteFrame.selected_setup",
+    "ExplicitRIP.Slope.Algorithm.preparedLibrary_eq",
+    "ExplicitRIP.RipSize.Data.fixedColor_no_rip",
+    "ExplicitRIP.RipSize.Data.sharedColumn_no_rip"
+  ],
+  "catalog_coverage": {
+    "thm": 1424,
+    "def": 35,
+    "inductive": 1
+  },
+  "catalog_sha256_lf": "c9aed9700671f440e090e1b272fa27433901e4b3d9358fdca7e81a10c36cbfd3",
+  "declaration_records": {
+    "inductive": 1137,
+    "quot": 4,
+    "def": 13344,
+    "thm": 53116,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "distinct_constant_names": 70036,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "PASS",
+  "sha256": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "file_bytes": 558581905,
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "script_sha256_lf": "eb24995f41163fffebb11eb762188c8e7285ff3fd495c7531280a933f2893b63",
+  "comparison_scope": "all",
+  "engines": {
+    "con-ron": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "con-ron",
+      "binary_sha256": "e3241d3bb154d40ee92671440497d1a51564dd6f654aa7d01e8812ee04d73ce9",
+      "elapsed_seconds": 13.47,
+      "message": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-ron: accepted 67606 declarations (--verified)"
+    }
+  },
+  "source_tree_sha256": "1ed519d4228aced022554be6a9c0a291f9135dd2baec713703d6e2fec4a9b677",
+  "object_tree_sha256": "fd9aba8b4b21d1a962968b84656ef09b777d486d4f89dec284586b3a8a6a4a71",
+  "rebuild_report_sha256": "1ffef2e8db1dc2b8f0f6fc040bfdf3cf9e0ea40fe1a663536e241aec4b631a8f",
+  "expected_source_sha256_lf": "6ff33cd2fd8d4df2c6ec89ed7597d4266af88e06234fe27de20705addb793d93",
+  "reference_sources": {
+    "modules": 387,
+    "tree_sha256": "3bf8fdbdf4cafbfa4f5b1a02ed2e749eb2c1ee4c3a2d09b000f6b5d339895cd6"
+  },
+  "machine_sources": {
+    "modules": 2,
+    "tree_sha256": "57d4b060e10426c71594b39566bab88a2ac4f46b2a8e2f6586ebe66e46d88c2f"
+  },
+  "export_driver_sha256_lf": "79293e6e8c5dad4cbf6c82396c97cc3a992c170fc42743c99c08c267516e0947",
+  "leanexport_sha256": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+  "comparison": {
+    "status": "PASS",
+    "expected_sha256": "717cb69f3112906dd2af865265e3f97babb52584c859e57e6e440ba8acd43a90",
+    "scope": "all",
+    "comparator_sha256_lf": "bafd9e5ea4194cf64bea32fd8cb28870927338e8e3be679597093d2a00c2e943",
+    "message": "MATCH answer, machine_answer, machine_rows_answer, bit_answer, bit_rows_answer, numeric_answer, dependencies and 33 primitives"
+  }
+}

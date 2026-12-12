@@ -1,0 +1,332 @@
+\section{Summing the cross terms}\label{sec:assembly}
+We prove the base estimate
+\begin{equation}\label{eq:basegoal}
+ \delta_{\kbase}(\Psi_\circ)\le C_D J^{-1/20}.
+\end{equation}
+In fact we bound the centered Gram norm on every support $I$ of
+\eqref{eq:classsupport}. Continue to use the lists and marks of
+\cref{sec:geometry}. All sums over $a,g$ in this section are over
+ordered pairs in different batches. All input projections in point
+coordinates act on every $i,l$ at the selected point.
+
+\subsection{A common restriction and two types of exceptions}
+Fix a right class $\beta$ of group $g$. For a given $a$ call a
+right line a candidate if it occurs in a heavy block for some
+left class of group $a$. It suffices here that its right label
+belongs to the heavy list for some pair of left colors. For fixed
+$y,t$ there are at most $qT^{-.03+o(1)}$ candidate values of $p_R$,
+by \eqref{eq:lambda}, \eqref{eq:heavycount} and the union over
+classes and colors. Let $S_y$ consist of the original points
+$(x'_1,w)$ with second coordinate $y$ lying on a candidate line in
+at least one direction. Then
+\begin{equation}\label{eq:common}
+                           |S_y|\le q^2 T^{-.025}.
+\end{equation}
+This set is fixed across all $a$ for the class $\beta$. Make this
+restriction on both sides for the cross terms under study. The
+discarded interactions belong only to small blocks and cost
+\eqref{eq:smallerr}. In what follows we work with vectors already
+restricted to these common sets.
+
+A point belonging to candidate lines in just one direction is called
+special in that direction. Also declare a point special in the
+direction marked in \cref{sec:miss}, if any. Denote by $E_{\beta,a}$
+the corresponding point projection for direction $a+g$, and by
+$O_{\beta,a}$ its ordinary complement within the common restriction.
+In particular
+\begin{equation}\label{eq:special}
+               \sum_a\|E_{\beta,a}v_\beta\|^2\le2\|v_\beta\|^2 .
+\end{equation}
+Let $O'_{\beta,a}$ restrict the ordinary part further to candidate
+lines of this direction. On each such line the retained points must
+lie on candidate lines of other directions as well. Each intersects
+the given line in at most one point. Hence $O'_{\beta,a}$ retains
+at most $qT^{-.03+o(1)}\le qT^{-.02}$ distinct $w$ per line.
+In \eqref{eq:fourier}, for each fixed $y,p_R$, the squared norms of
+the transformed inputs divided by their sum give a probability
+distribution on $X$ if the line has positive energy. By
+Cauchy--Schwarz its largest atom for $O'_{\beta,a}v_\beta$ is at most
+$T^{-.02}\le q^{-\gamma}$. We will use $O'$ only for interactions
+with both ends ordinary.
+
+For a second decomposition of the ordinary part, fix $y$ and
+consider the subspaces of $V^2$
+\begin{equation}\label{eq:directions}
+          L_{a,g}=\{((a+g)w,w):w\in U_a\}.
+\end{equation}
+Any $2b$ distinct directions form a direct sum. Add $g$ times the
+second coordinate to the first and interleave the two sequences of
+$b$ blocks. The result is a Vandermonde system with columns
+$(1,a,\ldots,a^{2b-1})\trans$ tensored with the identity. We have
+$2b<Q$ eventually. For $R_0=\lceil |U_a|^{1-\gamma}\rceil$,
+\eqref{eq:common} gives
+\begin{equation}\label{eq:walksize}
+           |S_y|<(R_0/Q)^{2b}
+\end{equation}
+since $2\gamma=.02/D<.025/D$ and $b\log Q=o(\log q)$.
+
+In every nonempty subset $S'$ of $S_y$ there is a point belonging to
+fewer than $2b$ cosets of different directions with occupancy at
+least $R_0$ in $S'$. Otherwise start at a fixed point and walk
+$2b$ steps. At each step use a fixed rule to choose an unused
+direction whose current coset has occupancy at least $R_0$.
+Choose any point of that coset in $S'$, including the current
+point. There are at least $R_0^{2b}$ walks. Given the final
+point and the ordered directions, the displacements are unique by
+the direct sum. This gives at most $|S'|Q^{2b}$ walks, contradicting
+\eqref{eq:walksize}. Remove such a point and record its fewer than
+$2b$ directions of current occupancy at least $R_0$, iterating to
+exhaustion. In each
+coset fewer than $R_0$ points are unrecorded for its direction.
+
+Split $O_{\beta,a}=\Ex_{\beta,a}+Z_{\beta,a}$ into the recorded
+and unrecorded points for this last procedure. For $v_\beta$
+already restricted to the common sets $S_y$ we obtain
+\begin{equation}\label{eq:exc}
+ \sum_a\|\Ex_{\beta,a}v_\beta\|^2\le 2b\|v_\beta\|^2,\qquad
+ \sum_a\|(I-Z_{\beta,a})v_\beta\|^2\le(2b+2)\|v_\beta\|^2 .
+\end{equation}
+For $Z_{\beta,a}v_\beta$ the line energy distribution in
+\eqref{eq:fourier} induces on $X|_{U_a}$ a distribution with
+largest atom at most $|U_a|^{-\gamma}$. Fix $y,p_R$ and let $f(w)$
+be the modulated input on this line after applying $Z_{\beta,a}$.
+For $Y=X_0|_{U_a}$, the transform in \eqref{eq:fourier} satisfies
+\[
+ \sum_{X|_{U_a}=Y}\|\widehat f(X)\|^2
+ =\frac1{|U_a|}\sum_{B\in V/U_a}
+       \left\|\sum_{w\in B}
+           \chi(t^{-1}w\trans(X_0+y))f(w)\right\|^2 .
+\]
+Indeed the frequency fiber has size $q/|U_a|$. Summing over it
+retains just the pairs $w+w'\in U_a$ by orthogonality and
+$tU_a=U_a$. Each $B$ corresponds to a coset of
+\eqref{eq:directions}, so at most $R_0-1\le |U_a|^{1-\gamma}$ terms
+are nonzero in each inner sum. Cauchy--Schwarz gives the claim.
+
+All projections are defined with the analogous convention on the
+left. The group versions $E_{g,a},O_{g,a},O'_{g,a},\Ex_{g,a},Z_{g,a}$
+are the direct sums over classes of $g$.
+
+\subsection{Terms estimated with complete groups}
+Let $u,v$ be arbitrary unit vectors on $I$, applying the common
+restrictions for the cross terms as above. For each group pair
+expand the form between its special and ordinary parts. When both
+ends are special or one is special and the other in $\Ex$, use the
+complete cross norm $8/\sqrt h$ before inserting any tests.
+For example the sum of the special--recorded bounds is at most
+\[
+ \frac{8}{\sqrt h}
+   \left(\sum_{a,g}\|E_{a,g}u_a\|^2\right)^{1/2}
+   \left(\sum_{a,g}\|\Ex_{g,a}v_g\|^2\right)^{1/2}
+       =O(\sqrt{b/h}).
+\]
+The other two terms have the same upper bound by
+\eqref{eq:special} and \eqref{eq:exc}.
+
+\subsection{Both ends ordinary}
+Replace $O$ by $O'$ on both sides. The removed points for this
+pair can occur only in small blocks. On the remainder use
+\cref{sec:miss} to insert $G_{\beta;a,s,\tau}G_{\alpha;g,r,\sigma}$
+in the full matrix, with total error $O(\smallerr)$ over all pairs.
+At fixed $\beta,a$ define
+\[
+ D_\beta(y,p_R;X)=\#\{\tau:\text{some } s
+                         \text{ has }G_{\beta;a,s,\tau}=1\}.
+\]
+Given $Y=X|_{U_a}$, the union over $s$ of the second lists evaluated
+at $C_s(Y)$ has size at most
+$KH_2^{1-2\Gamma}\le H_2^{1-3\Gamma/2}$. This union only bounds
+the degree. With the maximum atom bound for $O'$,
+\eqref{eq:secondsampler} on each line gives, for $\eps_*=J^{-3}$,
+\begin{equation}\label{eq:degtwo}
+ \sum_{y,p_R,X}D_\beta(y,p_R;X)
+       \|\widehat{O'_{\beta,a}v_\beta}(y,p_R;X)\|^2
+   \le C_D L\eps_* \|O'_{\beta,a}v_\beta\|^2 .
+\end{equation}
+The source on each line is independent of the left seed $\tau$.
+The hat includes the pointwise modulation. There is a corresponding
+left degree $D_\alpha$ counting the possible $\sigma$ over all $r$
+and satisfying the same estimate.
+
+At each common Fourier coordinate \eqref{eq:shift}, lift the first
+row factor of the class input of dimension $K^{J-1}$ to $\cS$ by
+$S_{a,s}$ on the left and $S_{g,r}$ on the right. Here
+$\C^R=\C^{K^{J-1}}\otimes\C^{r_f}$ and we complexify all real
+isometries. Resolve $\cS$ by the orthogonal projections
+$P_{a,s}P_{g,r}$ over $(s,r)$. They sum to the identity because the
+two batches differ. On each piece, only this pair of first seeds
+contributes. By \eqref{eq:frame} the cross matrix is
+$\langle b_a,b_g\rangle H(\omega)$ tensored with an identity, for
+the $L$ by $L$ mask in the remaining two seeds.
+
+In this piece the column degrees are bounded by $D_\beta$, the row
+degrees by $D_\alpha$. These bounds are independent of the opposite
+first seed. For example, at fixed $\beta$ the squared norms of the
+lifted input projected to the pieces for the various $s$ sum to the
+original squared norm. Thus \eqref{eq:degtwo} bounds the aggregate
+$V_e^2$ in \eqref{eq:mask} by $C_D L\eps_*\|v_g\|^2$. Analogously
+$U_d^2\le C_D L\eps_*\|u_a\|^2$. Summing by direct sum as in
+\cref{prop:frame}, each ordered group pair costs at most
+\[
+ \frac{C_D}{\sqrt h}\left(
+ \ell_L\sqrt{\frac{r_f L\eps_*}{N_f}}+
+              \sqrt{\frac{\ell_L}{N_f}}\,L\eps_*\right)
+      \|u_a\|\|v_g\|
+ \le C_D\ell_L\sqrt{d_0\eps_*}\,\|u_a\|\|v_g\|.
+\]
+The last inequality uses $r_f=L\eps_*$. Summing by Cauchy--Schwarz,
+the ordinary terms cost at most
+\begin{equation}\label{eq:ordinary}
+                  C_D Q\ell_L\sqrt{d_0\eps_*}
+                          =O_D(J^{-1/8}(1+\log J)).
+\end{equation}
+
+\subsection{One special end}
+Consider left special and right $Z$, with the reverse orientation
+handled by taking adjoints. Keep $Z$ on all of its lines, including
+the lines which are not candidates for this direction. Insert just
+$F_{\beta;a,s}$ by \cref{sec:miss}, with total error $O(\smallerr)$.
+This comparison is made in the pairing with $E_{a,g}u_a$ on the
+original support. Only after this step do we allow unrestricted
+output for the masked term.
+Write $\mathcal M_a$ for this masked operator from a fixed group
+$g$ to group $a$. The lists used for this
+operator are fixed on every unit, including those disjoint from $I$.
+
+\heading{Commutation within one source class}
+For each $\beta$ absorb the pointwise $W$ into the input. If $W_g$
+denotes their direct sum including the identities on $\C^R$, we now
+write $v_g$ for $W_g v_g$ and $\mathcal M_a$ for
+$\mathcal M_a W_g^*$. This unitary change is independent of $a$ and
+commutes with point restrictions.
+Let $\cF_{\beta;a,s}$ be the projection given by the first test,
+pulled back through \eqref{eq:fourier} to this modulated input.
+The test uses the label $p_R$ before the shift. In common coordinates
+one first recovers $p_R$ from $p_0$ by \eqref{eq:shift}.
+It acts trivially on the $R$ coordinates. For fixed $\beta$ and one
+target batch, all these projections commute. Indeed a first test
+is a finite sum of products of functions of $y,p_R\bmod U$ and
+frequency multipliers depending on $X|_{U_a}$. Expand the latter
+in characters $\chi(X\trans v)$ for $v\in U_a$. By
+\eqref{eq:fourier} each character pulls back to the translation
+$w\mapsto w+tv$ on the line times $\chi(y\trans v)$. Since
+$tU_a=U_a$, writing $u=tv$ gives the translations
+\[
+    (x'_1,w)\longmapsto(x'_1+(a+g)u,w+u),\qquad u\in U_a ,
+\]
+with coefficients allowed to depend on $y$. A translation
+of this kind changes the line label for another scalar $a'$ in the
+same batch by $(a+a')u\in U$. It preserves every multiplier in
+$y,p_R\bmod U$, and the translations commute with one another.
+This proves the assertion for this $\beta$. No common eigenbasis
+across different $\beta$ is required.
+
+The extension to whole cosets matters here. For example, at $y=0$
+take the multiplier for zero restricted frequency in direction $a$,
+on all lines. Its pullback averages along $L_{a,g}$. Take the
+analogous multiplier for $a'\ne a$ only on the line with label zero,
+without extending it to the coset. The latter averaging projection
+followed by the former sends the point mass at zero to a function
+positive on $L_{a,g}$. The reverse product vanishes at each of its
+nonzero points, since the label there for $a'$ is $(a+a')u\ne0$.
+Thus the corresponding general class of unextended projections need
+not commute.
+
+\heading{Combining all target classes}
+Write $D_{\beta,a}$ for the unitary consisting of the transform
+\eqref{eq:fourier} and shift \eqref{eq:shift} on the auxiliary
+space of dimension $q^3T$, with the pointwise $W$ already absorbed.
+Use $\cL_{\beta;a,s}=\cF_{\beta;a,s} Z_{\beta,a}$ in this order.
+We claim
+\begin{equation}\label{eq:merge}
+ \|\mathcal M_a Z_{g,a}v_g\|^2
+  \le\frac{64}h\sum_{\beta=(g,r,\sigma)}\sum_s
+     \|(P_{a,s}S_{g,r}\otimes I_{r_f}\otimes
+                   \cL_{\beta;a,s})v_\beta\|^2 .
+\end{equation}
+To check this, compute the left output norm in common coordinates,
+using the left unitary separately for each target class. At a fixed
+$s$ the vector before applying $S_{a,s}^*\otimes C_{a,\tau}^*\otimes I$
+is
+\[
+ \langle b_a,b_g\rangle
+   \sum_{\beta=(g,r,\sigma)}
+     (S_{g,r}\otimes C_{g,\sigma}\otimes
+                         D_{\beta,a}\cL_{\beta;a,s})v_\beta .
+\]
+It is independent of $\tau$ since only the first test was imposed.
+Project onto $P_{a,s}$ and combine all $\tau$ using $\|C_a^*\|\le2$.
+The contributions for different $r$ are orthogonal because $P_{a,s}$
+commutes with the mutually orthogonal $P_{g,r}$. For fixed $r$ the
+sum over $\sigma$ is the application of $C_g$ on the direct sum of
+the corresponding vectors, costing at most two. Now the unitaries
+$D_{\beta,a}$ drop out inside each separate squared norm.
+The bound $|\langle b_a,b_g\rangle|\le2/\sqrt h$ proves
+\eqref{eq:merge}.
+
+\heading{Summing over directions}
+Fix $\beta$. Suppress $\beta$ in the subscripts of $\cF,Z$ and lift
+$v_\beta$ by the isometry $S_{g,r}\otimes I_{r_f}\otimes I$ to $w$.
+Suppress identity factors below. The point restrictions $Z_a$ need
+not commute with the frequency projections. Replacing $Z_a w$ by
+$w-(I-Z_a)w$ gives
+\begin{align}
+ \sum_{a,s}\|(P_{a,s}\otimes\cF_{a,s}Z_a)w\|^2
+ &\le 2\sum_{a,s}\|(P_{a,s}\otimes\cF_{a,s})w\|^2
+           +2\sum_a\|(I-Z_a)w\|^2 .\label{eq:restore}
+\end{align}
+Indeed $\sum_sP_{a,s}=I$ and the $\cF_{a,s}$ are contractions.
+The last sum is at most $(2b+2)\|w\|^2$ by \eqref{eq:exc}.
+
+Within each target batch diagonalize the commuting $\cF_{a,s}$.
+At a spectral coordinate let $\cJ$ consist of the active $(a,s)$.
+By \eqref{eq:compression}, on this coordinate the sum of the squared
+projected norms is bounded by $C(1+\log K)^2(1+|\cJ|/K)$ times
+the squared norm there. Summing first over spectral coordinates
+and then over at most $Q/J$ batches yields
+\begin{equation}\label{eq:batchsum}
+ \sum_{a,s}\|(P_{a,s}\otimes\cF_{a,s})w\|^2
+ \le C(1+\log K)^2\left(\frac QJ\|w\|^2+
+                     \frac1K\sum_{a,s}\|\cF_{a,s}w\|^2\right).
+\end{equation}
+There is no joint diagonalization across different source classes.
+
+For the last sum, use $w=Z_aw+(I-Z_a)w$ separately for each $a$.
+The energy distribution of each $Z_a$ line on the restricted
+frequency has maximum atom at most $|U_a|^{-\gamma}$, and the
+distribution is fixed independently of $s$. The first sampler
+\eqref{eq:firstsampler} and \eqref{eq:exc} therefore give
+\[
+ \begin{aligned}
+ \frac1K\sum_{a,s}\|\cF_{a,s}w\|^2
+ &\le \frac2K\sum_{a,s}\|\cF_{a,s}Z_a w\|^2
+                  +2\sum_a\|(I-Z_a)w\|^2\\
+ &\le C_D (Q/J+b)\|w\|^2 .
+ \end{aligned}
+\]
+Combine \eqref{eq:merge}--\eqref{eq:batchsum}, sum over $\beta$,
+and use $b=1000DJ$ to obtain
+\begin{align}
+ \sum_a\|\mathcal M_a Z_{g,a}v_g\|^2
+ &\le \frac{C_D}h(1+\log K)^2(Q/J+b)\|v_g\|^2\notag\\
+ &\le C_D J^{-3/20}(1+\log J)^2\|v_g\|^2 .\label{eq:mixed}
+\end{align}
+Pair these outputs with $E_{a,g}u_a$ and use Cauchy--Schwarz over
+$(a,g)$ and \eqref{eq:special}. This costs
+$O_D(J^{-3/40}(1+\log J))$, including the reversed orientation.
+
+\subsection{Base conclusion}
+The within-batch terms, the terms estimated by complete groups,
+\eqref{eq:ordinary}, the two mixed orientations and the accumulated
+error give
+\begin{align*}
+ \big\|(\Psi_\circ)_I^*(\Psi_\circ)_I-I_{|I|}\big\|
+ &\le C_D\left(\sqrt\eta+\sqrt{b/h}
+       +(J^{-1/8}+J^{-3/40})(1+\log J)+\smallerr\right)\\
+ &=O_D(J^{-1/20}).
+\end{align*}
+The constants are independent of $I,u,v$. Taking the maximum over
+the supports in \eqref{eq:classsupport} proves the stronger
+classwise bound, which implies \eqref{eq:basegoal} by restriction.
+This uses only the three stated propositions.
+

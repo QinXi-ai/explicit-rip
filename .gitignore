@@ -1,0 +1,29 @@
+# Local work, machine configuration and release packages
+/tmp/
+/ops/
+/HANDOFF.md
+/.env
+/.env.*
+/output/*
+!/output/pdf/
+*.zip
+*.ndjson
+*.ndjson.gz
+
+# Python and Lean builds
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+*.olean
+*.ilean
+
+# Local manuscript builds. Verification logs under formal/evidence are tracked.
+/*.pdf
+/*.log
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

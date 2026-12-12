@@ -1,0 +1,386 @@
+\section{Result and strategy}\label{sec:intro}
+For positive integers $M,n,k$ and an $M$ by $n$ real matrix $\Psi$ put
+\[
+ \delta_k(\Psi)=\max_{I\subseteq[n],\ |I|\le k}
+      \|\Psi_I^*\Psi_I-I_{|I|}\|
+   =\sup_{\substack{u\in\C^n,\ \|u\|_2=1\\ |\supp u|\le k}}
+      \big|\,\|\Psi u\|_2^2-1\,\big|.
+\]
+Here $\Psi_I$ takes the columns in $I$, $[n]=\{1,\dots,n\}$, and
+unsubscripted matrix norms are Euclidean operator norms.
+Our inner product is $\langle x,y\rangle=x^*y$. We use
+$\log$ for the natural logarithm. All terminating decimals in exponents
+denote exact rational numbers.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic algorithm that, given any sufficiently large
+integer $M$, produces $\Psi\in\{-M^{-1/2},M^{-1/2}\}^{M\times n}$ with
+\begin{equation}\label{eq:goal}
+ \frac{n}{M}=\Theta((\log M)^{1/16}),\qquad
+ k=\left\lceil M^{2/3+10^{-5}}\right\rceil,\qquad
+ \delta_k(\Psi)=O\big((\log M)^{-1/224}\big).
+\end{equation}
+One can instead prescribe any sufficiently large number $n$ of
+columns, obtaining the same bounds with $M$ a power of four.
+In this case all entries are exact dyadic rationals.
+In both cases the distortion estimate holds up to the larger order
+\begin{equation}\label{eq:strongorder}
+  k_* = 2^{640077E}=M^{\alpha_*-o(1)},\qquad
+  \alpha_*=\frac{640077}{960100}=\frac23+\frac{31}{2880300},
+\end{equation}
+where \eqref{eq:selector} determines $E$ from the input dimension.
+All signs can be written in $Mn(\log M)^{O(1)}$ bit operations.
+The common normalization $1/\sqrt M$ is specified exactly.
+\end{theorem}
+
+In particular the columns have unit norm, $M/n\to0$, and a single
+choice of $\Psi$ works for every support and all complex coefficients.
+The construction has very large fixed constants. The estimates are
+asymptotic and give no practical size guarantee.
+
+\begin{corollary}[Entry access]\label[corollary]{cor:entry}
+Any one entry in \cref{thm:main} can be computed from the prescribed
+dimension and the two indices in $M^{o(1)}$ deterministic bit
+operations, including setup. An absolute error below $2^{-p}$
+costs an additional $(p+\log M)^{O(1)}$ bit operations.
+A second version with the same sparsity exponent has
+$(\log M)^{O(1)}$ time per exact entry including setup and satisfies
+\[
+ n/M=\Theta((\log\log M)^{1/16}),\qquad
+ \delta_k=O((\log\log M)^{-1/224}).
+\]
+\end{corollary}
+
+\begin{corollary}[Space for exact signs]\label[corollary]{cor:workspace}
+Use the iterated logarithm rule of \cref{app:time} for $E$ in
+\eqref{eq:strongorder}. For either prescribed dimension $x$ there is
+a deterministic algorithm that outputs the other dimension, $k_*$
+and all signs in polynomial time with $O(\log x)$ work bits, at the
+iterated logarithm rates in \cref{cor:entry}. The same bounds hold
+for a single sign query. For $x=n$ it also outputs $w$ with $M=4^w$.
+The input is read only and the output is written sequentially.
+\end{corollary}
+
+The first explicit improvement beyond the square-root sparsity
+scale was obtained by Bourgain, Dilworth, Ford, Konyagin and
+Kutzarova~\cite{BDFKK}. K\"ummerle and Mixon~\cite[Theorems 1 and 4]{KM}
+construct restricted isometries with $k=M^{2/3-o(1)}$ and prove a
+barrier at exponent $2/3$ for bounding $\delta_k$ by
+$\Delta_k=\max_{|I|\le k}\|\,|\Psi_I^*\Psi_I-I_{|I|}|\,\|$, with
+entrywise absolute values. Indeed their bound gives, for the
+dimensions in \eqref{eq:goal},
+\[
+ \Delta_k^2\ge
+ \frac{(n-M)(k-1)^{3/2}}{M(n-1+(k-1)^{3/2})}
+       =(1-o(1))\,n/M\longrightarrow\infty .
+\]
+Their Problem~9 asks for an explicit family with $M\to\infty$,
+$M/n\to0$, $\delta_k\to0$ and $k=M^{\alpha-o(1)}$ for some
+$\alpha>2/3$. In their definition, deterministic entry generation
+must take time polynomial in the dimensions and requested precision.
+Equations~\eqref{eq:goal} and~\eqref{eq:strongorder} together with
+\cref{cor:entry} give these conclusions.
+
+\heading{Where cancellation enters}
+Here the crucial local calculation retains a signed Walsh transform.
+We use a family of bases indexed by a scalar and two seeds. At each
+base point an additional orthogonal matrix supplies $T$ separate
+columns. The exponent gain comes from taking $q^2T^{.77}$ of these
+columns when the row count is $q^3T^{1+o(1)}$ and $q=T^{3200}$.
+
+There are two descriptions of a cross inner product. With both
+colors fixed the matrix splits into Walsh blocks. A large norm on a
+small block forces concentration on an affine space. We exploit
+both this space and its annihilator. On each coset of the latter,
+all the characters agree on the former up to fixed signs. This
+lets a moment estimate for constant test vectors control the whole
+block, including many column indices per point.
+
+Large blocks can survive, so a local estimate alone would leave a
+gap. In a second description, interactions occur at matching Fourier
+coordinates of lines. We show that large blocks impose two short
+lists on the colors seen at those coordinates. The cost of missing
+a list is controlled by a count of incident lines. An input
+concentrated on a few lines can violate the entropy bounds required
+by the lists. A pointwise counting argument limits how often this
+can occur. For an interaction of one such exceptional input with
+an ordinary one, the first list must work for many directions
+together. Taking line labels modulo a whole batch of subspaces
+makes the corresponding projections commute.
+
+The auxiliary frame assigns separate row factors to the scalar and
+the two seeds. Orthogonality on one factor reduces arbitrary masks
+on the classes to masks on the second seeds only. On this smaller
+matrix an estimate weighted by the actual row and column degrees
+matches the average list bounds. Conditional expectations make
+the construction deterministic.
+
+\smallskip
+\noindent\emph{Reading guide.}
+Sections~\ref{sec:construction}--\ref{sec:sizes} give the construction
+and assemble the operator estimates. Appendices~\ref{app:affine}
+and~\ref{app:walsh} prove the local estimate, Appendices~\ref{app:samplers}
+and~\ref{app:interpolation} prove the two list estimates, and
+Appendix~\ref{app:frame} constructs the auxiliary sign matrix.
+Appendix~\ref{app:access} proves the two algorithmic corollaries.
+For the construction on a fixed finite-alphabet Turing machine,
+see \cref{app:finite,app:binary}.
+Appendix~\ref{app:support} gives a separate sharp support count
+for a family of null vectors. Appendix~\ref{app:verification}
+describes the scope of the Lean proofs. The external additive theorem used
+in the local estimate is stated where it enters the proof.
+
+\section{Parameters and construction}\label{sec:construction}
+
+\subsection{Dimensions}
+Fix
+\begin{equation}\label{eq:constants}
+ D=3200,\qquad \gamma=\frac1{100D},\qquad \Gamma=\frac1{1000D}.
+\end{equation}
+Let $J=2^{40j}$ with $j$ a positive integer tending to infinity. Set
+\begin{equation}\label{eq:sizes}
+\begin{aligned}
+ Q&=J^2,& K&=J^2,& L&=J^7,& h&=J^{23/20},\\
+ r_f&=J^4,& m_f&=Lr_f=J^{11},& N_f&=J^{111/10},&
+ \eta&=m_f/N_f=J^{-1/10},\\
+ T_0&=hK^J N_f,& R&=K^{J-1}r_f,&
+ d_0&=KLR/T_0=\eta/h,& \rho&=Qd_0=J^{3/4}.
+\end{aligned}
+\end{equation}
+Partition the scalars in $\F_Q$ into $J$ batches of size $J$ in any
+fixed order. The classes in group $a\in\F_Q$ have indices
+$\alpha=(a,s,\tau)$ with $s\in[K]$ and $\tau\in[L]$.
+
+The fixed positive integers $M_1,M_2$ specified in
+\cref{app:samplers} satisfy $M_2=M_1/\Gamma$. We use levels
+$j\ge4$ with $J\ge M_2$. The integer $E$ specifies the length
+of the modulation label in units of $100$ bits. Put
+\begin{equation}\label{eq:large}
+\begin{gathered}
+ b=1000DJ,\qquad m_i=b M_i,\qquad
+ I_j=800M_2jJ,\qquad E\in I_j\mathbb N,\quad E\ge J^{56/5},\\
+ m=4000E/j,\qquad d=80jm=320000E,\qquad
+ V=\F_Q^m,\qquad q=Q^m=2^d,\\
+ T=2^{100E}=q^{1/D},\qquad H_i=q^{1/m_i},\qquad d_0'=d/b .
+\end{gathered}
+\end{equation}
+Indeed $m=bM_2(E/I_j)$ is a multiple of both $m_i$ and of $2D$.
+The bit length $d_0'=E/(10J)$ of a restricted frequency is
+divisible by $M_2$. We distinguish it from the dimension ratio
+$d_0=J^{-5/4}$. All estimates at the base sizes are uniform in
+the above range of $E$. In particular
+\begin{equation}\label{eq:asim}
+ \begin{gathered}
+ \log_2 T_0=(2J+49/4)\log_2 J,\qquad
+ \log_2 H_i=d_0'/M_i,\qquad
+ H_2=H_1^\Gamma,\\
+ T_0 Q K L R H_1 H_2=T^{o(1)} .
+ \end{gathered}
+\end{equation}
+Here $\log K=o(\log H_2)$, $b\log Q=o(\log q)$ and
+$m_i^{O(1)}=H_i^{o(1)}$. We only sum $T^{o(1)}$ error bounds
+individually when they have a fixed negative power of $T$.
+
+Write $V=(\F_Q^{m/b})^b$ and set
+\begin{equation}\label{eq:subspaces}
+ U_a=\{(u,a^2u,\ldots,a^{2b-2}u):u\in\F_Q^{m/b}\},\qquad
+ |U_a|=q^{1/b}=2^{d_0'} .
+\end{equation}
+For $X=(X_0,\ldots,X_{b-1})\in V$, write $X|_{U_a}$ for the
+restriction of the $\F_Q$-linear functional $v\mapsto X\trans v$
+to $U_a$. In the displayed parameterization its coordinate vector
+is $\sum_{i=0}^{b-1}a^{2i}X_i$. We identify this vector with
+$d_0'$ bits via the chosen binary basis of $\F_Q$. We use
+$\chi(h)=(-1)^{\Tr_{\F_Q/\F_2}(h)}$ and denote a normalized real Walsh
+matrix of order $h$ by $\whr{h}$.
+
+\subsection{Three ingredients}
+We state precisely the guarantees needed for the assembly.
+The proofs in the appendices give deterministic algorithms.
+The notation $C$ denotes a positive absolute constant, possibly
+different at each occurrence. The constants in $O_D$ may also depend
+on the fixed parameters chosen from \eqref{eq:constants}.
+
+\begin{proposition}[Auxiliary frame]\label[proposition]{prop:frame}
+There are $T_0$ by $R$ matrices with entries $\pm T_0^{-1/2}$ of
+the form
+\begin{equation}\label{eq:frame}
+      A_{a,s,\tau}=b_a\otimes S_{a,s}\otimes C_{a,\tau}.
+\end{equation}
+Here $b_a\in\R^h$ is a unit vector,
+$S_{a,s}:\R^{K^{J-1}}\to\cS=(\R^K)^{\otimes J}$ is an isometry,
+and $C_{a,\tau}$ has $N_f$ rows and $r_f$ columns. Write
+$S_a=[S_{a,s}]_s$, $C_a=[C_{a,\tau}]_\tau$ for the concatenations.
+They have the following properties.
+\begin{enumerate}
+ \item Within each batch the $b_a$ are orthonormal. Across batches,
+ $|\langle b_a,b_g\rangle|\le2/\sqrt h$.
+ \item Each $S_a$ is orthogonal. The projections
+ $P_{a,s}=S_{a,s}S_{a,s}^*$ commute across batches. For every
+ batch $\cB$ and set $\cJ\subseteq\cB\times[K]$,
+ \begin{equation}\label{eq:compression}
+ \left\|\sum_{(a,s)\in\cJ}P_{a,s}\right\|
+    \le C(1+\log K)^2(1+|\cJ|/K).
+ \end{equation}
+ \item Each $\|C_a^*C_a-I\|\le C\sqrt\eta$. For $a\ne g$ and
+ an arbitrary $L$ by $L$ zero-one matrix $\omega$ form
+ $H(\omega)=[\omega_{ij}C_{a,i}^* C_{g,j}]_{i,j}$. Write $d_i,e_j$
+ for its mask's row and column degrees. For block vectors $u,v$ put
+ $U=\|u\|$, $V'=\|v\|$,
+ $U_d^2=\sum_i d_i\|u_i\|^2$ and $V_e^2=\sum_j e_j\|v_j\|^2$.
+ With $\ell_L=1+\lceil\log_2 L\rceil$ we have
+ \begin{equation}\label{eq:mask}
+ |\langle u,H(\omega)v\rangle|
+ \le C\left[\ell_L\sqrt{\frac{r_f}{N_f}}(UV_e+U_dV')
+                       +\sqrt{\frac{\ell_L}{N_f}}U_dV_e\right].
+ \end{equation}
+ This also holds with an extra identity tensor factor and in direct
+ sums with arbitrary masks on the separate summands, using the
+ aggregate squared norms.
+\end{enumerate}
+The signs defining the factors can be obtained in
+$2^{O(J^{11})}=q^{o(1)}$ bit operations.
+\end{proposition}
+
+\begin{proposition}[Modulation]\label[proposition]{prop:mod}
+There are orthogonal matrices $W_x$ of order $T$ with entries
+$\pm T^{-1/2}$ indexed by $x\in G=V^2\simeq\F_2^{2d}$. Put
+$u_{x,l}=W_x e_l$ for $l\in[T]$. For every nondegenerate binary
+bilinear form $\mathcal Q$ on $G\times G$, the matrix with entries
+\[
+ \frac1q(-1)^{\mathcal Q(x,y)}\langle u_{x,l},u_{y,h}\rangle
+\]
+has norm at most $T^{-.008}$ on any two sets of row and column
+indices in $G\times[T]$, each of size at most $qT^{.80}$.
+Also, for each $X\in V$, subsets $I_z\subseteq[T]$ and $v\in\C^T$,
+\begin{equation}\label{eq:line}
+ \frac1q\sum_{z\in V}\|1_{I_z}W_{(X,z)}^*v\|^2
+ \le\left(\frac{T^{.01}\sum_z |I_z|}{qT}+T^{-1}\right)\|v\|^2 .
+\end{equation}
+Here $1_I$ on vectors denotes coordinate restriction. The estimate
+also holds with an extra identity tensor factor.
+\end{proposition}
+
+\begin{proposition}[Color maps]\label[proposition]{prop:color}
+There are maps $C_s:\F_2^{d_0'}\to\F_{H_1}$,
+$C'_\tau:V\to\F_{H_2}$ and symmetric matrices $B_i(z)$ over $\F_Q$
+of size $m$ indexed by $z\in\F_{H_i}$, with the following properties.
+\begin{enumerate}
+ \item For every random variable $Y$ on $d_0'$ bits with maximum
+ atom at most $2^{-\gamma d_0'}$ and all lists
+ $|D_s|\le H_1^{1-2\Gamma}$,
+ \begin{equation}\label{eq:firstsampler}
+       \frac1K\sum_s\Pr(C_s(Y)\in D_s)=O_D(J^{-1}).
+ \end{equation}
+ \item For every random variable $X$ on $V$ with maximum atom
+ at most $q^{-\gamma}$, each $a$, and arbitrary lists
+ $|D_{\tau,Y}|\le H_2^{1-3\Gamma/2}$, where $Y=X|_{U_a}$,
+ \begin{equation}\label{eq:secondsampler}
+       \frac1L\sum_\tau\Pr(C'_\tau(X)\in D_{\tau,Y})=O_D(J^{-3}).
+ \end{equation}
+ The source in each average is fixed independently of the seed.
+ \item Fix $i$, $t\in\F_Q^\times$, a function $f:V\to V$, and
+ $S\subseteq V^2$ nonempty. For lists $D_z\subseteq V$ with
+ $\sum_{z\in\F_{H_i}} |D_z|\le\min(q,|S|)T^{-.009}$,
+ \begin{equation}\label{eq:projection}
+ \frac1{H_i|S|}
+  \sum_z\#\{(y,p)\in S:p+f(y)+t^{-1}B_i(z)y\in D_z\}
+       \le H_i^{-4\Gamma}.
+ \end{equation}
+\end{enumerate}
+The tables here and in \cref{prop:mod} take $q^{O_D(1)}$ bit
+operations to construct.
+\end{proposition}
+
+\subsection{The columns}
+For $\alpha=(a,s,\tau)$ and $X\in V$, let
+\begin{equation}\label{eq:color}
+ c_\alpha(X)=C_s(X|_{U_a}),\quad d_\alpha(X)=C'_\tau(X),\quad
+ B_\alpha(X)=B_1(c_\alpha(X))+B_2(d_\alpha(X)).
+\end{equation}
+Call $(c_\alpha(X),d_\alpha(X))$ the color pair. For
+$x=(x_1,X,z)\in V^3$ and $v=(v_1,v_2,v_3)\in V^3$ put
+\begin{equation}\label{eq:basis}
+ U_\alpha(v,x)=q^{-3/2}\chi\big(
+ a^2 v_1\trans v_2+v_1\trans B_\alpha(X)v_3+a v_2\trans v_3
+       +x_1\trans v_1+X\trans v_2+z\trans v_3\big).
+\end{equation}
+Thus $U_\alpha$ is a matrix and $U_a$ in \eqref{eq:subspaces} is a
+subspace. Distinct $X$ give orthogonal columns by summing over $v_2$.
+For equal $X$ the quadratic terms cancel in a column inner product.
+Consequently $U_\alpha$ is orthogonal.
+
+The base matrix $\Psi_\circ$ has columns
+\begin{equation}\label{eq:column}
+ \boxed{\displaystyle
+ \psi_{\alpha,i,x,l}
+       = A_\alpha e_i\otimes U_\alpha(:,x)\otimes W_{(X,z)}e_l ,
+       \qquad i\in[R],\ x\in V^3,\ l\in[T].}
+\end{equation}
+Write $\cD_\alpha$ for the matrix of the last two factors indexed by
+$(x,l)$. It is orthogonal, since for a fixed $x$ the $T$ modulation
+vectors form an orthonormal basis. Every entry of $\Psi_\circ$ is
+$\pm\mrow^{-1/2}$, where the base dimensions and sparsity are
+\begin{equation}\label{eq:base}
+ \mrow=T_0q^3T,\qquad \ncol=QKLRq^3T=\rho\mrow,\qquad
+ \kbase=\lfloor q^2T^{.77}\rfloor .
+\end{equation}
+For a complete collection of classes the matrix is the concatenation
+of the $A_\alpha$ tensored with $I_{q^3T}$, followed on the right by
+$\bigoplus_\alpha(I_R\otimes\cD_\alpha)$. Up to column order,
+$A_a=[A_{a,s,\tau}]_{s,\tau}$ equals $b_a\otimes S_a\otimes C_a$.
+Thus the within-batch centered Gram terms together cost at most
+$C\sqrt\eta$, even on arbitrary column restrictions. In particular
+$\|A_\alpha\|\le2$ eventually. Between groups in different batches
+the complete cross norm is at most $8/\sqrt h$.
+We analyze such pairs of groups below.
+
+\subsection{Sparse kernels and the role of the two factors}\label{sec:ablations}
+Two exact failures explain the roles of the factors in
+\eqref{eq:column}. Since $\rho>1$, the horizontal concatenation
+of all $A_\alpha$ has a nonzero null vector $(c_{\alpha,i})$ on at
+most $T_0+1$ indices. For any nonzero common vector $h\otimes v$
+in the last two row factors, assigning coefficients
+$c_{\alpha,i}\cD_\alpha^*(h\otimes v)$ in each class and index
+produces a nonzero null vector of the full matrix. The issue is how
+sparse these coefficient vectors can be.
+
+First, suppose all the $B_\alpha(X)$ are replaced by a fixed
+matrix $B_0$. Take
+\[
+      h(v_1,v_2,v_3)=q^{-1}\ind_{\{v_2=0\}}
+                                   \chi(v_1\trans B_0 v_3).
+\]
+Then $U_\alpha^* h=q^{-1/2}\ind_{\{x_1=z=0\}}$ by character
+orthogonality. For arbitrary orthogonal modulation the null vector uses
+at most $(T_0+1)qT=o(\kbase)$ entries.
+
+Second, retain the colors, but suppose that for a fixed $X_0$ the
+matrices $W_{(X_0,z)}$ for all $z$ share a column direction $v$.
+Taking $h=q^{-1/2}\ind_{\{v_1=v_3=0\}}\chi(X_0\trans v_2)$ gives
+$U_\alpha^*h=q^{-1}\ind_{\{X=X_0\}}$. The resulting null vector
+uses at most $(T_0+1)q^2=o(\kbase)$ entries.
+
+There is also a limit on the \emph{actual} base matrix. Use this
+second $h$ and $v=(e_1+e_2)/\sqrt2$. Any two distinct rows of a
+flat real orthogonal matrix agree at exactly half their positions.
+Consequently each $W_{(X_0,z)}^*v$ has exactly $T/2$ nonzero entries.
+The very same construction of a null vector proves
+\begin{equation}\label{eq:structural}
+    k_\times=(T_0+1)q^2T/2,\qquad
+    \delta_{k_\times}(\Psi_\circ)\ge1,\qquad
+    \frac{\log k_\times}{\log\mrow}\longrightarrow
+       \frac{2D+1}{3D+1}=\frac23+\frac1{3(3D+1)} .
+\end{equation}
+This exponent is strictly above the one in \eqref{eq:gap}.
+For this second choice of $h$ and the explicit modulation in
+\eqref{eq:mod}, \cref{prop:sharpline} gives a matching lower bound
+of $q^2T/2$ coefficients per nonzero
+$c_{\alpha,i}$, since there are $q$ values of $x_1$ on the slice
+$X=X_0$. Thus among the kernels of this fixed form with a common
+$v$ the smallest support is exactly
+$\operatorname{spark}([A_\alpha]_\alpha)q^2T/2$, where spark is
+the minimum support of a nonzero null vector. These counts only
+concern this family of null vectors. The distortion bound that
+follows treats all possible inputs.
+

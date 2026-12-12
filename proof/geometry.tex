@@ -1,0 +1,289 @@
+\section{Cross matrices and line lists}\label{sec:geometry}
+Fix different batches and classes $\alpha=(a,s,\tau)$ on the left
+and $\beta=(g,r,\sigma)$ on the right. Put $t=a+g\ne0$. We use
+left and right points
+\[
+ x=(p_L+t z,X,z),\qquad x'=(p_R+t w,y,w).
+\]
+A left line fixes $X,p_L$ and varies $z$. A right line fixes $y,p_R$
+and varies $w$. We include $t$ in a line label when several directions
+are under consideration. For a symmetric matrix $B$ put
+$e_t(B)=\sqrt{t\diag B}$, using coordinatewise square roots in $\F_Q$.
+The map $e_t$ is additive.
+
+\subsection{Two coordinates for the same cross matrix}
+With $B=B_\alpha(X)+B_\beta(y)$ the inner product of the middle
+factors of \eqref{eq:column} is
+\begin{equation}\label{eq:cross}
+ U_\alpha(:,x)^* U_\beta(:,x')=
+ \frac{\chi(t^{-1}(z+w)\trans(X+y))}{q}
+ \ind_{\{p_L+p_R=e_t(B)+t^{-1}B(X+y)\}} .
+\end{equation}
+Indeed summing in $v_2$ forces
+$v_3=t v_1+t^{-1}(X+y)$ and contributes $q$. The remaining quadratic
+term is $t v_1\trans Bv_1$. Symmetry in characteristic two removes the
+mixed terms, and invariance of absolute trace under squaring changes
+this term inside $\chi$ to $e_t(B)\trans v_1$. Summing in $v_1$
+gives \eqref{eq:cross}. For any pair of lines the indicator is
+constant on the pair.
+
+\heading{Matched blocks}
+After fixing both color pairs, $B$ is fixed. Equality of the two
+labels
+\begin{equation}\label{eq:lambda}
+   \lambda=p_R+t^{-1}By=p_L+e_t(B)+t^{-1}BX
+\end{equation}
+is the matching condition. For each $\lambda$ the remaining coordinates
+are $(X,z)$ on the left and $(y,w)$ on the right. The restrictions
+to the specified colors just discard some rows and columns. Up to
+phases depending on a single side, the mixed pairing in
+\eqref{eq:cross} is
+\[
+     \Tr_{\F_Q/\F_2}\big(t^{-1}(X\trans w+y\trans z)\big).
+\]
+It is a nondegenerate binary bilinear form. Thus the modulation in
+\cref{prop:mod} is used on precisely the two free coordinates.
+Swapping the sides in \eqref{eq:lambda} replaces $\lambda$ by
+$\lambda+e_t(B)$ for these fixed colors.
+
+\heading{Common Fourier coordinates}
+For a right class input $v_\beta$, extend by zero to all indices and
+apply $I_R\otimes W_{(y,w)}$ at each point to obtain
+$\widetilde v_\beta(p_R+t w,y,w)\in\C^R\otimes\C^T$. Set
+\begin{equation}\label{eq:fourier}
+ \widehat v_\beta(y,p_R;X)=q^{-1/2}\sum_w
+   \chi(t^{-1}w\trans(X+y))\widetilde v_\beta(p_R+t w,y,w).
+\end{equation}
+Relabel $p_R$ by
+\begin{equation}\label{eq:shift}
+ p_0=p_R+e_t(B_\beta(y))+t^{-1}B_\beta(y)(X+y).
+\end{equation}
+This is a unitary change to coordinates $(X,y,p_0)$ on each right
+class. The left change applies $W_{(X,z)}$, transforms $z$ to $y$
+with phase $\chi(t^{-1}z\trans(X+y))$, and uses
+$p_0=p_L+e_t(B_\alpha(X))+t^{-1}B_\alpha(X)(X+y)$.
+The two changes act trivially on the index $i\in[R]$.
+
+At each common coordinate the cross form pairs the transformed
+vectors with $A_\alpha^*A_\beta\otimes I_T$. This follows by expanding
+the two sums and using \eqref{eq:cross}. For fixed $a,g$ the right
+change depends only on $\beta,a$, and the left change only on
+$\alpha,g$. At a common coordinate there is exactly one line on each
+side for each class. Hence an arbitrary mask that keeps or discards
+whole line pairs acts by a class mask at every common coordinate.
+We can apply \eqref{eq:mask} after resolving the first seed by
+the projections $P_{a,s}P_{g,r}$. We compare different $a$ only
+after pulling certain projections back to the right input space.
+
+\subsection{Support counts and small blocks}
+We prove a stronger statement at the base dimensions. For each
+class $\alpha$ let $I_\alpha\subseteq V^3\times[T]$ be an arbitrary
+set of point and modulation pairs. We will allow the full support
+\begin{equation}\label{eq:classsupport}
+ I=\{(\alpha,i,x,l):(x,l)\in I_\alpha,\ i\in[R]\},
+ \qquad |I_\alpha|\le\kbase\quad\text{for every }\alpha .
+\end{equation}
+Every set of at most $\kbase$ columns is contained in such a support
+by projecting within each class. The coefficients on $I$ are arbitrary,
+so this also covers all subsets of $I$.
+
+For each class pair and choice of colors freeze $B$ in
+\eqref{eq:lambda}. Count the two label fibers on all of $I_\alpha$
+and $I_\beta$, before discarding pairs of other colors. Call a label
+\emph{heavy} if either fiber contains more than $qT^{.80}$ pairs.
+Since labels partition the pairs on each side, there are at most
+\begin{equation}\label{eq:heavycount}
+           2\kbase/(qT^{.80})\le 2qT^{-.03}
+\end{equation}
+heavy labels for those choices. All other blocks are small.
+We keep these definitions throughout the argument, even after
+some coordinates are removed.
+
+For a fixed label, $x$ is determined by $(X,z)$ on the left
+and likewise on the right. On a small block the two sets of pairs
+therefore meet exactly the size bounds of \cref{prop:mod}.
+With all $i$ present as in \eqref{eq:classsupport}, up to
+single-side phases the block is the tensor
+product of $A_\alpha^*A_\beta$ and the matrix of \cref{prop:mod}.
+It has norm at most $4T^{-.008}$. This remains true after arbitrary
+separate row and column restrictions. For fixed classes and colors,
+different labels give a direct sum. Summing over all class and color
+choices costs $T^{o(1)}$ by \eqref{eq:asim}. Thus a bounded number of
+such rectangular restrictions per small block costs at most
+\begin{equation}\label{eq:smallerr}
+                         O(\smallerr)
+\end{equation}
+in total. This assertion requires the rectangular structure within
+each block.
+
+\subsection{Lists on the right lines}\label{sec:peel}
+For fixed $\beta,a$ let $\cB$ be the batch of $a$ and put
+\[
+ U=\sum_{a'\in\cB}U_{a'},\qquad |U|\le q^{J/b}=T^{.001}.
+\]
+Run the deletion procedure on \emph{all} right lines, including
+those disjoint from the support. A unit groups the $|U|$ lines
+with the same $y,p_R+U$. All of them receive the same lists.
+There are lists $\cJ_1(y,p_R+U)$ and $\cJ_2(y,p_R+U;c)$, common to
+all left classes in group $a$, of sizes at most
+$H_1^{1-2\Gamma}$ and $H_2^{1-2\Gamma}$, respectively. Write the
+two pass conditions as
+\begin{equation}\label{eq:tests}
+\begin{aligned}
+ F_{\beta;a,s}
+   &=\ind_{\{C_s(X|_{U_a})\in\cJ_1(y,p_R+U)\}},\\
+ G_{\beta;a,s,\tau}
+   &=\ind_{\{C'_\tau(X)\in
+               \cJ_2(y,p_R+U;C_s(X|_{U_a}))\}} .
+\end{aligned}
+\end{equation}
+For each fixed left class, every left line meets at most
+\begin{equation}\label{eq:misscount}
+      2H_1H_2\lceil T^{.02}\rceil\le\linetop:=T^{.04}
+\end{equation}
+right lines in heavy blocks failing at least one right condition.
+Here and below a meeting is a pair satisfying the indicator in
+\eqref{eq:cross}. In particular, for given $X$ and a right line there
+is at most one matching $p_L$.
+
+\begin{proof}[Construction of the lists]
+For each left class and fixed left and right colors use the list of
+\emph{all} heavy labels from \eqref{eq:heavycount}. At any step let
+$N_*$ be the number of remaining units. Take one representative
+$(y,p_*)$ per unit. There are $N_*|U|$ remaining lines.
+For each class and fixed colors keep the heavy labels attained by
+at least $R_*=\lceil T^{.02}\rceil$ distinct remaining right lines.
+For this count we allow every remaining right line, evaluating its
+label with its actual $B_\beta(y)$ as in \eqref{eq:rephit}. This
+includes all lines of the specified right color.
+For each fixed left color pair $(c,h)$, add all
+translates by $U$ to these kept labels and take the union over
+\emph{all} left seeds and right color pairs. The resulting set
+$D_{c,h}$ satisfies
+\begin{align}
+ |D_{c,h}|&\le T^{o(1)}|U|\min(2qT^{-.03},N_*|U|/R_*)\notag\\
+           &\le \min(q,N_*)T^{-.018+o(1)}. \label{eq:listcost}
+\end{align}
+For each choice before the union the second bound in the minimum
+holds because each right line gives one label. If a line in a unit
+attains a kept value, the representative necessarily satisfies
+\begin{equation}\label{eq:rephit}
+  p_*+t^{-1}\big(B_\beta(y)+B_1(c)+B_2(h)\big)y\in D_{c,h}.
+\end{equation}
+The expression on the left has no further seed dependence.
+
+First fix $h$ and use \eqref{eq:projection} on the representatives,
+incorporating the terms from $B_\beta(y)$ and $B_2(h)$ into $f(y)$.
+The total list size summed over $c$ is admissible by \eqref{eq:listcost}
+and $H_1=T^{o(1)}$. Summing the resulting hit count over $h$, the
+average number of values $c$ that can work for some $h$ is at most
+$H_2H_1^{1-4\Gamma}\le H_1^{1-3\Gamma}$. Take a unit with at most
+this many, assign all of them to its first list, remove the whole
+unit and repeat. For the second list start afresh on the original
+units for each fixed $c$. This time apply \eqref{eq:projection} over
+$h$, incorporating $B_1(c)$ into $f$. Some unit has at most
+$H_2^{1-4\Gamma}$ possible $h$. Record them and repeat. This deletion
+order may depend on $c$.
+
+Fix now a class, both color pairs and a heavy label. If the first
+list misses any of its right lines, consider the earliest removed
+unit among those misses. At that time fewer than $R_*$ lines of the
+specified right color attain the label. Otherwise \eqref{eq:rephit}
+would have recorded the first color. All misses lie among the lines
+present at that step. The same argument applies to the second list
+in its separate deletion order. A left line has fixed left colors
+and for each right color pair it specifies one label. This proves
+\eqref{eq:misscount}.
+\end{proof}
+
+We also construct the tests on the left by interchanging the sides,
+using the translated label described after \eqref{eq:lambda}. On a
+fixed block of fixed colors, the right tests depend only on the
+right line, and the left tests only on the left line. Keeping either
+test on one side or a product of tests on the two sides consequently
+keeps a rectangle on that block.
+
+\subsection{The cost of missed lines}\label{sec:miss}
+For each right class we will mark at most one direction at each
+physical point, uniformly over its indices $i,l$. For a given
+direction, on the right points unmarked in this direction we can
+discard all heavy meetings missed by either right test, at total
+cost $O(T^{-.025+o(1)})$. The estimate also allows any subset of
+those whole line pairs, with one further input restriction and one output restriction per class pair. In particular the right input is the same for all left frequencies.
+
+To prove this, fix one class pair. Write $\cL=(t,y,p_R)$ for a right
+line, and $(X,p_L)\sim\cL$ for the relation of missed heavy meetings.
+Put $m(X,p_L)=\sum_z |I_z|$, where $I_z$ consists of the $l$ with
+$((p_L+tz,X,z),l)\in I_\alpha$. Thus
+$\sum_{X,p_L}m(X,p_L)=|I_\alpha|\le\kbase$. Let
+\[
+          M_\cL=\sum_{(X,p_L)\sim\cL}m(X,p_L).
+\]
+Let $r_\cL$ count distinct retained $w$ on the right line, and $v_\cL$
+be the input there. After applying $W$ and $A_\alpha^* A_\beta$,
+let $Y_\cL(X)$ denote the normalized transform \eqref{eq:fourier}
+on this line. Parseval and Cauchy--Schwarz give
+\[
+ \sum_X\|Y_\cL(X)\|^2\le16\|v_\cL\|^2,\qquad
+ \max_X\|Y_\cL(X)\|^2\le16(r_\cL/q)\|v_\cL\|^2 .
+\]
+Before the left $W^*$ and coordinate restriction, the output on
+the left point of parameter $z$ is
+$q^{-1/2}\sum_{\cL\sim(X,p_L)}\chi(t^{-1}z\trans(X+y_\cL))Y_\cL(X)$.
+Cauchy--Schwarz across at most $\linetop$ terms followed by
+\eqref{eq:line} bounds the squared norm of the missed output by
+\begin{align}
+ &\linetop \sum_\cL\sum_{(X,p_L)\sim\cL}
+    \left(\frac{T^{.01}m(X,p_L)}{qT}+\frac1T\right)
+           \|Y_\cL(X)\|^2 \notag\\
+ &\hspace{12mm}\le16\sum_\cL
+    \left(\frac{\linetop T^{.01} M_\cL}{q^2T}r_\cL+
+                           \frac{\linetop}{T}\right)\|v_\cL\|^2 .
+ \label{eq:missenergy}
+\end{align}
+For the second term there is at most one $p_L$ per $X,\cL$, so
+Parseval suffices. This avoids multiplying that term by $r_\cL$.
+
+For each right class add the coefficients
+$\linetop T^{.01}M_\cL/(q^2T)$ over the relevant left classes for
+the same geometric line to obtain $c_\cL$. For a fixed class pair
+$\sum_\cL M_\cL\le\linetop\kbase$ by \eqref{eq:misscount}. Thus
+\begin{equation}\label{eq:cost}
+  \sum_\cL c_\cL\le
+    T^{o(1)}\linetop^2 T^{.01}\kbase/(q^2T)
+          \le T^{-.14+o(1)}.
+\end{equation}
+Set $R_\cL=\lceil T^{-.05}/c_\cL\rceil$ when $c_\cL>0$ and
+$R_\cL=\infty$ otherwise. Then $\sum_\cL 1/R_\cL<1$.
+
+On any nonempty subset of the original physical points there is a
+point on at most one line with current occupancy at least $R_\cL$.
+Indeed, two distinct lines meet in at most one point. If every
+point had degree $d_x\ge2$ in the family $\cT$ of these occupied lines,
+then, writing $r_\cL$ for current occupancy,
+\[
+ \sum_{\cL\in\cT}r_\cL=\sum_x d_x
+   \le\sum_x d_x(d_x-1)\le|\cT|^2,\qquad
+ |\cT|^2\le\Big(\sum_{\cL\in\cT}r_\cL\Big)
+              \Big(\sum_{\cL\in\cT}1/R_\cL\Big)<|\cT|^2 .
+\]
+Remove one such point and mark the unique direction if it exists.
+Iterating, each line has fewer than $R_\cL$ unmarked points since
+an unmarked removal on it requires occupancy below threshold.
+For the unmarked input, $c_\cL r_\cL<T^{-.05}$.
+Equation~\eqref{eq:missenergy} proves the claimed estimate, after
+summing over $T^{o(1)}$ class pairs. Markings on the left are made
+by the same rule with the sides interchanged.
+
+\heading{Consequence for masking}
+On input unmarked on the right, one can insert $F$ alone or $G$
+alone from \eqref{eq:tests} into the full cross matrix. With both
+ends unmarked one can insert one test from each end. On heavy
+blocks the discarded line pairs are covered by \eqref{eq:missenergy},
+first assigning failures on one side, then remaining failures on
+the other. On small blocks the change is the difference of two
+rectangles and has cost \eqref{eq:smallerr}. Thus all these replacements,
+a bounded number per class pair, cost $O(\smallerr)$ in total.
+The tests are those of the original support. They remain fixed
+under any further separate restrictions of the input and output.
+

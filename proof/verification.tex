@@ -1,0 +1,69 @@
+\clearpage
+\section{Guide to the formal results}\label{app:verification}
+
+The shortest check of Problem~9 starts with two specification
+files in the \texttt{formal} directory. Together they import only
+Mathlib. In \texttt{RipStatement.lean}, \texttt{matrix} normalizes a Boolean
+table over $\C$. Its \texttt{delta} takes the maximum Euclidean
+operator norm of the centered Gram matrix over all column sets of
+cardinality at most the stated order. The predicate \texttt{Guarantee}
+uses this actual maximum in both the limit and the two inequalities
+for every sparse complex input. It also requires the dimension and
+order limits, the quantitative bounds, unit column norms and the
+entry approximation at arbitrary precision.
+
+\texttt{BitStatement.lean} defines \texttt{BitGoal} for prescribed
+columns and \texttt{BitRowsGoal} for prescribed rows. Each requires
+one fixed finite program in Mathlib's \texttt{TM2} model and one
+polynomial exponent for every input. The predicate \texttt{Executes}
+uses actual transitions, exact binary output at halt and a length
+bound on every stack after every prefix, including input and output.
+The first two theorems below prove these goals without hypotheses
+at the iterated logarithm rates. The third proves \texttt{NumericGoal}
+for prescribed columns. It includes all requested numerator bits,
+the strict error bound and the total cost with shared magnitude
+bits in \cref{app:binary}. Each of the three suffices for Problem~9.
+
+In \texttt{RipSolution.lean}, the theorem
+\texttt{ExplicitRIP.Statement.answer} proves \texttt{Guarantee} for four
+fixed programs with one common positive constant, without additional
+hypotheses. They correspond to the two choices of prescribed
+dimension and the two level rules. For both prescribed-column
+programs the theorem also gives the exact dyadic representation.
+The entropy theorem used for the affine step is supplied by the
+Lean project on the polynomial Freiman--Ruzsa conjecture.
+The source revisions and instructions for replaying the proof terms
+are given in \texttt{formal/README.md}.
+
+The direct implementation in \cref{app:direct} reproduces the
+reference signs. The machines of \cref{app:finite} use their own
+frame search. \texttt{WordFamily.lean} applies the operator estimates
+to the resulting signs afresh. The formalization proves existence
+of fixed programs and verifies the compiler, binary simulation and
+resource bounds. It does not print the full instruction tables.
+The faster bit algorithms of \cref{app:time,app:search} and the
+sharp count in Appendix~\ref{app:support} are proved in the text.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Conclusion & Module and declaration \\
+\midrule
+Binary machine for columns & \texttt{BitSolution} \quad\texttt{bit\_answer}\\
+Binary machine for rows & \texttt{BitSolution} \quad\texttt{bit\_rows\_answer}\\
+Precision queries for columns & \texttt{NumericSolution} \quad\texttt{numeric\_answer}\\
+Binary simulation & \texttt{BitSimulation} \quad\texttt{simulation\_cost}\\
+Counter machine for columns & \texttt{MinskySolution} \quad\texttt{machine\_answer}\\
+Counter machine for rows & \texttt{WordRowsSolution} \quad\texttt{machine\_rows\_answer}\\
+Full quantitative statement & \texttt{RipSolution} \quad\texttt{answer}\\
+Prescribed rows & \texttt{ExplicitAlgorithm} \quad\texttt{full\_support}\\
+Prescribed columns & \texttt{ExplicitAlgorithm} \quad\texttt{full\_support\_columns}\\
+Optimality of the Gram constant & \texttt{RipGramEnergy} \quad\texttt{gramDelta\_isLeast}\\
+Independent classwise supports & \texttt{BlocksFamily} \quad\texttt{all\_classes}\\
+Sparse null vector & \texttt{Kernel} \quad\texttt{main\_obstruction}\\
+Direct search size & \texttt{BasicEnumeration} \quad\texttt{selected}\\
+Preservation of the reference signs & \texttt{BasicConstruction} \quad\texttt{table\_eq}\\
+\bottomrule
+\end{tabular}
+\end{center}

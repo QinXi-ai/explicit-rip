@@ -1,0 +1,6 @@
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: stats: phases: parse 2.4s (index 0.0s), check 8.5s
+con-leche: stats: check pool: 8.571s wall, 16 workers, 67606 records, busy 134.125s (97.8%); tail 0.196s after the last start, 16 busy then, 0.311s worker-time in it (9.9%)
+con-leche: stats: slowest checks: 0.258s theorem LinearMap.trace_comp_comm (#43014); 0.245s theorem _private.Mathlib.Analysis.InnerProductSpace.Rayleigh.0.ContinuousLinearMap.norm_eq_iSup_rayleighQuotient._proof_1_5 (#65576); 0.224s theorem ExplicitRIP.RipSize.Algorithm.col_shape._proof_1_3 (#65701); 0.210s theorem Lean.Grind.Ring.OfSemiring.mul_helper (#24179); 0.206s theorem _private.CubicRectangle.0.ExplicitRIP.Cubic.rect_ordered_false._proof_1_4 (#63761)
+con-leche: stats: peak RSS 0.84 GiB
+con-leche: accepted 67606 declarations (--verified)

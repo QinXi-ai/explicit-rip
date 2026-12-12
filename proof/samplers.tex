@@ -1,0 +1,232 @@
+\section{Short lists from a grid of slopes}\label{app:samplers}
+We prove the first two parts of \cref{prop:color}. The lists may
+depend on the external seed and the source law. We need a bound
+on the probability of hitting such lists. We will first show how
+two blocks of data can raise the entropy rate of an earlier block,
+even when they are dependent. We then obtain the required blocks
+by two stages of polynomial evaluation.
+
+\input{proof/pencils}
+
+\subsection{A step of entropy growth}
+Define a finite sequence by
+\begin{equation}\label{eq:rate}
+ r_0=3\gamma/4,\qquad
+ \eta_j=\min\{r_j/200,(1-r_j)/140\},\qquad r_{j+1}=r_j+\eta_j .
+\end{equation}
+Stop at the first $B_*$ with $r_{B_*}\ge1-\Gamma$. This is a
+constant independent of $J$ ($4459$ steps for \eqref{eq:constants}).
+The integers in \eqref{eq:large} are
+\begin{equation}\label{eq:Ms}
+ R_{\rm sam}=2/\gamma,\qquad
+ M_1=(2R_{\rm sam}^2)^{B_*},\qquad M_2=M_1/\Gamma .
+\end{equation}
+For a single step $0\le j<B_*$ write
+\[
+ r=r_j,\quad e=\eta_j,\quad h'=r+21e/20,\quad
+                      \kappa=11e/5,\quad \sigma=\gamma/32 .
+\]
+For $m'$ input bits let $\nu$ be the first integer greater than one
+and at least $\lceil m'/2\rceil$ with no prime divisor at most $4/r_0$.
+Integers congruent to one modulo $\lceil4/r_0\rceil!$ give
+$\nu=m'/2+O_D(1)$. This factorial is only a bound on gaps.
+Take $p=2^\nu$, $F=\F_p$ and pad the input by zeros to a point
+$(x,y)\in F^2$. Use two further bit blocks of lengths
+\begin{equation}\label{eq:weaklengths}
+ \lambda=\lfloor e m'/200\rfloor,\qquad
+                     \lambda'=\lfloor\sigma\lambda/2\rfloor
+\end{equation}
+to index distinct $u$'s and distinct $v$'s in $F$, respectively.
+The output has length $\nu$ bits and is given by
+\begin{equation}\label{eq:slope}
+                 F_{u,v}(x,y)=(y+u)/(x+v),
+\end{equation}
+assigning zero for a zero denominator. A choice with
+$(y+u)(x+v)\ne0$ is called regular.
+
+Take $N=\lceil p^{h'}\rceil$, $W=p^\kappa$. The hypotheses of
+\cref{lem:quotient} hold, since $r\ge200e$ and $1-r\ge140e$ imply
+\[
+ h'-85\kappa\ge14.05e,\qquad 1-h'-60\kappa\ge6.95e .
+\]
+Every proper subfield has size at most $p^{r_0/4}$ by the choice
+of $\nu$, while $h'-4\kappa=r-7.75e>r_0/2$.
+
+\heading{Four hits}
+Give each pair $(u,v)$ a list of at most $N$ output values.
+Consider four regular hits for the same point at
+\[
+         (u,v),\quad (u',v),\quad (u'',v),\quad (u,v'),
+\]
+with $u,u',u''$ distinct and $v\ne v'$. Denote their outputs by
+$a,b',c,f$ and put
+$\beta=(u''-u)/(u'-u)$, $\theta=(v'-v)/(u'-u)$. Then
+\[
+ c=(1-\beta)a+\beta b',\qquad
+                  1/f=\theta+(1-\theta b')/a .
+\]
+The pair $(a,b')$ recovers $x+v=(u'-u)/(b'-a)$ and then $y$.
+The case $1-\theta b'=0$ gives at most $N$ inputs. All others
+satisfy \eqref{eq:fourlists}, with the last list obtained by taking
+reciprocals of nonzero elements of the fourth list and subtracting
+$\theta$. The number of points admitting such a pattern is at most
+\begin{equation}\label{eq:fourbad}
+ 2^{3\lambda+2\lambda'}(N^2/W+N)
+                   \le 2^{(r-.03e)m'+O_D(1)} .
+\end{equation}
+Indeed $3\lambda+2\lambda'\le4\lambda\le .02e m'$ and
+$(2h'-\kappa)\nu=(r-.05e)m'+O_D(1)$.
+
+\heading{Dependent blocks}
+A subprobability is a nonnegative mass function of total mass at
+most one. Deletions remove mass without renormalizing. On the space
+of original inputs let $\mu'$ be the current subprobability, and
+$\mu_0$ a reference subprobability. Suppose the point $(x,y)$ is
+determined by a prefix $P$ of the data, and a longer prefix $P'$
+determines $P$ and $u$. Assume for every value of the indicated
+variables
+\begin{equation}\label{eq:prefix}
+ \begin{aligned}
+ \mu'(P=w,u=t)&\le 2^{-\sigma\lambda}\mu_0(P=w),\\
+ \mu'(P'=w',v=t')&\le 2^{-\sigma\lambda'}\mu_0(P'=w').
+ \end{aligned}
+\end{equation}
+If each point has $\mu'$-mass at most $2^{-rm'}$, the exceptional
+points in \eqref{eq:fourbad} cost at most $2^{-.03e m'+O_D(1)}$.
+For any other point, every regular hit has either at most two
+regular hits at its fixed $v$, or at most one at its fixed $u$.
+Otherwise the four-hit pattern exists. For a fixed $P$ the first
+possibility permits at most $2^{1+\lambda'}$ different $u$'s by a
+union over $v$. For a fixed $P'$ the second permits at most one
+$v$. Singular choices permit one additional $u$ for $y+u=0$
+and one additional $v$ for $x+v=0$. Summing \eqref{eq:prefix},
+the total hit mass is at most
+\begin{equation}\label{eq:weakcenter}
+ 2^{-.03e m'+O_D(1)}
+ +(2^{1+\lambda'}+1)2^{-\sigma\lambda}
+ +2\cdot 2^{-\sigma\lambda'}=2^{-\Omega_D(m')}.
+\end{equation}
+In particular use as the same list for every pair the output atoms
+of $\mu'$-mass greater than $p^{-h'}$. Its size is at most $N$.
+Deleting the hits costs \eqref{eq:weakcenter} and leaves maximum
+atom at most $p^{-h'}\le2^{-r_{j+1}\nu}$.
+
+\subsection{Preparing all prefixes by two evaluations}
+Let $n_0=d/b=d_0'$. Use independent uniform external indices
+$i_1\in[U_*]$ and $i_2\in[V_*]$ within each of the following tables.
+Their pair indexes $s$ or $\tau$ in \cref{prop:color}.
+\[
+\begin{array}{c|ccc|cc}
+ i& n_{\rm in}&U_*&V_*&U_*V_*&\omega_i\\ \hline
+ 1& n_0&J&J&K&1\\
+ 2& b n_0&J^4&J^3&L&1/\Gamma
+\end{array}
+\]
+For now suppose the input has maximum atom at most
+$2^{-7\gamma n_{\rm in}/8}$ and is fixed independently of both indices.
+For $k=0,\ldots,2B_*$ put
+\[
+                  l_k=n_0/(\omega_i R_{\rm sam}^{2B_*-k}).
+\]
+These are integers dividing $n_{\rm in}$ by \eqref{eq:Ms} and
+\eqref{eq:large}.
+
+\heading{Evaluation bound}
+To evaluate an $n'$-bit input to $l\le n'$ bits, pad with zeros and
+use the result as the $a=\lceil n'/l\rceil$ coefficients of a
+polynomial over $\F_{2^l}$. Denote the evaluations at $T'$ distinct
+points by $E_i$. For a subprobability $\mu$ of maximum atom at most
+$2^{-h_1}$ and lists $|D_i|\le 2^{h_2}$,
+\begin{equation}\label{eq:mds}
+ \frac1{T'}\sum_i\mu\{x:E_i(x)\in D_i\}
+ \le\frac{a-1}{T'}\|\mu\|_1+(T')^a2^{ah_2-h_1}.
+\end{equation}
+Any $a$ evaluations recover the input, so at most $(T')^a2^{ah_2}$
+inputs hit $a$ or more lists. The others give the first term. All
+uses have $a\le T'\le2^l$ eventually.
+
+\heading{First index}
+Evaluate the entire input to each length $l_k$ at the $i_1$-th
+of $U_*$ fixed field points to produce a block $B_k$. Use the same
+index at every length. For each $i_1$ delete the union over $k$ of
+the events that $B_k$ is an atom of mass above $2^{-3\gamma l_k/4}$.
+For each $k$ use those heavy atoms as lists in \eqref{eq:mds}. We
+have $a=n_{\rm in}/l_k$, so $ah_2-h_1=-\gamma n_{\rm in}/8$.
+The thresholds $a$ are $O_D(1)$ in table one and $O_D(b)$ in
+table two, with $a\log_2 U_*=o(n_{\rm in})$. Thus the two average
+deletion costs are $O_D(J^{-1})$ and $O_D(J^{-3})$, respectively.
+Call the remainder $\mu_0$ for that first index.
+
+For each $k\ge1$ the prefix $B_{<k}$ has length at most
+$l_k/(R_{\rm sam}-1)\le 9\gamma l_k/16$. We use the joint
+masses with this prefix in the second evaluation.
+
+\heading{Second index}
+Start with $Z_0=B_0$ of length $m'_0=l_0$. At step
+$j=0,\ldots,B_*-1$ use \eqref{eq:weaklengths} with $m'=m'_j$.
+Evaluate the polynomial encoding of $B_{2j+1}$ to $\lambda$ bits
+and of $B_{2j+2}$ to $\lambda'$ bits, using the same fresh index
+$i_2$ at every length and step. These outputs are $u,v$ in
+\eqref{eq:slope}. Apply that map to $Z_j$ to get $Z_{j+1}$ of
+length $m'_{j+1}=\nu$. All lengths are fixed before seeing the
+data. They are positive constant proportions of $n_0$ up to
+bounded rounding, and the second evaluation lengths are at most
+their input lengths eventually.
+
+Fix a second evaluation of length $l$ from $B_k$. For each prefix
+value $w$, put $p_w=\mu_0(B_{<k}=w)$. Apply \eqref{eq:mds} to the
+subprobability $x\mapsto\mu_0(B_{<k}=w,B_k=x)$, of total mass $p_w$
+and maximum atom at most $2^{-3\gamma l_k/4}$. For each second index
+list the output atoms of this subprobability with mass above
+$2^{-\sigma l}p_w$. There are at most $2^{\sigma l}$ such atoms,
+including when $p_w=0$. Summing over $w$ gives average deletion cost
+at most
+\[
+ \frac{a-1}{V_*}
+     +(V_*)^a 2^{9\gamma l_k/16+a\sigma l-3\gamma l_k/4}
+ \le \frac{a-1}{V_*}+(V_*)^a 2^{-\gamma l_k/8},
+\]
+since $al\le2l_k$. Here $a=O_D(1)$, and both the prefix and $\mu_0$
+are fixed independently of $i_2$. The union over lengths thus costs
+$O_D(1/V_*)+2^{-\Omega_D(n_0)}$ on average.
+For fixed $i_1,i_2$ every subsequent subprobability $\mu'$ of the
+remainder satisfies \eqref{eq:prefix} with $P=B_{<2j+1}$ and
+$P'=B_{<2j+2}$. The right sides use the original $\mu_0$ masses
+and later deletions only decrease the left sides. Also $Z_j$ is a
+function of $P$, and $u$ of $P'$. This permits reuse of $i_2$.
+
+\heading{Output}
+The initial maximum atom of $Z_0$ is at most $2^{-r_0m'_0}$.
+Apply \eqref{eq:weakcenter} successively with the common heavy-atom
+list at each step. The final $Z_{B_*}$ has retained maximum atom
+at most $2^{-(1-\Gamma)m'_{B_*}}$, at total additional cost
+$2^{-\Omega_D(n_0)}$. Its length satisfies
+\begin{equation}\label{eq:resultlength}
+ n_0/M_i\le m'_{B_*}=2^{-B_*}l_0+O_D(1)=n_0/M_i+O_D(1).
+\end{equation}
+Output the first $n_0/M_i$ bits, viewed as an element of $\F_{H_i}$.
+A list of size at most $H_i^{1-3\Gamma/2}$ lifts to at most
+$2^{m'_{B_*}-(3\Gamma/2)n_0/M_i}$ words. Its retained mass is at
+most $2^{-(\Gamma/2)n_0/M_i+O_D(1)}$, even for lists chosen
+separately for each pair of indices.
+
+The first source in \cref{prop:color} meets our atom hypothesis and
+$H_1^{1-2\Gamma}\le H_1^{1-3\Gamma/2}$. In table two condition on
+$Y=X|_{U_a}$ of length $n_0$. Values of mass below $2^{-2n_0}$
+have total mass at most $2^{-n_0}$. For the other values the
+conditional maximum atom is at most
+\[
+ 2^{-\gamma d+2n_0}
+   =2^{-(1-1/(5J))\gamma d}\le 2^{-7\gamma d/8},
+                     \qquad \gamma b=10J.
+\]
+Apply table two separately to each such conditional law and its
+lists. Adding back the average lost mass proves
+\eqref{eq:firstsampler} and \eqref{eq:secondsampler}. In both tables
+$n_0\ge J^{51/5}/(1000D)$, so all exponential errors are negligible.
+Neither map computes the source laws or any deletions. Each map
+uses a fixed number of binary fields of degree $O_D(d)$, polynomial
+evaluation and integer length calculations. Each $\nu$ is found by
+testing consecutive integers by trial division. The field algorithm
+of \cref{app:access} gives time $d^{O_D(1)}$ for one output.
+

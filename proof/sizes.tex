@@ -1,0 +1,143 @@
+\section{Prescribing one dimension}\label{sec:sizes}
+We finish the proof of \cref{thm:main} from the three propositions.
+By \eqref{eq:base} and \eqref{eq:asim},
+\begin{equation}\label{eq:gap}
+ \frac{\log \kbase}{\log\mrow}\longrightarrow
+ \frac{2D+.77}{3D+1}
+ =\alpha_*=\frac23+\frac{31}{300(3D+1)}
+ >\frac23+10^{-5}.
+\end{equation}
+The exact binary exponents are
+\begin{equation}\label{eq:bits}
+\begin{aligned}
+ \log_2\mrow&=960100E+80jJ+490j,\\
+ \log_2\ncol&=960100E+80jJ+520j,\qquad
+ \log_2\kbase=640077E .
+\end{aligned}
+\end{equation}
+In particular the base row count is a power of four. We use the
+same integer rule for either input $x=M$ or $x=n$. Let
+$t=\lfloor\log_2 x\rfloor$. For sufficiently large $x$ set
+\begin{equation}\label{eq:selector}
+ j=\left\lfloor\frac{\lfloor\log_2 t\rfloor-21}{448}\right\rfloor,
+ \quad J=2^{40j},\qquad
+ E=I_j\left\lfloor\frac{t-80jJ-520j}{960100I_j}\right\rfloor .
+\end{equation}
+Then $2^{21}J^{56/5}\le t<2^{469}J^{56/5}$.
+Both $80jJ+520j$ and $960100I_j$ are $O_D(J\log J)$.
+As $2^{21}>960100$, even after rounding down we have
+$E\ge J^{56/5}$ eventually. This verifies \eqref{eq:large}.
+At this $J$ the choice is the largest allowed $E$ with $\ncol\le x$.
+Increasing $E$ by $I_j$ multiplies both base dimensions by
+\[
+                 \Lambda_J=2^{960100I_j},\qquad
+                 \log_2\Lambda_J=O_D(J\log J).
+\]
+Thus $1\le x/\ncol<\Lambda_J=x^{o(1)}$ and
+$\log x=\Theta_D(J^{56/5})$. The support ceiling is computable
+by integer binary search for the least $k$ with
+$k^{300000}\ge M^{200003}$.
+
+\heading{Prescribed rows}
+Put $g_*=J^{1/20}=2^{2j}$. For $x=M$, the base aspect ratio
+$\rho=J^{3/4}$ gives
+\begin{equation}\label{eq:gaprows}
+        g_*\le \rho\le M/\mrow<\rho\Lambda_J=M^{o(1)} .
+\end{equation}
+Let $h'$ be the largest power of two for which $g_*h'\mrow\le M$.
+The matrix $B=\whr{h'}\otimes\Psi_\circ$ is the direct sum of $h'$
+copies of $\Psi_\circ$ followed by an orthogonal change of rows.
+It inherits \eqref{eq:basegoal} at the same sparsity, since every
+component of a $\kbase$-sparse vector has sparsity at most $\kbase$.
+It has entries $\pm(h'\mrow)^{-1/2}$.
+
+Stack $p=\lfloor M/(h'\mrow)\rfloor$ full copies of $B$ and then the
+first $M-ph'\mrow$ rows of one further copy. Multiply by
+$\sqrt{h'\mrow/M}$. Now $g_*\le p<2g_*$ and all entries are
+$\pm M^{-1/2}$. For every $\kbase$-sparse unit vector the new squared
+norm lies between
+\[
+              \frac p{p+1}(1-\delta)
+         \quad\text{and}\quad
+              \frac{p+1}{p}(1+\delta),\qquad
+             \delta=\delta_{\kbase}(\Psi_\circ).
+\]
+Indeed the partial copy contributes a nonnegative amount bounded by
+one full copy. The new distortion is at most $\delta+O(1/g_*)$.
+The column count is $n=h'\ncol$, so
+\[
+ \begin{aligned}
+ \frac nM&=\Theta(\rho/g_*)=\Theta(J^{7/10})
+          =\Theta((\log M)^{1/16}),\\
+ J^{-1/20}&=\Theta_D((\log M)^{-1/224}).
+ \end{aligned}
+\]
+By \eqref{eq:gaprows} we have $\log\mrow/\log M\to1$.
+The strict inequality in \eqref{eq:gap} implies
+$\kbase\ge\lceil M^{2/3+10^{-5}}\rceil$ eventually.
+
+\heading{Prescribed columns}
+For $x=n$ we have $\log n=\Theta_D(J^{56/5})$ and
+$1\le n/\ncol<\Lambda_J$.
+Let $h'$ be the smallest power of four with $h'\ncol\ge n$.
+Use $\whr{h'}\otimes\Psi_\circ$, truncate to its first $n$ columns and
+stack $g_*=4^j$ full copies scaled by $1/\sqrt{g_*}$.
+All three factors in $M=g_*h'\mrow$ are powers of four. Thus
+$M=4^w$ and the entries are exactly $\pm 2^{-w}$. We have
+\[
+        \rho/(4g_*)<n/M\le\rho/g_* .
+\]
+Truncating columns only restricts the available supports, and
+the scaled stack preserves squared norms. Since $h'<4\Lambda_J$,
+we again have $\log M=\Theta_D(J^{56/5})$ and $\log \mrow/\log M\to1$.
+This proves \eqref{eq:goal} for the second version as well.
+
+Both changes preserve the full order $k_*=\kbase$ at the stated
+distortion rate. In both cases $\log_2 M\ge960100E$ and
+$\log_2 M=960100E+O_D(J\log J)$, by \eqref{eq:bits} and the
+bound on $\Lambda_J$. Consequently
+\[
+   0\le \alpha_*-\frac{\log k_*}{\log M}
+     = O_D\!\left(\frac{J\log J}{E}\right)=o(1).
+\]
+This gives the one-sided exponent in \eqref{eq:strongorder}.
+
+\heading{Classwise supports}
+The stronger bound on \eqref{eq:classsupport} also survives both
+changes. In column coordinates each of the $h'$ copies can use
+its own sets $I_\alpha$, with at most $\kbase$ pairs per class per
+copy. The Walsh change is on the rows, and the estimates for
+stacking use only the norm bounds on those inputs. For truncated
+columns, fill the missing coefficients with zeros. In particular
+this permits simultaneous independent choices in every class.
+The ordinary sparsity statement of \cref{thm:main} requires no
+condition on how the chosen columns are distributed.
+
+The kernel in \eqref{eq:structural} persists through either change
+of dimensions. Place it in the first copy in column coordinates of
+the Walsh tensor. This complete copy remains even after truncation
+since $n\ge\ncol$. All subsequent row operations preserve a zero
+output. As $\log\mrow/\log M\to1$, the limiting exponent in
+\eqref{eq:structural} also holds relative to the final row count.
+
+\heading{Uniformity of the algorithm}
+We use a fixed order on all coordinates and use fixed choices in
+Gaussian elimination and in finite searches. The parameters can be
+compared using integer arithmetic on bit lengths. The auxiliary
+frame uses exact finite tests whose construction is given in
+\cref{app:frame}. Appendix~\ref{app:access} gives the field
+algorithms and verifies the bit bound in \cref{thm:main}, including
+setup. Where a finite choice or a required size condition for the
+algorithm fails, one can return an arbitrary normalized sign matrix.
+This only concerns finitely many small input sizes. The support $I$,
+its heavy labels and all deletions in the proof are absent from the
+algorithm.
+
+\heading{Scale of the parameters}
+The integer $M_2=3200000(2\cdot640000^2)^{4459}$ has $176489$
+binary digits. Even the preliminary requirement $J\ge M_2$ thus
+forces $j\ge4413$ and, for \eqref{eq:selector},
+$\lfloor\log_2 t\rfloor\ge1977045$. These are necessary for using
+the stated construction. We make no claim that they suffice for
+the asymptotic inequalities to hold.
+

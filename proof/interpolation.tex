@@ -1,0 +1,100 @@
+\section{Symmetric matrix interpolation}\label{app:interpolation}
+We prove \eqref{eq:projection}, completing \cref{prop:color}.
+Fix $i$ and abbreviate $H=H_i$, $m_*=m_i$. Use the tower
+\[
+            \F_Q\subseteq F=\F_H\subseteq L'=\F_q
+                              \subseteq E=\F_{q^2}.
+\]
+Its degrees over $F$ for $L'$ and $E$ are $m_*$ and $2m_*$.
+Choose an $\F_Q$-linear isomorphism $F_0:V\to F^{m_*}$. The
+nondegenerate relative trace pairing gives a unique $\F_Q$-linear
+isomorphism $G_0:V\to F^{m_*}$ with
+\[
+    p\trans y=\Tr_{F/\F_Q}\big((F_0p)\trans G_0 y\big).
+\]
+A symmetric $F$-matrix $\widetilde B$ then gives a symmetric
+$\F_Q$-matrix $F_0^{-1}\widetilde B G_0$ since the bilinear
+pairing on $y',y$ becomes
+$\Tr_{F/\F_Q}((G_0y')\trans\widetilde B G_0y)$.
+
+Choose an $F$-basis $a_1,\ldots,a_{m_*}$ of $L'$ and the dual
+basis $a_j^*$ under $\Tr_{L'/F}$. Take $\theta\in E$ of degree
+$2m_*$ over $F$. Form the square matrices
+\[
+      R'_{ij}=a_j^{H^i},\qquad D'_{ij}=(\theta a_j^*)^{H^i},
+                    \qquad 0\le i<m_*,\quad 1\le j\le m_* .
+\]
+The matrix with entries $(a_j^*)^{H^i}$ is $(R')^{-\mathsf T}$
+by the trace duality of the columns. Hence
+$D'(R')\trans=\diag(\theta^{H^i})$ and $(R')^{-1}D'$ is symmetric.
+Represent each entry of the latter matrix by its unique polynomial
+over $F$ of degree below $2m_*$ evaluated at $\theta$.
+This gives a symmetric matrix polynomial $\widetilde B(z)$.
+Use
+\begin{equation}\label{eq:Bchoice}
+                 B_i(z)=F_0^{-1}\widetilde B(z)G_0\qquad(z\in F).
+\end{equation}
+All these choices can be made by finite field arithmetic in
+$q^{O(1)}$ time. For example, build $E/F$ by an irreducible
+polynomial of degree $2m_*$ with root $\theta$ and take $L'$ as
+the subspace fixed by $x\mapsto x^q$. There are $H^{2m_*}=q^2$
+monic candidates and at most $2q$ monic trial factors of degrees
+one through $m_*$ for each. The two values of $i$ use
+the same original space $V$ for \eqref{eq:Bchoice}.
+
+Fix $S,f,t$ and the lists of \cref{prop:color}(iii).
+Write $N'=|S|$, $K'=\min(q,N')$, and $A=\sum_z|D_z|$.
+Suppose $A>0$. Set $r=\lfloor H^{1-6\Gamma}\rfloor+1\le H$ and
+take the least integer $j_0\ge0$ such that $A<r^{j_0+1}$. Since
+$A\le K'H^{-9\Gamma m_*}<r^{m_*}$, we have $j_0<m_*$. Also
+\[
+ H^{j_0}\le r^{j_0} H^{6\Gamma j_0}\le A H^{6\Gamma j_0}
+                         \le K'H^{-3\Gamma m_*}.
+\]
+
+For input $(y,p)$ put $p'=F_0(p+f(y))$ and $y'=t^{-1}G_0 y$.
+After applying $R'F_0$ to the projection, we obtain at $z\in F$
+the vector polynomial
+\[
+             R'p'+R'\widetilde B(z)y'.
+\]
+Each entry has degree below $2m_*$. At $z=\theta$ its entries are
+$Z^{H^i}$ for $0\le i<m_*$, where
+\begin{equation}\label{eq:injective}
+                  Z=\sum_j a_j p'_j+\theta\sum_j a_j^* y'_j .
+\end{equation}
+This parametrization of $Z$ is injective in $(y,p)$ because
+$E=L'\oplus\theta L'$, each of the two bases is invertible, and
+the shift $f(y)$ is fixed.
+
+Over $E$ choose a nonzero polynomial
+$\cP(z,Z_0,\ldots,Z_{j_0-1})$ of degree less than $r$ in
+each variable, vanishing at every $z\in F$ with every tuple of
+first $j_0$ coordinates of $R'F_0D_z$.
+There are at most $A$ conditions and $r^{j_0+1}>A$ coefficients.
+Remove the largest common power of $z-\theta$ from its coefficients
+in the $Z_i$. This preserves the conditions since $\theta\notin F$,
+and ensures that $\cP(\theta,\cdot)$ is nonzero.
+
+Substitute the first $j_0$ entries of the vector polynomial.
+The resulting univariate polynomial has degree at most
+$(1+2m_*j_0)(r-1)$. If the input hits more lists than this number,
+the polynomial vanishes identically. At $\theta$ this implies
+\[
+             \cP(\theta,Z,Z^H,\ldots,Z^{H^{j_0-1}})=0 .
+\]
+Here the tuple after $\theta$ is empty if $j_0=0$.
+The polynomial on the left in $Z$ is nonzero and has degree below
+$H^{j_0}$, because digit vectors of exponents with all digits below
+$r\le H$ give distinct powers of $Z$. By \eqref{eq:injective} fewer
+than $H^{j_0}$ inputs do this. The average fraction of hits is thus
+bounded by
+\[
+ \frac{H^{j_0}}{N'}+\frac{(1+2m_*j_0)(r-1)}H
+ \le H^{-3\Gamma m_*}+(1+2m_*^2)H^{-6\Gamma}\le H^{-4\Gamma}.
+\]
+The last inequality holds once $m_*\ge2$ and
+$2+2m_*^2\le H^{2\Gamma}$, since $\log m_*=o(\log H)$.
+If $A=0$ the result is immediate.
+This proves \eqref{eq:projection}.
+

@@ -1,0 +1,22 @@
+{
+  "compiler_sha256": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+  "direct_imports": {
+    "BitStatement": [
+      "Mathlib.Computability.TuringMachine.StackTuringMachine",
+      "Mathlib.Data.Nat.Size",
+      "RipStatement"
+    ],
+    "RipStatement": [
+      "Mathlib.Analysis.CStarAlgebra.Matrix",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Nat.Sqrt"
+    ]
+  },
+  "extra_import_detected": "Mathlib.Data.Nat.Sqrt",
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "modules": 2,
+  "script_sha256_lf": "064d362fa3fc4174c0761bf4b1e124af92177c50411f1fba4c65a39f3460e2dd",
+  "status": "PASS",
+  "tree_sha256": "57d4b060e10426c71594b39566bab88a2ac4f46b2a8e2f6586ebe66e46d88c2f"
+}

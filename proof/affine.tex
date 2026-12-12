@@ -1,0 +1,255 @@
+\section{A cubic map on affine spaces}\label{app:affine}
+This appendix constructs the bits used in \cref{prop:mod}. Ranks
+and dimensions in this appendix are over $\F_2$ unless a different
+field is specified.
+
+\begin{lemma}\label[lemma]{lem:cubic}
+Let $n\ge100$ be odd and $E=\F_{2^n}$. Set
+\[
+ f(x_1,x_2,x_3)=x_1x_2x_3+x_1^{17}+x_2^9+x_3^5 .
+\]
+For every $c\in E^\times$, $x_0\in E^3$ and binary linear
+subspace $W\le E^3$ of dimension $1.47n\le r\le1.5n$,
+\begin{equation}\label{eq:cubicbias}
+ \eta_0:=\left|\E_{x\in x_0+W}(-1)^{\Tr_{E/\F_2}(cf(x))}\right|
+                \le 4\sqrt{r+1}\,2^{-(3r-4n)/8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\Tr=\Tr_{E/\F_2}$ and $P(x)=\Tr(cf(x))$.
+A binary quadratic polynomial with
+polar form of rank $l$ on $W$ has bias at most $2^{-l/2}$ on any
+translate of $W$. Indeed the squared bias is the average over
+$h\in W$ of the bias with sign of the first difference. This
+difference is affine and its character average vanishes off the
+radical, which has relative size $2^{-l}$.
+
+\heading{Low-rank differences}
+For $v\in W$, the difference $P(x+v)+P(x)$ is quadratic, with polar form
+\begin{equation}\label{eq:polar}
+                 B_v(x,y)=\Tr(c\det_E(v,x,y)).
+\end{equation}
+The last three monomials of $f$ have binary degree at most two.
+The complete polarization of the product gives the six terms of
+the determinant in characteristic two. Write
+$R(v)=\rank(B_v|_{W\times W})$. Squaring the bias of $P$ and
+applying the quadratic bound to each difference gives
+\begin{equation}\label{eq:avgrank}
+              \eta_0^2\le \E_{v\in W}2^{-R(v)/2}.
+\end{equation}
+
+\heading{Quadratic rank on every affine plane}
+On any affine plane of dimension two over $E$, the restriction of
+$P$ is a binary quadratic of rank at least $2n-15$. We give the
+details since it is important that this holds for every plane.
+In coordinate order choose the first nonconstant coordinate $x_i$,
+then the first $x_j$ whose linear part is independent of that of
+$x_i$. Use $u=x_i,v=x_j$ as affine coordinates. Earlier coordinates
+are constant before $i$ and are affine in $u$ before $j$. All three
+coordinates are affine over $E$ in $u,v$. The degree-three terms
+from the product are among $u^3,u^2v,uv^2,v^3$, all of binary
+degree at most two.
+
+Write $a_1=4,a_2=3,a_3=2$ and use $z^{[a]}$ for the $a$-fold
+Frobenius, allowing inverse iterates. The polar form evaluated on
+$(h,k),(u',v')$ has the unique expression
+$\Tr(u'L_u(h,k)+v'L_v(h,k))$ by nondegeneracy of the trace pairing.
+A summand $\Tr(c(\lambda u+\mu v+\nu)^{2^a+1})$ contributes to $L_u$
+\[
+       c\lambda(\lambda h+\mu k)^{[a]}
+            +\lambda\big(c(\lambda h+\mu k)\big)^{[-a]},
+\]
+and to $L_v$ the same expression with the two outer $\lambda$'s
+replaced by $\mu$. Thus the highest positive iterates in $L_u,L_v$
+are $c h^{[a_i]}$ and $c k^{[a_j]}$, respectively. Coordinates before
+each pivot make no contribution to that variable, subsequent ones
+have smaller exponents, and the product contributes only iterates
+$-1,0,1$.
+
+Raise both radical equations to the $16$th power, removing the negative
+iterates. They become ordinary polynomial equations with unique top
+terms $c^{16}h^{2^{4+a_i}}$ and $c^{16}k^{2^{4+a_j}}$. Substitution
+in order of descending total degree shows that the quotient of
+$E[h,k]$ by these two polynomials is spanned by monomials of
+$h$-degree below $2^{4+a_i}$ and $k$-degree below $2^{4+a_j}$.
+Its dimension is at most $2^{8+a_i+a_j}\le2^{15}$. Evaluation on
+the common $E$-points maps this quotient onto all functions there:
+each point has a polynomial indicator given by a product of two
+factors $1-(h-h_0)^{|E|-1}$ and $1-(k-k_0)^{|E|-1}$.
+Thus the radical has at most $2^{15}$ elements, as required.
+
+\heading{The rank distribution on an axis}
+Suppose \eqref{eq:cubicbias} fails. Write
+$p=r-n$, $t=3r-4n$, so $0<t\le n/2$ and
+$\eta_0^2>16(r+1)2^{-t/4}$. By \eqref{eq:avgrank} the directions
+with $R(v)\le n/3$ have density at least $2^{-n/8}$, since the
+others contribute at most $2^{-n/6}$. If these directions lie in
+one linear $E$-plane, its intersection with $W$ has dimension
+$r'\ge r-n/8$. Partition $x_0+W$ into translates of this
+intersection. Restricting a bilinear form to a subspace of
+codimension $k$ loses at most $2k$ in rank, by deleting $k$ rows
+and $k$ columns in adapted bases. The plane estimate gives rank
+at least $2r'-2n-15$ on every piece. The resulting bias bound
+$2^{-(r-n/8-n-15/2)}$ contradicts our supposition.
+
+Choose three such directions independent over $E$ as a new basis
+$e_1,e_2,e_3$. In \eqref{eq:polar} the coefficient $c$ is replaced
+by $c'\ne0$ incorporating the change of determinant. Write
+$A_i=\{\lambda\in E:\lambda e_i\in W\}$ and $H_i=\dim A_i$,
+ordering the axes so $H_1\le H_2\le H_3$. Deleting coordinate $i$
+projects $W$ to dimension $r-H_i$. For every $\lambda\ne0$ in
+$A_i$, $B_{\lambda e_i}$ is the pullback of the restriction to this
+projection of the nondegenerate alternating form
+$\Tr(c'\lambda(yz'+y'z))$ on $E^2$. Thus
+\begin{equation}\label{eq:axis}
+ R(\lambda e_i)\ge2(p-H_i),\qquad
+ H_i\ge p-n/6>.30n ,
+\end{equation}
+where we used $\lambda=1$ for the second assertion.
+
+Here is a stronger estimate than applying \eqref{eq:avgrank} only
+to the three basis vectors. For each axis we have
+\begin{equation}\label{eq:axisavg}
+ \E_{\lambda\in A_i} 2^{-R(\lambda e_i)}
+      \ \ge\ \E_{v\in W}2^{-R(v)/2}\ \ge\ \eta_0^2 .
+\end{equation}
+The left side is the probability that $B_{\lambda e_i}(v,W)=0$
+for independent uniform $\lambda,v$. By symmetry of the determinant
+in characteristic two this says $\lambda e_i$ is in the radical
+of $B_v$ on $W$. For fixed $v$, the axis $A_i e_i$ is totally
+isotropic for $B_v$. Modulo the radical its image has dimension at
+most $R(v)/2$, since it lies in its orthogonal complement in a
+nondegenerate space of dimension $R(v)$. This gives the first
+inequality.
+
+Apply \eqref{eq:axisavg} to $i=1$. By \eqref{eq:axis} the zero
+element contributes $2^{-H_1}<\eta_0^2/2$. Grouping the remaining
+directions by rank, we find a nonempty set
+\[
+ D_1=\{\lambda\in A_1\setminus\{0\}:R(\lambda e_1)=k\}
+\]
+such that with $b'=H_1-\log_2|D_1|\ge0$,
+\begin{equation}\label{eq:axischoice}
+  2^{-k-b'}\ge\frac{\eta_0^2}{2(r+1)}>8\cdot 2^{-t/4},
+                  \qquad k+b'<t/4-3.
+\end{equation}
+
+\heading{Rectangular ranks}
+Project $W$ by deleting its first coordinate, obtaining $U\le E^2$.
+Take the full axis section and the projection
+\[
+  A=\{y:(y,0)\in U\},\quad B=\{z:\exists y,\ (y,z)\in U\}.
+\]
+The first set can be larger than $A_2$. Their dimensions sum to
+$r-H_1$, and each is at least $H_1$ since $A_2\subseteq A$ and
+$A_3\subseteq B$. On $U$ the alternating form
+$\Tr(c'\lambda(yz'+y'z))$ has rank $k$ for $\lambda\in D_1$.
+The image of $A\times\{0\}$ modulo the radical on $U$ has dimension
+at most $k/2$ by isotropy. For $y\in A$, the vector $(y,0)$ lies in
+that radical exactly when $\Tr(c'\lambda yz)=0$ for every $z\in B$,
+since $U$ projects onto $B$. The image dimension is therefore the
+rank of the rectangular pairing on $A\times B$, even for a subspace
+$U$ that is not a product.
+
+Interchange the factors of the rectangular pairing if needed, so
+$H=\dim A\le K'=\dim B$. Write $w=H_1-p$. We have
+\begin{equation}\label{eq:axes}
+ H+K'=n-w,\qquad p+w=H_1\le H\le(n-w)/2,\qquad
+               -k/2\le w\le (n-2p)/3 .
+\end{equation}
+The lower bound uses \eqref{eq:axis}. The upper bound follows
+from $3H_1\le H_1+H_2+H_3\le r$.
+
+\heading{A ratio set}
+Choose $\mu\in D_1$, set $S=\{0\}\cup(D_1/\mu)$ and
+$C=(c'\mu)^{-1}B^\perp$ using the binary trace pairing. Put
+\[
+ p_0(z)=\dim(C+zA)-\dim C,\qquad d_A(z)=\dim(A+zA)-H .
+\]
+Then $\dim C=n-K'=H+w$. The rectangular rank estimate says
+$p_0(z)\le k/2$ for every $z\in S$. We have $0,1\in S$ and
+\[
+   \log_2|S|\ge H_1-b'\ge p-k/2-b'>n/3
+\]
+by $p\ge .47n$ and \eqref{eq:axischoice}. Both rank functions
+are subadditive under addition, by viewing multiplication as a map
+into the relevant quotient space. Adjoining $uA$ before $uzA$ gives
+\[
+ d_A(uz)\le d_A(u)+d_A(z),\qquad p_0(uz)\le p_0(u)+d_A(z).
+\]
+For $y\ne0$, adjoining $C$ gives
+$d_A(x/y)=\dim(xA+yA)-H\le w+p_0(x)+p_0(y)$.
+For $\cR=(S-S)/(S-S)$ with zero denominators excluded, we obtain
+\begin{equation}\label{eq:da}
+ d_A(z)\le w+k\quad(z\in S),\qquad d_A(z)\le w+2k\quad(z\in\cR).
+\end{equation}
+
+If $p_0(z)\le h'<H$ for all $z$ in a nonempty $Z\subseteq E$, then
+\begin{equation}\label{eq:intersection}
+                     \log_2|Z|\le n-K'+h'+2.
+\end{equation}
+Indeed, for nonzero $z$ the intersection $zA\cap C$ has dimension
+at least $H-h'$. For $|Z|\ge2$, counting nonzero pairs by their
+ratio gives
+\[
+ \tfrac14|Z|2^{H-h'}
+     \le\sum_{z\in Z\setminus\{0\}}(|zA\cap C|-1)
+     \le(2^H-1)(2^{n-K'}-1).
+\]
+The singleton case is immediate.
+
+If $\cR=E$, use \eqref{eq:intersection} with $C$ replaced by $A$,
+so $K'$ there becomes $n-H$. Using the trivial case $w+2k\ge H$
+as well gives $\min(H,n-H)\le w+2k+2$. By \eqref{eq:axes},
+$n-H\ge(n+w)/2\ge p+w$ since $w\le n-2p$. Thus $p\le2k+2$,
+contrary to \eqref{eq:axischoice}.
+
+If $\cR\ne E$, there exists
+$u\in((S+\cR)\cup(S\cR))\setminus\cR$. Otherwise by finiteness
+$b+\cR=\cR$ for $b\in S$ and $b\cR=\cR$ for $b\in S\setminus\{0\}$.
+The additive stabilizer $\{x:x+\cR=\cR\}$ contains $S$ and is closed
+under multiplication by $b\in S$. It thus contains the unital
+subring generated by $S$, a subfield by finiteness. Since $n$ is odd
+every proper subfield has size at most $2^{n/3}$, so the stabilizer
+would be $E$, a contradiction.
+
+For this $u$, \eqref{eq:da} gives $d_A(u)\le2w+3k$. The map
+$(x,y)\mapsto x+uy$ is injective on $S^2$ since $u\notin\cR$.
+Thus $Z=S+uS$ satisfies
+\[
+ \log_2|Z|\ge2(p+w)-2b',\qquad
+ p_0(x+uy)\le p_0(x)+p_0(y)+d_A(u)\le 2w+4k=:h' .
+\]
+If $h'\ge H$, then $4k\ge p-w\ge3p-n=t$.
+Otherwise \eqref{eq:intersection} gives
+$2(p+w)-2b'\le H+3w+4k+2$, so
+\[
+ 4k+2b'+2\ge 2p-w-H\ge 2p-n/2-w/2\ge3p-n=t.
+\]
+Both cases use $w\le n-2p$ and contradict \eqref{eq:axischoice}.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:extract}
+For a power of two $T$ and $d=3200\log_2 T$, let $\nu$ be the smallest odd integer with
+$3\nu\ge2d$. Pad the $2d$ input bits by zeros in $\F_{2^\nu}^3$
+and output the $\nu$ binary coordinates of $f$ in \cref{lem:cubic}.
+On every uniform affine binary source of size at least $qT^{-39}$,
+every nontrivial binary character of the output has absolute bias
+at most $T^{-118}$ for $\log_2 T\ge21$.
+\end{corollary}
+\begin{proof}
+Put $u=\log_2 T$. Partition the source into translates of a binary
+subspace of dimension $r=3161u$. Since $2d/3\le\nu<2d/3+2$, we have
+$1.47\nu\le r\le 1.5\nu$ for $u\ge21$. Each nontrivial output
+character is of the form in \eqref{eq:cubicbias} by trace duality.
+Now
+\[
+ \frac{3r-4\nu}{8}>\left(\frac{D}{24}-\frac{117}8\right)u-1
+       =\frac{2849}{24}u-1,\qquad 16(3161u+1)\le 2^u .
+\]
+The second bound follows by induction from $u=21$. Thus the
+prefactor in \eqref{eq:cubicbias} is at most $2^{u/2}$,
+and $2849u/24-1-u/2\ge118u$.
+\end{proof}
+

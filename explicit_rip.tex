@@ -1,0 +1,128 @@
+% Build from this directory with a current MiKTeX pdflatex (three passes).
+\documentclass[11pt,reqno,oneside]{amsart}
+% Leave machine-specific paths and wall-clock times out of the PDF.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,top=27mm,bottom=27mm,left=29mm,right=29mm,headheight=15pt,headsep=11pt]{geometry}
+\usepackage{mathtools}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,booktabs,enumitem}
+\definecolor{navy}{HTML}{153B5D}
+\definecolor{teal}{HTML}{05645A}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=teal,
+  pdfauthor={Research draft},pdftitle={Flat explicit restricted isometries beyond the two-thirds exponent},
+  bookmarksnumbered=true]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlist[enumerate]{leftmargin=*,label=\textup{(\roman*)},itemsep=3pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\op}{_{\mathrm{op}}}
+\newcommand{\fro}{_{\mathrm F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\du}{\,\mathrm d}
+\newcommand{\restr}[2]{#1\vert_{#2}}
+\newcommand{\whr}[1]{\mathsf W_{#1}}
+\newcommand{\bp}{\mathfrak b}
+\newcommand{\bd}{\mathfrak d}
+\newcommand{\bfreq}{\mathfrak f}
+\newcommand{\mrow}{M_{\circ}}
+\newcommand{\ncol}{n_{\circ}}
+\newcommand{\kbase}{k_{\circ}}
+\newcommand{\smallerr}{T^{-.008+o(1)}}
+\newcommand{\linetop}{B_{\rm slot}}
+\newcommand{\Ex}{P^{\rm exc}}
+\newcommand{\heading}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\title[Flat restricted isometries beyond the two-thirds exponent]{Flat explicit restricted isometries\\ beyond the two-thirds exponent}
+\date{13 December 2026 \enspace\textperiodcentered\enspace Research draft for verification}
+\begin{document}
+\begin{abstract}
+We give a deterministic construction of real $M$ by $n$ matrices
+with entries $\pm M^{-1/2}$, redundancy
+$n/M=\Theta((\log M)^{1/16})$ and restricted isometry constant
+$O((\log M)^{-1/224})$ at sparsity
+$\lceil M^{2/3+10^{-5}}\rceil$. The same estimate holds up to an
+explicit order $M^{640077/960100-o(1)}$, answering Problem~9 of
+K\"ummerle and Mixon. One may prescribe either dimension.
+The algorithm writes all signs in $Mn(\log M)^{O(1)}$ bit operations.
+For a version with iterated logarithms the Lean proofs include a
+fixed binary Turing machine with polynomial time and logarithmic
+space for every entry query.
+On small blocks a Walsh fourth moment and the entropic Marton
+theorem force concentration on an affine space. We rule it out by
+testing a cubic map on this space and on cosets of its annihilator. On the
+remaining blocks two finite-field colorings give short lists.
+One list controls weighted degrees in common Fourier coordinates.
+The other gives commuting projections after taking a quotient of
+the line labels. A tensor product of three small matrices permits
+the resulting estimates to be summed. All support-dependent
+deletions are confined to the analysis.
+\end{abstract}
+\maketitle
+\input{proof/construction}
+\input{proof/geometry}
+\input{proof/assembly}
+\input{proof/sizes}
+\appendix
+\input{proof/affine}
+\input{proof/walsh}
+\input{proof/samplers}
+\input{proof/interpolation}
+\input{proof/frame}
+\input{proof/random_access}
+\input{proof/support}
+\input{proof/verification}
+\input{proof/references}
+\end{document}
+

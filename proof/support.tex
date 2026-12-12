@@ -1,0 +1,123 @@
+\clearpage
+\section{Sharp support on one line}\label{app:support}
+This appendix quantifies the kernel example of \cref{sec:ablations}.
+The RIP upper bound does not require the result of this appendix.
+
+\begin{proposition}\label[proposition]{prop:sharpline}
+For every $X_0\in V$ and nonzero $v\in\C^T$ the matrices
+\eqref{eq:mod} satisfy, for sufficiently large $T$,
+\[
+       \sum_{z\in V}|\supp(W_{(X_0,z)}^* v)|\ge qT/2 .
+\]
+Equality holds precisely for the complex multiples of
+$e_i\pm e_j$, $i\ne j$. For all other vectors the lower bound is
+at least $(1/2+10^{-4})qT$.
+\end{proposition}
+\begin{proof}
+Choose $(z,l)$ uniformly and put
+$\xi_i=\sqrt T\,(W_{(X_0,z)})_{il}$. The left side divided by
+$qT$ is the probability that $\sum_i v_i\xi_i\ne0$. By row
+orthogonality at fixed $z$, and by \cref{cor:extract} at fixed $l$
+as in the proof of \eqref{eq:mom}, we have
+\[
+ \E\xi_i\xi_j=0\quad(i\ne j),\qquad
+ \left|\E\prod_{i\in A}\xi_i\right|\le\beta=T^{-118}
+                   \quad(1\le |A|\le12).
+\]
+We will only need $\beta T^6\le10^{-5}$.
+
+\heading{A polynomial certificate}
+First take real $a_i$, $w_i=a_i^2$, $W=\sum_i w_i$. For independent
+uniform signs $\epsilon_i$ put $S=\sum_i a_i\epsilon_i$ and
+$P(S,W)=160W^3-120W^2S^2+22WS^4-S^6$. For $\lambda\vdash6$
+let $m_\lambda$ be the sum of distinct monomials in the $w_i$
+with positive exponent multiset $\lambda$. Write $\ell(\lambda)$
+for its length. The identity we need is
+\begin{align}
+ 12800W^6-\E P(S,W)^2
+  ={}&20238(m_{51}-m_{42})+20254(m_{42}-2m_{33})\notag\\
+    &+9079\sum_i w_i^2\left(\sum_j w_j^2-2w_i^2\right)^2
+       +\sum_{\ell(\lambda)\ge3} b_\lambda m_\lambda ,
+ \label{eq:certificate}
+\end{align}
+where the last coefficients are
+\[
+\begin{array}{c|rrrrrrr}
+\lambda&411&321&3111&222&2211&21111&111111\\ \hline
+b_\lambda&64374&98684&112488&173196&88900&297240&320400\\
+\binom{6}{\lambda}&30&60&120&90&180&360&720
+\end{array}
+\]
+For verification the coefficients of $W^{6-j}S^{2j}$ in $P^2$ are
+\[
+ (c_0,\ldots,c_6)=(25600,-38400,21440,-5600,724,-44,1).
+\]
+Retaining even sign multiplicities gives for each type $\lambda$
+the coefficient on the left
+\[
+ 12800\binom6\lambda-\sum_{j=0}^6 c_j
+   \sum_{\substack{0\le\alpha\le\lambda\\|\alpha|=j}}
+                 \binom{6-j}{\lambda-\alpha}\binom{2j}{2\alpha}.
+\]
+For $6,51,42,33$ these are $9079,20238,-9063,-40508$ respectively.
+For the other seven types they give the table after accounting for
+the sum of squares $m_6-m_{42}+6m_{222}$.
+
+The first two parentheses on the right of \eqref{eq:certificate}
+are nonnegative. For each unordered pair $i,j$ their contributions
+are $w_iw_j(w_i-w_j)^2(w_i^2+w_iw_j+w_j^2)$ and
+$w_i^2w_j^2(w_i-w_j)^2$. Every $b_\lambda\ge400\binom6\lambda$.
+Normalize $W=1$, order the weights decreasingly and let
+$\tau=1-w_1-w_2$. In six independent draws with weights $w_i$
+the probability of seeing at least three indices is
+$\sum_{\ell(\lambda)\ge3}\binom6\lambda m_\lambda$. It is at least
+$\tau^2$, since each of the second and third draws avoids all earlier
+indices with conditional probability at least $\tau$.
+Thus $\E P(S,1)^2\le12800-400\tau^2$.
+
+\heading{Away from two coordinates}
+For $S_\xi=\sum_i a_i\xi_i$ and $1\le j\le6$, moment expansion gives
+$|\E S_\xi^{2j}-\E S^{2j}|\le\beta\|a\|_1^{2j}\le\beta T^j$.
+For $\tau\ge1/10$ this implies
+\[
+ \E P(S_\xi,1)^2\le12800-400\tau^2+66209\beta T^6
+                                         <12800-2.56 ,
+\]
+since $\sum_{j=1}^6|c_j|=66209$. As $P(0,1)^2=25600$,
+$\Pr(S_\xi=0)<1/2-10^{-4}$.
+
+\heading{Near two coordinates}
+Assume $\tau<1/10$ and absorb coefficient signs into the $\xi_i$
+so $a_i\ge0$. The events $D_\sigma=\{\xi_1\xi_2=\sigma\}$,
+$\sigma=\pm1$, have equal probability. Given $D_\sigma$, eliminate
+coordinate two. For a nonempty $A\subseteq[T]\setminus\{2\}$,
+$|A|\le4$, the new character expectation is
+\[
+ \E\left[\prod_{i\in A}\xi_i\ \middle|\ D_\sigma\right]
+       =\E\prod_{i\in A}\xi_i
+          +\sigma\E\prod_{i\in A\triangle\{1,2\}}\xi_i .
+\]
+The second product always contains index two. Thus the absolute
+bias is at most $2\beta$. By the same moment expansion, every
+real linear form $U$ on the remaining signs with unit coefficient
+norm satisfies
+\[
+ |\E[U^2\mid D_\sigma]-1|\le 2\beta T\le .01,\qquad
+ \E[U^4\mid D_\sigma]\le 3+2\beta T^2\le3.01.
+\]
+Put $R'=\sum_{i\ge3}a_i\xi_i$. On $D_+$, a zero requires
+$(R')^2=(a_1+a_2)^2\ge1-\tau$, so
+$\Pr(S_\xi=0\mid D_+)\le1.01\tau/(1-\tau)<1/8$.
+On $D_-$ the form is $(a_1-a_2)\xi_1+R'$. If its coefficient
+vector is nonzero, normalize and use Cauchy--Schwarz to get
+$\Pr(S_\xi\ne0\mid D_-)\ge .99^2/3.01>3/10$. The overall nonzero
+proportion exceeds $47/80$. Otherwise $a_1=a_2$, $\tau=0$ and
+the nonzero event is exactly $D_+$.
+
+Finally, if $v$ is not a complex multiple of a listed pair, some
+real linear combination of $\Re v,\Im v$ lies outside every real
+line $\R(e_i\pm e_j)$. Indeed, finitely many proper linear subspaces
+cannot cover the real parameter plane. Every zero for $v$ is a zero
+for this real vector, proving the gap. For a listed pair, row
+orthogonality gives equality at each $z$.
+\end{proof}

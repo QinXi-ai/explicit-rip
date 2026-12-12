@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "version": "4.37.0-rc1"
+    }
+  },
+  "sha256_lf": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "roots": [
+    "ExplicitRIP.Statement.bit_answer",
+    "ExplicitRIP.Statement.bit_rows_answer",
+    "ExplicitRIP.Statement.numeric_answer"
+  ],
+  "catalog_coverage": {},
+  "catalog_sha256_lf": null,
+  "declaration_records": {
+    "inductive": 1137,
+    "quot": 4,
+    "def": 13344,
+    "thm": 53116,
+    "axiom": 3,
+    "opaque": 2
+  },
+  "distinct_constant_names": 70036,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "PASS",
+  "sha256": "534aeefbcbeb4d3245ba70e4d607d2be70a84804e97153d15eabf1581397b3d6",
+  "file_bytes": 558581905,
+  "lean": "Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "script_sha256_lf": "eb24995f41163fffebb11eb762188c8e7285ff3fd495c7531280a933f2893b63",
+  "comparison_scope": "machines",
+  "engines": {
+    "con-ron": {
+      "status": "PASS",
+      "exit_code": 0,
+      "executable": "con-ron",
+      "binary_sha256": "c0f9e399992ca088ca06080f811f440f3be44e637e008f87766ebd83f170e0eb",
+      "elapsed_seconds": 25.39,
+      "message": "con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul\ncon-ron: accepted 67606 declarations (--verified)"
+    }
+  },
+  "source_tree_sha256": null,
+  "comparison": {
+    "status": "PASS",
+    "expected_sha256": "5ebb2fa4f1d0b03d5ff866f37445278bce863120960a1ad96e82ef1780d31bc3",
+    "scope": "machines",
+    "comparator_sha256_lf": "bafd9e5ea4194cf64bea32fd8cb28870927338e8e3be679597093d2a00c2e943",
+    "message": "MATCH bit_answer, bit_rows_answer, numeric_answer, dependencies and 33 primitives"
+  }
+}
