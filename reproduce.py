@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import importlib.util
 import json
 from pathlib import Path
@@ -14,6 +15,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent
@@ -29,8 +32,25 @@ def run(script, *args):
                    cwd=ROOT, check=True)
 
 
+def fetch(name, partial):
+    digest = hashlib.sha256()
+    received = 0
+    mib = 1024 * 1024
+    with urllib.request.urlopen(URL + name, timeout=120) as src, partial.open("wb") as out:
+        for block in iter(lambda: src.read(mib), b""):
+            digest.update(block)
+            out.write(block)
+            received += len(block)
+            if received % (16 * mib) == 0:
+                print(f"  {received // mib} MiB received", flush=True)
+        length = src.headers.get("Content-Length")
+        if length and received != int(length):
+            raise ConnectionError(f"Received {received} of {length} bytes")
+    return digest.hexdigest()
+
+
 def download(directory, name, expected):
-    """Accept a new download only after checking its compressed SHA-256."""
+    """Retry transient network errors, then verify the digest before caching."""
     target = directory / name
     if target.is_file():
         return  # audit_evidence.py checks cached and user-supplied files as well.
@@ -38,14 +58,21 @@ def download(directory, name, expected):
     print(f"Downloading {name} from the verification release", flush=True)
     with tempfile.TemporaryDirectory(dir=directory) as tmp:
         partial = Path(tmp) / name
-        digest = hashlib.sha256()
-        with urllib.request.urlopen(URL + name, timeout=120) as src, partial.open("xb") as out:
-            for block in iter(lambda: src.read(1024 * 1024), b""):
-                digest.update(block)
-                out.write(block)
-        if digest.hexdigest() != expected:
+        for attempt in range(3):
+            try:
+                actual = fetch(name, partial)
+                break
+            except (urllib.error.URLError, http.client.IncompleteRead, TimeoutError, ConnectionError) as error:
+                if isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code not in (408, 429):
+                    raise
+                if attempt == 2:
+                    raise
+                print(f"  {error}. Retrying {name} ({attempt + 2}/3)", flush=True)
+                time.sleep(2 ** attempt)
+        if actual != expected:
             raise SystemExit(f"SHA-256 mismatch for {name}. The download was discarded.")
         partial.replace(target)
+        print(f"  SHA-256 verified for {name}", flush=True)
 
 
 def main():
@@ -110,5 +137,5 @@ if __name__ == "__main__":
         main()
     except subprocess.CalledProcessError as error:
         sys.exit(error.returncode)
-    except OSError as error:
+    except (OSError, http.client.HTTPException) as error:
         sys.exit(f"Could not complete verification: {error}")

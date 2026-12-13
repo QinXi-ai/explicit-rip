@@ -37,7 +37,9 @@ python reproduce.py --replay
 
 Alternatively pass `--bin /absolute/path/to/lean/bin`. This route uses neither PFR nor a local Mathlib checkout. It checks both compressed and uncompressed SHA-256 values, compares the six declarations and invokes `con-ron`. The two downloads total about 124 MiB. Allow about 1 GiB for cached and temporary files in addition to the Lean installation.
 
-Each run prints its own directory under `work/replay-*/`. Inspect `check/report.json`, `check/comparison.log` and `check/con-ron.log` there. Look for `status: PASS` in the report, `comparison_scope: all` and success for `con-ron`. The expanded streams are temporary. Compressed files are cached in `work/downloads/`. On checksum failure, inspect the named file and replace that file from the pinned release.
+Each run prints its own directory under `work/replay-*/`. Inspect `check/report.json`, `check/comparison.log` and `check/con-ron.log` there. Look for `status: PASS` in the report, `comparison_scope: all` and success for `con-ron`. The expanded streams are temporary.
+
+Downloads report progress every 16 MiB and restart up to twice on transient connection errors. Each verified file is cached in `work/downloads/` and checked again on reuse. If the network remains slow, use the direct links below and point `--exports` at the folder containing both files. On checksum failure, inspect the named file and replace it from the pinned release.
 
 ### Working offline with downloaded exports
 

@@ -52,11 +52,13 @@ The four programs named by `answer` are in `ExplicitRIP.RipSize.Algorithm`.
 The common conclusion is $n/M=\Theta(L(M)^{1/16})$ and
 $\delta_{K}=O(L(M)^{-1/224})\to0$. The order satisfies, eventually,
 
-$$
- \left\lceil M^{2/3+1/100000}\right\rceil \le K,\qquad
- K^{960100}\le M^{640077},\qquad
- \lim\frac{\log K}{\log M}=\frac{640077}{960100}>\frac23 .
-$$
+```math
+\begin{aligned}
+ K &\ge \left\lceil M^{2/3+1/100000}\right\rceil,\\
+ K^{960100} &\le M^{640077},\\
+ \lim\frac{\log K}{\log M} &=\frac{640077}{960100}>\frac23 .
+\end{aligned}
+```
 
 For either column prescription the exact dyadic representation holds
 even at the small inputs. The rate and RIP assertions are asymptotic.
