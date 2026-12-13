@@ -4,8 +4,8 @@
 /HANDOFF.md
 /.env
 /.env.*
-/output/*
-!/output/pdf/
+/output/
+/work/
 *.zip
 *.ndjson
 *.ndjson.gz
@@ -21,6 +21,8 @@ __pycache__/
 # Local manuscript builds. Verification logs under formal/evidence are tracked.
 /*.pdf
 /*.log
+/proof/*.log
+/proof/*.pdf
 *.aux
 *.out
 *.toc

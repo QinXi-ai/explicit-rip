@@ -16,7 +16,8 @@ import subprocess
 import sys
 import time
 
-ROOT = Path(__file__).resolve().parent
+CHECKS = Path(__file__).resolve().parent
+ROOT = CHECKS.parent
 TESTS = (
     "check_explicit_rip_parameters.py",
     "check_slope_sampler.py",
@@ -31,8 +32,8 @@ TESTS = (
 
 
 def fingerprints():
-    files = [Path(__file__).resolve(), *(ROOT / f for f in TESTS),
-             ROOT / "explicit_rip.tex", *sorted((ROOT / "proof").glob("*.tex"))]
+    files = [Path(__file__).resolve(), *(CHECKS / f for f in TESTS),
+             *sorted(p for p in (ROOT / "proof").glob("*.tex") if p.name != "explicit_rip_zh.tex")]
     return {
         path.relative_to(ROOT).as_posix():
             hashlib.sha256(path.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
@@ -67,7 +68,7 @@ def main():
     for filename in TESTS:
         print(f"Running {filename}", flush=True)
         start = time.monotonic()
-        proc = subprocess.run([sys.executable, "-B", "-X", "utf8", filename], cwd=ROOT,
+        proc = subprocess.run([sys.executable, "-B", "-X", "utf8", filename], cwd=CHECKS,
                               env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         duration = round(time.monotonic() - start, 3)
         output = proc.stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")

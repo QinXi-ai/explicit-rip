@@ -282,8 +282,8 @@ def numeric_queries():
 
 
 def source_guard():
-    root = Path(__file__).resolve().parent
-    docs = [root/"explicit_rip.tex", *sorted((root/"proof").glob("*.tex"))]
+    root = Path(__file__).resolve().parents[1] / "proof"
+    docs = sorted(p for p in root.glob("*.tex") if p.name != "explicit_rip_zh.tex")
     source = "\n".join(p.read_text(encoding="utf-8") for p in docs)
     for fragment in ("D=3200", "q^2T^{.77}", "qT^{.80}", "s=112", "T^{-1.644}",
                      "T^{-37.834}", "T^{-118}", "K_0^{-23}", "T^{-.14+o(1)}",

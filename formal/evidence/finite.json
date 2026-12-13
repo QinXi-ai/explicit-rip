@@ -3,20 +3,20 @@
   "python": "3.12.14",
   "numpy": "2.3.5",
   "files_sha256_lf": {
-    "check_rip.py": "5a9434f248f057445d0016c9d887fefdbcd33e8d42c74d6be999dd9d9c55a837",
-    "check_explicit_rip_parameters.py": "d54501847f05aa94c3b3c081b5546f8e1f7bff0e46570284a95739798916e809",
-    "check_slope_sampler.py": "fd1917bc4d789e416578f5ac6413e42cafb4c20b8fd7bd55a85821e096dd2c55",
-    "check_tensor_end_to_end.py": "423face2a18f811408d9944626ba3af60ccbe332d93645402e6d1ca4f43e0930",
-    "check_tensor_frame.py": "5d65fb4e4d24d7bac98cbab5b7e0aa546a3a116b59e2608c714d095aed7c03d3",
-    "check_sharp_line_support.py": "29b9d08cc13a38d3c01f5599231f7c1ec388ce9fdad226aa31e030fa57b9ff45",
-    "check_v3_frame_audit.py": "e1b9ba1ef56f41932ed109b923a1ff2ad883e772012bb240a205761a9c6ba5f8",
-    "check_v3_global_audit.py": "29b8b09a5b589f18ad0ce2d0a883e00af476b1f6bdb559357dff60dd480e548d",
-    "check_v3_local_audit.py": "703968742eedb7f340db0998b80e1bf9204940cb37fff995ad0de4e99f04b1c8",
-    "check_v3_slope_audit.py": "f697d0c8c6db7cfd75769b149140700e901d3cdd896eb01823a781fc072243b9",
-    "explicit_rip.tex": "39ac985caed8a7dd0834ccb5a564578d4ba5ac907f17705e218a07ed2b7c6a7c",
+    "checks/check_rip.py": "e12f4fb55b5b9c56c8e3fa2afa53ff99122db1c8ccf6537c316ec3af4a06c6d6",
+    "checks/check_explicit_rip_parameters.py": "6b02cab68fed90498d3648c99ee72b7c7a427600aedff5915bc035608c87e956",
+    "checks/check_slope_sampler.py": "fd1917bc4d789e416578f5ac6413e42cafb4c20b8fd7bd55a85821e096dd2c55",
+    "checks/check_tensor_end_to_end.py": "423face2a18f811408d9944626ba3af60ccbe332d93645402e6d1ca4f43e0930",
+    "checks/check_tensor_frame.py": "5d65fb4e4d24d7bac98cbab5b7e0aa546a3a116b59e2608c714d095aed7c03d3",
+    "checks/check_sharp_line_support.py": "29b9d08cc13a38d3c01f5599231f7c1ec388ce9fdad226aa31e030fa57b9ff45",
+    "checks/check_v3_frame_audit.py": "e1b9ba1ef56f41932ed109b923a1ff2ad883e772012bb240a205761a9c6ba5f8",
+    "checks/check_v3_global_audit.py": "29b8b09a5b589f18ad0ce2d0a883e00af476b1f6bdb559357dff60dd480e548d",
+    "checks/check_v3_local_audit.py": "703968742eedb7f340db0998b80e1bf9204940cb37fff995ad0de4e99f04b1c8",
+    "checks/check_v3_slope_audit.py": "f697d0c8c6db7cfd75769b149140700e901d3cdd896eb01823a781fc072243b9",
     "proof/affine.tex": "292cd687414bdc90abb9ef6702ecb5edad27c1d8aaef327c7e77f4c5be469c70",
     "proof/assembly.tex": "f804d272eb9b25aa492184db7242609013f2532be6be9fda0652bbf1f63c4219",
     "proof/construction.tex": "38d3f781f4ff41685f38f3694f397be295478cd14cccc7d3b1285b0fa5ea67aa",
+    "proof/explicit_rip.tex": "39ac985caed8a7dd0834ccb5a564578d4ba5ac907f17705e218a07ed2b7c6a7c",
     "proof/frame.tex": "2c4765c826d13dba3f11ef0a1860f37db2f4bd2dde3be8a41606c4aaf1272241",
     "proof/frame_tests.tex": "d00ff3d8e09ef521f04878f896aa15d80358cc924968bdaeb011445121005748",
     "proof/geometry.tex": "b074653e0299c00bcdc62a0be4bd160b9a38af4bfb1bb050713de5a50d6b5a9d",
@@ -34,55 +34,55 @@
     "check_explicit_rip_parameters.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 11.25,
+      "seconds": 7.812,
       "stdout": "Walsh energy exponent 411/250, overlap exponent 9453/250, bias 2849/24\nDual powers -989/25 < -18917/500, saving 863/500, line saving 111/100\nGeometry: heavy=3/100, list=9/500, missed mass=7/50, walk margin=1/200, atom margin=1/100\nSlope steps (2493, 1966) = 4459, integer lengths 176467, 176489 bits\nJ powers ordinary -1/8, mixed -3/40, within group -1/20\nSparsity target 200003/300000, limit 640077/960100, slack 2197/2880300000, kernel 6401/9601\nActual divisors checked at j = 1, 2, 432, 433, 434, 448, 512\nInteger selector at j = 448, M2 <= J is False, largest exponent represented in 201173 bits\nInteger selector at j = 512, M2 <= J is False, largest exponent represented in 229845 bits\nInteger selector at j = 4413, M2 <= J is True, largest exponent represented in 1977493 bits\nChecked 30 prescribed lengths with both dimension conventions\nDyadic normalization checked on 3808 cases\nShared bits, precision addresses and full output counts checked on 914 cases\nVersion guards passed for 16 TeX files\n"
     },
     "check_slope_sampler.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 3.078,
+      "seconds": 2.125,
       "stdout": "D=3200 standard  B=2493+1966=4459  log2(M1)=176466.81900  log2(M2)=176488.42864\nD=3200 accelerated  B=2497+218=2715  log2(M1)=107447.27822  log2(M2)=107468.88786\nD=32768 standard  B=2960+2290=5250  log2(M1)=243010.48999  log2(M2)=243035.45578\nD=32768 accelerated  B=2964+254=3218  log2(M1)=148953.85844  log2(M2)=148978.82422\nD=3072 standard  B=2485+1960=4445  log2(M1)=175389.19816  log2(M2)=175410.74891\nD=3072 accelerated  B=2489+218=2707  log2(M1)=106811.82439  log2(M2)=106833.37514\nGF(4)  576 regular corners, 288 degenerate quotients\nGF(8)  564480 regular corners, 94080 degenerate quotients\n3 x 3  512 regular-hit grids\n4 x 3  4096 regular-hit grids\n5 x 2  1024 regular-hit grids\n"
     },
     "check_tensor_end_to_end.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 12.782,
+      "seconds": 9.141,
       "stdout": "Finite algebra only: M=8388608, n=8388608, T0=512, R=8, color pairs=16, columns=64, direct signs=536870912, Gram entries=4096\nCross pairs=1024, matched=487, nonzero=317, first-list=146, two second-lists=85, max selected correlation=3/256\nChanged cross entries dropping B1, B2, e_t, phase or modulation: 199 210 287 157 341\nFirst-list merge: nonzero Gaussian-integer outputs across group pairs=32\nStructural kernel on unchanged signs: auxiliary support=57, column support=29184, nonzero output rows=0\n"
     },
     "check_tensor_frame.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 4.75,
+      "seconds": 2.219,
       "stdout": "Exact Gram histograms 107, score/edge histograms 963\nConditional construction risk 21/32 to zero in 8 sign choices\nFull sign frame (1024, 1536), within-batch Gram defect 0.559017\nOrdinary masks 65536, max decomposition error 5.73e-14\nMixed recoveries 32, batch error 5.68e-13, noncommuting cut 0.8459\nMixed spectral masks 65536, maximum squared output 78.292177\nOrdinary masks 30, max decomposition error 7.32e-15\nMixed recoveries 64, batch error 1.42e-14, noncommuting cut 0.9441\nAll tensor-frame checks passed.\n"
     },
     "check_sharp_line_support.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 1.203,
+      "seconds": 0.625,
       "stdout": "Certificate verified for all 11 partitions of 6.\nBias budget, conditional moments, and the 1/10000 gap verified.\nFull sign cube at T=4 checked on 624 real vectors.\nEven-parity law at T=16 checked, nonzero counts [16384, 16384, 32768, 32768, 19898]/32768.\n"
     },
     "check_v3_frame_audit.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 2.109,
+      "seconds": 1.14,
       "stdout": "Supporting forms on 20480 array/support pairs, 163840 directed flips\nExact Gram histograms 729, joint score/edge histograms 2916\nSix quadratic and seven odd-prime towers, 2 root lifts, seven full-degree tests\n"
     },
     "check_v3_global_audit.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 5.063,
+      "seconds": 2.516,
       "stdout": "GF(4)^2 cross entries verified 9216, nonzero 3268\nGF(4)^3 coefficients per control 1572864, nonzero commutator coefficients with cosets 0, with raw labels 783380\nSingle-line control verified. At each nonzero shift the products give 1/16 and 0.\n"
     },
     "check_v3_local_audit.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 1.047,
+      "seconds": 0.547,
       "stdout": "Ratio and rank bounds verified at 48 nested endpoints.\nWalsh contradiction has T-exponent margin 863/500.\nAll 462 even monomials of degree 12 and the support gap verified.\nDual identities checked on all 307 affine subspaces of F_2^4.\n"
     },
     "check_v3_slope_audit.py": {
       "status": "PASS",
       "exit_code": 0,
-      "seconds": 1.531,
+      "seconds": 0.797,
       "stdout": "Conditional MDS, 65536 singleton list triples: fixed cap 1/16 gives 19/48, seed-dependent cap 1/16 allows 1.\nCorner-free optima with correlated blocks and shared seed: 95/187, 1107/2176, 18233/35904 <= 25/32.\nTrace duality and interpolation: 65536 distinct encodings, 16 symmetric matrices, one input with >3 hits.\n"
     }
   },

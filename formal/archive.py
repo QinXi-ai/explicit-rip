@@ -17,15 +17,18 @@ from audit_evidence import DATA, HERE, ROOT, file_digest, read, text_hash
 from check_export import ENGINES, SPEC_MODULES
 from verify import example_files, require, sources
 
-PDF = ROOT / "output/pdf/explicit_rip.pdf"
-OVERVIEW = ROOT / "output/pdf/explicit_rip_zh.pdf"
+PDF = ROOT / "docs/pdf/explicit_rip.pdf"
+OVERVIEW = ROOT / "docs/pdf/explicit_rip_zh.pdf"
 PROOF = ROOT / "output/explicit_rip.ndjson.gz"
 GOAL = ROOT / "output/explicit_rip_expected.ndjson.gz"
 
 
 def other_sources():
-    files = [ROOT / "README.md", ROOT / "EXPLICIT_RIP_RESULT.md", ROOT / "explicit_rip_zh.tex",
-             *ROOT.glob("V3_*_AUDIT.md"), *HERE.glob("*.md"),
+    files = [ROOT / "README.md", ROOT / "EXPLICIT_RIP_RESULT.md", ROOT / "reproduce.py",
+             ROOT / "proof/README.md", ROOT / "proof/explicit_rip_zh.tex", ROOT / "checks/README.md",
+             ROOT / "docs/SHA256SUMS.txt", *(ROOT / "docs").rglob("*.md"),
+             *(ROOT / "docs/assets").glob("*.svg"),
+             *HERE.glob("*.md"),
              *HERE.glob("*.py"), *(HERE / "tools").glob("*.lean")]
     return sorted(files)
 

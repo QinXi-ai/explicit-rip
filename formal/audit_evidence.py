@@ -255,14 +255,15 @@ def check_negatives(report, linux):
 def check_finite():
     report = read("finite.json")
     tests = report["tests"]
-    expected = {path.name for path in ROOT.glob("check_v3_*_audit.py")}
+    expected = {path.name for path in (ROOT / "checks").glob("check_v3_*_audit.py")}
     expected.update({"check_explicit_rip_parameters.py", "check_sharp_line_support.py",
                      "check_tensor_end_to_end.py", "check_tensor_frame.py", "check_slope_sampler.py"})
     require(report["status"] == "PASS" and set(tests) == expected and
             all(t["status"] == "PASS" and t["exit_code"] == 0 for t in tests.values()),
             "Incomplete finite checks")
-    files = expected | {"check_rip.py", "explicit_rip.tex"}
-    files.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "proof").glob("*.tex"))
+    files = {"checks/" + name for name in expected | {"check_rip.py"}}
+    files.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "proof").glob("*.tex")
+                 if p.name != "explicit_rip_zh.tex")
     require({n: text_hash(ROOT / n) for n in files} == report["files_sha256_lf"],
             "Manuscript or finite checks differ from tested files")
     print(f"{len(tests)} finite checks covering {len(files)} source files")
@@ -307,8 +308,8 @@ def main():
     files = read("files.json")
     for name, h in files["extra_sources_sha256_lf"].items():
         require(text_hash(ROOT / name) == h, f"Changed source {name}")
-    require(file_digest(ROOT / "output/pdf/explicit_rip.pdf") == files["pdf_sha256"], "PDF mismatch")
-    require(file_digest(ROOT / "output/pdf/explicit_rip_zh.pdf") == files["overview_sha256"],
+    require(file_digest(ROOT / "docs/pdf/explicit_rip.pdf") == files["pdf_sha256"], "PDF mismatch")
+    require(file_digest(ROOT / "docs/pdf/explicit_rip_zh.pdf") == files["overview_sha256"],
             "Chinese overview mismatch")
     if args.proof:
         check_file(args.proof, export, args.extract)

@@ -1,6 +1,8 @@
-# Flat explicit RIP beyond exponent two thirds
+# Lean formalization
 
-The [paper](../output/pdf/explicit_rip.pdf) gives the construction and
+[Repository](../README.md) · [Quick replay](../docs/README.md) · [Proof map](#where-the-proof-lives) · [Build from source](#rebuild-from-source) · [Evidence](#recorded-evidence)
+
+The [paper](../docs/pdf/explicit_rip.pdf) gives the construction and
 bit algorithms. Lean proves three theorems for binary Turing machines,
 two for finite counter machines and one quantitative theorem naming
 four reference functions.
@@ -12,7 +14,7 @@ complex coefficients. For the shortest independent proof check, see
 
 1. [RipStatement.lean](RipStatement.lean) imports only Mathlib. Read
    `ExplicitRIP.Statement.matrix`, `delta`, `Guarantee` and `Dyadic`.
-   The maximum runs over every set of at most \(K\) columns, including
+   The maximum runs over every set of at most $K$ columns, including
    the empty set. The matrix norm uses `Matrix.Norms.L2Operator`.
    The support of a vector is counted by its actual nonzero entries.
 2. [BitStatement.lean](BitStatement.lean) specifies the exact transitions
@@ -40,60 +42,60 @@ complex coefficients. For the shortest independent proof check, see
 
 The four programs named by `answer` are in `ExplicitRIP.RipSize.Algorithm`.
 
-| Input | Program | Rate function \(L(M)\) | Exact normalization |
+| Input | Program | Rate function $L(M)$ | Exact normalization |
 | --- | --- | --- | --- |
-| \(M\) | `fromRows` | \(\log M\) | \(1/\sqrt M\) |
-| \(n\) | `fromColumns` | \(\log M\) | \(2^{-w}\), \(M=4^w\) |
-| \(M\) | `Slow.fromRows` | \(\log\log M\) | \(1/\sqrt M\) |
-| \(n\) | `Slow.fromColumns` | \(\log\log M\) | \(2^{-w}\), \(M=4^w\) |
+| $M$ | `fromRows` | $\log M$ | $1/\sqrt M$ |
+| $n$ | `fromColumns` | $\log M$ | $2^{-w}$, $M=4^w$ |
+| $M$ | `Slow.fromRows` | $\log\log M$ | $1/\sqrt M$ |
+| $n$ | `Slow.fromColumns` | $\log\log M$ | $2^{-w}$, $M=4^w$ |
 
-The common conclusion is \(n/M=\Theta(L(M)^{1/16})\) and
-\(\delta_{K}=O(L(M)^{-1/224})\to0\). The order satisfies, eventually,
+The common conclusion is $n/M=\Theta(L(M)^{1/16})$ and
+$\delta_{K}=O(L(M)^{-1/224})\to0$. The order satisfies, eventually,
 
-\[
+$$
  \left\lceil M^{2/3+1/100000}\right\rceil \le K,\qquad
  K^{960100}\le M^{640077},\qquad
  \lim\frac{\log K}{\log M}=\frac{640077}{960100}>\frac23 .
-\]
+$$
 
 For either column prescription the exact dyadic representation holds
 even at the small inputs. The rate and RIP assertions are asymptotic.
-The sampler multiplier has 176,489 bits. Already \(J\ge M_2\) requires
-\(j\ge4413\), which by itself does not guarantee the analytic bounds.
+The sampler multiplier has 176,489 bits. Already $J\ge M_2$ requires
+$j\ge4413$, which by itself does not guarantee the analytic bounds.
 The tiny entry tests use an all-positive **base** fallback followed by
 the outer Walsh operations. They do not exhibit the asymptotic phenomenon.
 
 ## Binary queries
 
-All the machine theorems use \(L=\log\circ\log\). Each fixes a program and exponent
-before all requests. Inputs \((x,r,c)\) use zero-based indices \((i,j)\).
+All the machine theorems use $L=\log\circ\log$. Each fixes a program and exponent
+before all requests. Inputs $(x,r,c)$ use zero-based indices $(i,j)$.
 
-| \(r,c\) | Prescribe \(x=n\) | Prescribe \(x=M\) |
+| $r,c$ | Prescribe $x=n$ | Prescribe $x=M$ |
 | --- | --- | --- |
-| \(0,0\) | \(M\le 4(n+1)\) | \(n\le (M+1)^2\) |
-| \(0,1\) | \(K\) | \(K\) |
-| \(0,2\) | \(w\) with \(M=4^w\) | Unused |
-| \(i+1,j\) | Sign, with 1 positive | Sign, with 1 positive |
+| $0,0$ | $M\le 4(n+1)$ | $n\le (M+1)^2$ |
+| $0,1$ | $K$ | $K$ |
+| $0,2$ | $w$ with $M=4^w$ | Unused |
+| $i+1,j$ | Sign, with 1 positive | Sign, with 1 positive |
 
 The binary machine reads each number most significant bit first,
 followed by a separator. Zero has an empty digit string. A halted empty
 answer denotes zero. The bounds in `BitGoal` and `BitRowsGoal` are
-\((x+2)^a\) transitions per request, \((x+2)^{a+4}\) summed over the
-required requests and \(a\ell(x+2)\) symbols per stack at every
-transition boundary, where \(\ell\) denotes binary length. All other
+$(x+2)^a$ transitions per request, $(x+2)^{a+4}$ summed over the
+required requests and $a\ell(x+2)$ symbols per stack at every
+transition boundary, where $\ell$ denotes binary length. All other
 state is finite. Two index counters suffice to stream the signs.
 
 For prescribed columns `NumericGoal` extends the table by one address
-range. Query \((n,4(n+1)+p+1,k)\) returns bit \(k\) of the common
-unsigned numerator at precision \(p\), for \(0\le k\le p\). In the
-constructed program this bit is one exactly when \(w+k=p\). The sign and these bits represent the entry
-to absolute error strictly below \(2^{-p}\). Both the time and space
-bounds use \(n+p\) for the extra requests. The total bound
-\((n+p+2)^{a+4}\) counts all sign queries, three headers and \(p+1\)
+range. Query $(n,4(n+1)+p+1,k)$ returns bit $k$ of the common
+unsigned numerator at precision $p$, for $0\le k\le p$. In the
+constructed program this bit is one exactly when $w+k=p$. The sign and these bits represent the entry
+to absolute error strictly below $2^{-p}$. Both the time and space
+bounds use $n+p$ for the extra requests. The total bound
+$(n+p+2)^{a+4}$ counts all sign queries, three headers and $p+1$
 magnitude queries, with a fresh start for each. The bit proof is in
 [NumericDigits](NumericDigits.lean) and [NumericSolution](NumericSolution.lean).
-For prescribed rows the sign and \(M\) specify the exact value
-\(\pm1/\sqrt M\). The polynomial bit cost of division and square root
+For prescribed rows the sign and $M$ specify the exact value
+$\pm1/\sqrt M$. The polynomial bit cost of division and square root
 for numerical conversion in that case is a hand argument in
 [Appendix F](../proof/random_access.tex).
 
@@ -105,7 +107,7 @@ for numerical conversion in that case is a hand argument in
   `signs_rip` and `uniform` for those arrays. These signs may differ from
   the reference functions. [WordGuarantee](WordGuarantee.lean) and
   [WordRowsGuarantee](WordRowsGuarantee.lean) handle the resized matrices.
-* [WordBounds](WordBounds.lean) proves \(J^{100}\le\lfloor\log_2 x\rfloor\)
+* [WordBounds](WordBounds.lean) proves $J^{100}\le\lfloor\log_2 x\rfloor$
   at positive levels. [WordFrameSizes](WordFrameSizes.lean) bounds the
   search spaces. [WordQuery](WordQuery.lean) and [WordRowsQuery](WordRowsQuery.lean)
   turn the header and sign requests into bounded programs.
@@ -120,15 +122,15 @@ for numerical conversion in that case is a hand argument in
   [`machine_answer`](MinskySolution.lean) and
   [`machine_rows_answer`](WordRowsSolution.lean) prove
   [MachineGoal](MinskyStatement.lean) and [RowsGoal](MinskyRowsStatement.lean).
-  After \(v\) transitions each register is at most \(\max(x,r,c)+v\).
+  After $v$ transitions each register is at most $\max(x,r,c)+v$.
 * [BitProgram](BitProgram.lean) implements the simulator using one
   stack per register and one stack shared by input, scratch and output.
   [BitArithmetic](BitArithmetic.lean) verifies carry and borrow.
   [BitIO](BitIO.lean) verifies the complete input and output protocol.
   [BitSpace](BitSpace.lean) and [BitTrace](BitTrace.lean) account for
-  the temporary stacks during every prefix. If a counter run has \(t\)
-  steps and \(B=\ell(x+r+c+t+2)\), [BitSimulation](BitSimulation.lean)
-  gives at most \(t(2B+5)+4B+5\) transitions and \(16B\) symbols per
+  the temporary stacks during every prefix. If a counter run has $t$
+  steps and $B=\ell(x+r+c+t+2)$, [BitSimulation](BitSimulation.lean)
+  gives at most $t(2B+5)+4B+5$ transitions and $16B$ symbols per
   stack. [BitConsequence](BitConsequence.lean) and
   [NumericCompiler](NumericCompiler.lean) specialize these bounds.
   [BitSmoke](examples/BitSmoke.lean) exercises 112 runs on four small
@@ -161,22 +163,22 @@ correctness. The signs in `answer` come from the specific programs.
 * [ReferenceField](ReferenceField.lean) and [ReferenceFieldCost](ReferenceFieldCost.lean)
   implement the binary rank test and preserve the first successful
   reduction. The charged coordinates and pivot inspections are bounded
-  by \(4s^3\) per candidate of degree \(s\). [ReferenceSampler](ReferenceSampler.lean)
+  by $4s^3$ per candidate of degree $s$. [ReferenceSampler](ReferenceSampler.lean)
   proves equality of the prepared library.
 * [BruteFrame](BruteFrame.lean) and [BruteFrameGrid](BruteFrameGrid.lean)
   count every completion, mask and lattice extension. The direct and
   histogram algorithms give the same sign arrays. [BasicEnumeration](BasicEnumeration.lean)
   bounds the combined search domains and sampler arithmetic calls by
-  \(M^3\) eventually for the slower schedule. The count is for specified
+  $M^3$ eventually for the slower schedule. The count is for specified
   shared searches. Each case still needs arithmetic and data movement.
 * Appendix F.4 proves by hand that a sequential implementation needs
-  \((M+n+p)^{O(1)}\) bit operations at requested precision \(p\).
+  $(M+n+p)^{O(1)}$ bit operations at requested precision $p$.
   For exact dyadic output the streaming implementation uses
-  \(O(\log n)\) work bits by recomputing entries of the intermediate
+  $O(\log n)$ work bits by recomputing entries of the intermediate
   tables. The saved-table counts concern a different implementation.
   Appendix F.3 accelerates the individual tests while retaining the
   reference choices. All signs can then be written in
-  \(Mn(\log M)^{O(1)}\) bit operations.
+  $Mn(\log M)^{O(1)}$ bit operations.
 * For the sharper **single-entry** bounds in the paper the field
   algorithm of Appendix F.1 can choose different bases. It satisfies
   the same analytic conditions. Individual bits need not coincide.
@@ -214,7 +216,7 @@ python formal/audit_evidence.py
 The first command scans the source graph. The second compares it with
 the recorded hashes, logs and declaration list. Neither command replays
 a proof. To repeat the separate finite checks with NumPy installed, run
-`python -X utf8 check_rip.py --report work/finite.json`.
+`python -X utf8 checks/check_rip.py --report work/finite.json`.
 
 ### Rebuild from source
 

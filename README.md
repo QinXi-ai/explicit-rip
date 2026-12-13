@@ -1,78 +1,67 @@
-# Flat explicit restricted isometries beyond the two-thirds exponent
+![Explicit RIP beyond the two-thirds exponent. A pair of Walsh bases with five columns highlighted.](docs/assets/walsh.svg)
 
-[Research draft](output/pdf/explicit_rip.pdf) · [中文一页摘要](output/pdf/explicit_rip_zh.pdf) · [中文核查入口](EXPLICIT_RIP_RESULT.md) · [Two-file specification](formal/INDEPENDENT.md) · [Binary theorem](formal/NumericSolution.lean) · [Reproduction](formal/README.md)
+<p align="center">
+  <a href="docs/pdf/explicit_rip.pdf"><strong>Read the paper</strong></a> &nbsp;·&nbsp;
+  <a href="EXPLICIT_RIP_RESULT.md">中文导读</a> &nbsp;·&nbsp;
+  <a href="docs/pdf/explicit_rip_zh.pdf">一页摘要</a> &nbsp;·&nbsp;
+  <a href="docs/README.md"><strong>Reproduce</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/QinXi-ai/explicit-rip/releases/tag/verification-2026-12-13">Downloads</a> &nbsp;·&nbsp;
+  <a href="https://github.com/QinXi-ai/explicit-rip/actions/workflows/verify.yml">CI logs</a>
+</p>
 
-For either prescribed dimension, the construction gives real flat unit
-columns with \(n/M=\Theta((\log M)^{1/16})\). For every column set of
-size at most \(\lceil M^{2/3+10^{-5}}\rceil\), the Euclidean operator
-norm of its centered Gram matrix is \(O((\log M)^{-1/224})\). The
-same distortion bound holds through the larger order
-\(M^{640077/960100-o(1)}\). A single fixed matrix works for all
-such supports and all complex coefficients.
+## Flat explicit restricted isometries
 
-The result addresses [Kümmerle and Mixon, Problem 9](https://arxiv.org/html/2611.14475v1#Thmtheorem9)
-as an asymptotic construction. The parameters are far too large for
-practical examples. The paper is a research draft for independent
-checking and has not undergone external peer review.
+Can a **single deterministic sign matrix** preserve the energy of every sparse vector beyond the two-thirds exponent? This research draft addresses [Problem 9 of Kümmerle and Mixon](https://arxiv.org/html/2611.14475v1#Thmtheorem9). The matrix is fixed before anyone chooses the support or the complex coefficients.
 
-## Shortest route through the argument
+For either a prescribed row count $M$ or a prescribed column count $n$, the construction gives a matrix with entries $\pm 1/\sqrt{M}$. For all sufficiently large inputs,
 
-- To check Problem 9, read [RipStatement.lean](formal/RipStatement.lean)
-  and [BitStatement.lean](formal/BitStatement.lean). They import only
-  Mathlib and each other. The theorem
-  [`ExplicitRIP.Statement.numeric_answer`](formal/NumericSolution.lean)
-  proves `NumericGoal` without hypotheses. A fixed deterministic
-  Turing machine accepts a column count and a query address. It returns
-  dimensions, sparsity, the common dyadic exponent, individual signs and
-  bits for any requested precision. Lean verifies the actual transitions,
-  polynomial time, logarithmic space and strict \(2^{-p}\) error bound.
-  This version uses \(\log\log M\) in the redundancy and distortion
-  rates, with the same sparsity exponent. [BitSolution.lean](formal/BitSolution.lean)
-  gives exact sign queries for either dimension prescription.
-- The [main theorem](proof/construction.tex) and [resizing argument](proof/sizes.tex)
-  give the faster rates above. Read the local and global operator
-  estimates in the paper, or inspect
-  [`ExplicitRIP.Statement.answer`](formal/RipSolution.lean) and
-  the definition of `Guarantee`. Appendix F gives the bit algorithms,
-  including \(Mn(\log M)^{O(1)}\) time to write all signs.
-- The [direct algorithm](formal/BasicConstruction.lean) with the
-  iterated logarithm rule and prescribed columns suffices for Problem 9.
-  It returns exact dyadic entries. [Appendix F.4](proof/random_access.tex)
-  gives the bit complexity argument. This version reproduces the reference
-  signs. The Turing machines use a different frame search, and their
-  RIP proof [applies the estimates to those actual signs](formal/WordFamily.lean).
-  The sharper bit bounds in the paper are mathematical arguments.
-- The [evidence guide](formal/README.md) distinguishes the aggregate
-  Lean replay, the separately compiled proposition, the exported proof
-  stream and finite arithmetic tests. The four `V3_*_AUDIT.md` files
-  describe earlier drafts and identify the snapshots reviewed.
+$$
+k=\left\lceil M^{2/3+10^{-5}}\right\rceil,\qquad
+\frac{n}{M}=\Theta\!\left((\log M)^{1/16}\right),\qquad
+\delta_k=O\!\left((\log M)^{-1/224}\right).
+$$
 
-## Local checks
+The same distortion estimate holds through order $M^{640077/960100-o(1)}$. The [dimension calculation](proof/sizes.tex) gives the exact exponent. The constants are too large for practical matrix sizes. The manuscript has not undergone external peer review.
 
-From this directory, with Python 3.10 or later, run
+## Verify the result
+
+Clone the repository and run the offline audit with Python 3.10 or later. This checks the source hashes, saved verification records and audit code using only the standard library.
 
 ```sh
-python formal/audit_evidence.py
-python formal/test_audit.py
+git clone https://github.com/QinXi-ai/explicit-rip.git
+cd explicit-rip
+python reproduce.py
 ```
 
-These offline checks verify receipt consistency and test the auditing
-code. To run the mathematical proof checkers, follow the
-[rebuild and replay instructions](formal/README.md#verification-routes).
-The source archive contains the manuscript, PDF, Lean sources, drivers,
-finite checks and verification logs. The proof and reference exports
-are separate files named `explicit_rip.ndjson.gz` and
-`explicit_rip_expected.ndjson.gz`. Rebuilding and exporting from source
-requires neither file. A small alternative archive named
-`explicit_rip_spec.zip` contains just the two specification modules,
-tools and instructions for comparing and replaying the machine theorems.
-It uses the same proof stream.
+**To check proof terms**, install the [official Lean 4.37.0-rc1 release](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc1) and put its `bin` directory on your path. The next command downloads two pinned exports, checks their hashes, compares six theorem statements and runs `con-ron`.
 
-For finite examples, install NumPy and run `python -X utf8 check_rip.py`
-with assertions enabled. The tests cover formulas, examples, and
-parameter arithmetic. The asymptotic conclusion depends on the proofs.
+```sh
+python reproduce.py --replay
+```
 
-To build the paper, run `pdflatex -halt-on-error explicit_rip.tex`
-three times from this directory. The supplied PDF was built with MiKTeX.
-For the one-page Chinese summary use `xelatex -halt-on-error explicit_rip_zh.tex`
-twice. It uses Microsoft YaHei when available, with a Fandol fallback.
+| What would you like to check? | Start here |
+| --- | --- |
+| Read the argument and rebuild the PDFs | [Section guide and TeX sources](proof/README.md) |
+| Inspect the mathematical definition and the machine model | [RipStatement](formal/RipStatement.lean) · [BitStatement](formal/BitStatement.lean) |
+| Generate a fresh reference from just those two files | [Independent check](formal/INDEPENDENT.md) |
+| Compile all 548 project modules and replay the kernel | [Pinned source build](formal/README.md#rebuild-from-source) |
+| Repeat nine finite tests with NumPy | [Finite checks](checks/README.md) |
+| Inspect the saved outputs and checker versions | [Evidence guide](formal/README.md#recorded-evidence) · [Release checksums](docs/SHA256SUMS.txt) |
+
+## Where the exponent comes from
+
+At the base scales, the row count is $q^3T^{1+o(1)}$ with $q=T^{3200}$. Modulation lets each point carry a full orthogonal family of signs. The proof reaches $q^2T^{0.77}$ columns on a single support. The gain comes from $0.77>2/3$.
+
+| Step | Manuscript | Lean entry point |
+| --- | --- | --- |
+| Retain cancellation in signed Walsh blocks | [Cubic bias](proof/affine.tex) · [Walsh estimate](proof/walsh.tex) | [LocalTheorem](formal/LocalTheorem.lean) |
+| Control the large blocks on the same support | [Geometry](proof/geometry.tex) · [Samplers](proof/samplers.tex) | [PlanExists](formal/PlanExists.lean) |
+| Sum the operator bounds and prescribe a dimension | [Assembly](proof/assembly.tex) · [Resizing](proof/sizes.tex) | [PlanTotal](formal/PlanTotal.lean) · [RipSolution](formal/RipSolution.lean) |
+
+[`ExplicitRIP.Statement.answer`](formal/RipSolution.lean) gives the quantitative guarantee. [`ExplicitRIP.Statement.numeric_answer`](formal/NumericSolution.lean) covers a fixed binary Turing machine with polynomial time, logarithmic space and strict error below $2^{-p}$ at every requested precision. The machine version uses $\log\log M$ in the rates and keeps the same sparsity exponent. [Appendix F](proof/random_access.tex) gives the sharper bit costs by hand.
+
+## Verification snapshot
+
+The [13 December 2026 release](https://github.com/QinXi-ai/explicit-rip/releases/tag/verification-2026-12-13) preserves the original source layout, both PDFs, the proof and reference exports, and the verification records. The [complete bundle](https://github.com/QinXi-ai/explicit-rip/releases/download/verification-2026-12-13/explicit_rip_bundle.zip) is 126 MiB. For the reorganized source tree, use the commands above.
+
+[1,460 axiom queries](formal/evidence/axioms.log) · [67,606 exported declarations](formal/evidence/catalog.json) · [Six replay modes](formal/evidence/engines.json) · [Ten altered specifications rejected](formal/evidence/negative.json)
