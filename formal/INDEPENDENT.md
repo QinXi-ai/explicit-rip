@@ -20,26 +20,26 @@ object files. Use a trusted Lean release and Mathlib installation.
    of rows. `NumericGoal` includes the precision queries as well.
 
 The conclusions apply to all sufficiently large inputs. They give
-\(M/n\to0\), \(\delta_K\to0\) and
-\(K=M^{640077/960100-o(1)}\). Eventually
-\(K\ge\lceil M^{2/3+1/100000}\rceil\). The programs and their polynomial
-exponents are fixed before the dimension is specified. If \(x\) is the
+$M/n\to0$, $\delta_K\to0$ and
+$K=M^{640077/960100-o(1)}$. Eventually
+$K\ge\lceil M^{2/3+1/100000}\rceil$. The programs and their polynomial
+exponents are fixed before the dimension is specified. If $x$ is the
 supplied dimension then every header and sign address is polynomially
-bounded in \(x\). Each such query takes at most \((x+2)^a\) transitions and
-\(a\ell(x+2)\) symbols per stack, with \(\ell\) the binary length.
-For prescribed columns, \(M=4^w\), so the dimension, exponent and signs give the exact
-entries \(\pm2^{-w}\). This case alone suffices for
+bounded in $x$. Each such query takes at most $(x+2)^a$ transitions and
+$a\ell(x+2)$ symbols per stack, with $\ell$ the binary length.
+For prescribed columns, $M=4^w$, so the dimension, exponent and signs give the exact
+entries $\pm2^{-w}$. This case alone suffices for
 [Kümmerle and Mixon, Problem 9](https://arxiv.org/html/2611.14475v1#Thmtheorem9).
 
 To check the precision requirement directly, read `NumericGoal`. The
-query \((n,i+1,j)\) supplies the sign for row \(i\) and column \(j\),
-indexed from zero. The \(p+1\) queries \((n,4(n+1)+p+1,k)\), \(0\le k\le p\),
-give the bits of a common magnitude numerator with denominator \(2^p\).
+query $(n,i+1,j)$ supplies the sign for row $i$ and column $j$,
+indexed from zero. The $p+1$ queries $(n,4(n+1)+p+1,k)$, $0\le k\le p$,
+give the bits of a common magnitude numerator with denominator $2^p$.
 The addresses are disjoint. The sign and those bits must approximate
-the corresponding entry with error strictly below \(2^{-p}\), for
-every \(n,p,i,j\). For the additional queries the time and stack bounds
-use \(n+p\) in place of \(x\). The sum of the bounds over all requests,
-including the three headers, is at most \((n+p+2)^{a+4}\).
+the corresponding entry with error strictly below $2^{-p}$, for
+every $n,p,i,j$. For the additional queries the time and stack bounds
+use $n+p$ in place of $x$. The sum of the bounds over all requests,
+including the three headers, is at most $(n+p+2)^{a+4}$.
 
 ## Independent check
 

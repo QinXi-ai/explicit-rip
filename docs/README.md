@@ -69,6 +69,12 @@ The [verification tag](https://github.com/QinXi-ai/explicit-rip/tree/verificatio
 
 The current tree groups PDFs in [docs/pdf](pdf/), manuscript sources in [proof](../proof/README.md), examples in [checks](../checks/README.md) and the proof in [formal](../formal/README.md). Its finite-test report and ancillary file manifest reflect that layout. The project Lean modules, proof export, reference export and PDFs match the original snapshot.
 
+To reproduce the small specification kit directly from a current clone, use a new output path. The packager retains the original README's inline TeX delimiters for this ZIP. Compare the printed SHA-256 with the `explicit_rip_spec.zip` entry in [SHA256SUMS.txt](SHA256SUMS.txt).
+
+```sh
+python formal/archive.py --machines --out work/explicit_rip_spec.zip
+```
+
 The [earlier audit notes](audits/README.md) identify the drafts they cover. The current [verification records](../formal/README.md#recorded-evidence) document the later builds.
 
 The banner illustrates the sign pattern of two Walsh bases of order 16. The second basis flips rows according to the binary inner product of the two halves of each row index. Gold marks five selected columns. The illustration shows how a support selects columns, without claiming a small instance of the asymptotic result.

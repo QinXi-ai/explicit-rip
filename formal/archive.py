@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import zipfile
@@ -65,8 +66,12 @@ def machine_entries():
     names = [*(f"{n}.lean" for n in SPEC_MODULES), "reference.py", "check_export.py",
              "verify.py", "check_imports.py", "tools/CompareStatement.lean", "INDEPENDENT.md"]
     for name in sorted(names):
-        yield ("README.md" if name == "INDEPENDENT.md" else name), (
-            HERE / name).read_text(encoding="utf-8").encode("utf-8")
+        content = (HERE / name).read_text(encoding="utf-8")
+        if name == "INDEPENDENT.md":
+            # Keep the released kit's inline TeX delimiters when repacking.
+            content = re.sub(r"\$([^$\n]+)\$", r"\\(\1\\)", content)
+            name = "README.md"
+        yield name, content.encode("utf-8")
     yield "hashes.json", (json.dumps({
         "proof_sha256": read("catalog.json")["sha256"],
         "proof_gzip_sha256": read("files.json")["proof_gzip_sha256"],
